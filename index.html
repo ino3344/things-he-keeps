@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090909"><title>THINGS HE KEEPS — 私</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;500;600&family=IBM+Plex+Mono:wght@300;400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="grain"></div>
+<header class="topbar"><a class="wordmark" href="#home" data-page="home">THINGS <i>HE KEEPS</i><small>PRIVATE ARCHIVE / 01</small></a><nav><button data-page="home">HOME</button><button data-page="explore">EXPLORE</button><button data-page="surprise">SURPRISE ME</button></nav><button class="edit-btn" id="editOpen">EDIT CONTENT ↗</button><button class="mobile-menu" id="menuToggle">☰</button></header>
+<main id="app">
+<section class="page active" id="home"><div class="hero-bg"></div><div class="hero-frame"></div><div class="hero-side">WRITTEN IN THE THINGS HE KEEPS</div><div class="hero-center"><p class="eyebrow">AN UNOFFICIAL PERSONAL ARCHIVE · EST. 2026</p><h1>THINGS<br><em>HE KEEPS</em></h1><p class="hero-cn">私 — 关于那些被留下的瞬间</p><button class="enter-btn" data-page="explore">ENTER THE ARCHIVE <span>↗</span></button></div><div class="hero-bottom"><span>01 / A COLLECTION OF FRAGMENTS</span><span>SCROLL TO DISCOVER ↓</span><span>SEOUL · EVERYWHERE</span></div><div class="rose r1">✿</div><div class="rose r2">✿</div><div class="rose r3">✿</div><div class="rose r4">✿</div></section>
+<section class="page" id="explore"><div class="section-head"><div><p class="eyebrow">THE COLLECTION / 001—</p><h2>Collected <i>Fragments.</i></h2><p class="muted">一些被记住的作品、声音与片刻。</p></div><div class="count" id="count">00 ITEMS</div></div><div class="filters" id="filters"></div><div class="collection-grid" id="collection"></div><footer class="page-foot"><span>THINGS HE KEEPS / 私</span><span>EVERYTHING HAS A PLACE.</span></footer></section>
+<section class="page" id="surprise"><div class="surprise-wrap"><p class="eyebrow">A LITTLE COINCIDENCE / 003</p><h2>Let fate <i>choose.</i></h2><p class="muted">有些东西，不如交给偶然重新遇见。</p><div class="draw-card" id="drawCard"><div class="draw-inner"><span class="draw-mark">✳</span><span class="draw-label">A FRAGMENT IS WAITING</span><strong>?</strong><small>CLICK TO REVEAL</small></div></div><button class="outline-btn" id="drawBtn">DRAW A FRAGMENT ↗</button><p class="tiny-note">THE ARCHIVE ALWAYS REMEMBERS.</p></div></section>
+<section class="page" id="detail"><button class="back-link" data-page="explore">← BACK TO COLLECTION</button><div id="detailContent"></div></section>
+</main>
+<div class="modal" id="editor"><div class="modal-panel"><div class="modal-head"><div><p class="eyebrow">ARCHIVE MANAGEMENT</p><h2>Edit <i>Content.</i></h2></div><button class="close" id="editClose">×</button></div><p class="editor-help">直接编辑下方 JSON 即可修改网站内容。图片填写图片 URL；改完点保存，页面会立即更新并保存在本机浏览器。</p><textarea id="jsonEditor" spellcheck="false"></textarea><div class="editor-actions"><button class="text-btn" id="resetData">RESTORE DEFAULT</button><span id="saveStatus"></span><button class="solid-btn" id="saveData">SAVE CHANGES ↗</button></div><div class="editor-bottom"><button class="text-btn" id="exportData">↓ EXPORT JSON</button><label class="text-btn import-label">↑ IMPORT JSON<input type="file" id="importData" accept="application/json"></label></div></div></div>
+<script>
+(async()=>{
+ try{
+  const response=await fetch('./site.bundle.gz.b64');
+  if(!response.ok) throw new Error('无法读取网站数据包');
+  const encoded=(await response.text()).trim();
+  const binary=atob(encoded);
+  const bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));
+  const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+  const bundle=JSON.parse(await new Response(stream).text());
+  const style=document.createElement('style');style.textContent=bundle.style;document.head.append(style);
+  const content=document.createElement('script');content.textContent=bundle.content;document.body.append(content);
+  const app=document.createElement('script');app.textContent=bundle.app;document.body.append(app);
+ }catch(error){
+  document.body.innerHTML='<main style="max-width:680px;margin:15vh auto;padding:24px;color:#eee;background:#111;font:16px/1.8 sans-serif"><h1>网站暂时无法载入</h1><p>请刷新页面重试。如果问题持续，请联系网站维护者。</p></main>';
+  console.error(error);
+ }
+})();
+</script>
+</body></html>
