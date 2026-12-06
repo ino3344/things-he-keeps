@@ -38,7 +38,7 @@
   const filmResponse=await fetch('./film-meta.json?v=20261206b');
   if(!filmResponse.ok) throw new Error('无法读取静态电影资料');
   window.FILM_META=await filmResponse.json();
-  const musicResponse=await fetch('./music-meta.json?v=20261206c');
+  const musicResponse=await fetch('./music-meta.json?v=20261206d');
   if(!musicResponse.ok) throw new Error('无法读取音乐收藏资料');
   window.MUSIC_META=await musicResponse.json();
   const app=document.createElement('script');app.src='./app.js?v=20261206m';app.onload=()=>{const music=document.createElement('script');music.src='./music.js?v=20261206f';music.onload=()=>{const search=document.createElement('script');search.src='./archive-search.js?v=20261206c';document.body.append(search);};document.body.append(music);};document.body.append(app);
