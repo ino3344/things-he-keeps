@@ -40,5 +40,8 @@
  @media(max-width:760px){.track-grid{grid-template-columns:1fr}.track-card{min-height:0;padding:19px}.track-card-bottom{align-items:flex-end}.music-editorial-note{font-size:8px}.music-playlist-feature{padding:28px 22px;gap:24px;flex-direction:column;align-items:flex-start}.playlist-disc{width:112px;height:112px;flex-basis:112px;font-size:42px}.track-card h3{margin-top:18px}}
  @media(max-width:390px){.track-platform{padding:5px 6px;font-size:7px}.track-source{max-width:44%}}
  `;
- document.head.append(style);\n const search=document.createElement('label');search.className='music-search';search.innerHTML='<span>SEARCH</span><input type="search" id="musicSearchInput" placeholder="Find a track or artist…" autocomplete="off">';tabs.insertAdjacentElement('afterend',search);\n search.querySelector('input').addEventListener('input',e=>{query=e.target.value.trim().toLowerCase();render();});\n render();
+ document.head.append(style);
+ const search=document.createElement('label');search.className='music-search';search.innerHTML='<span>SEARCH</span><input type="search" id="musicSearchInput" placeholder="Find a track or artist…" autocomplete="off">';tabs.insertAdjacentElement('afterend',search);
+ search.querySelector('input').addEventListener('input',e=>{query=e.target.value.trim().toLowerCase();render();});
+ render();
 })();
