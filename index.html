@@ -41,7 +41,7 @@
   const musicResponse=await fetch('./music-meta.json?v=20261206c');
   if(!musicResponse.ok) throw new Error('无法读取音乐收藏资料');
   window.MUSIC_META=await musicResponse.json();
-  const app=document.createElement('script');app.src='./app.js?v=20261206m';app.onload=()=>{const music=document.createElement('script');music.src='./music.js?v=20261206e';music.onload=()=>{const search=document.createElement('script');search.src='./archive-search.js?v=20261206b';document.body.append(search);};document.body.append(music);};document.body.append(app);
+  const app=document.createElement('script');app.src='./app.js?v=20261206m';app.onload=()=>{const music=document.createElement('script');music.src='./music.js?v=20261206e';music.onload=()=>{const search=document.createElement('script');search.src='./archive-search.js?v=20261206c';document.body.append(search);};document.body.append(music);};document.body.append(app);
  }catch(error){
   document.body.innerHTML='<main style="max-width:680px;margin:15vh auto;padding:24px;color:#eee;background:#111;font:16px/1.8 sans-serif"><h1>网站暂时无法载入</h1><p>请刷新页面重试。如果问题持续，请联系网站维护者。</p></main>';
   console.error(error);
