@@ -5,6 +5,15 @@
  tabs.innerHTML='<button class="active" data-kind="all">ALL</button><button data-kind="familiar">EARLY PICKS</button><button data-kind="deep">MORE PICKS</button><button data-kind="live">LIVE SET</button><button data-kind="playlist">PLAYLIST</button>';
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  let kind='all', query='';
+ const albums={
+  M01:'Talk That Talk',M02:'Blonde',M03:'Still Over It',M04:'While We Wait',
+  M05:'Changes',M06:'ODDINARY',M07:'130 mood: TRBL',M08:'Poetic Pain',
+  M09:'Secret Life',M12:'ten days',M15:'Temporary Highs in the Violet Skies (Deluxe)',
+  M19:'Last Day of Summer',M20:'Clear',M21:'Back of My Mind',
+  M22:'PARTYNEXTDOOR TWO',M23:'Khaled Khaled',M24:'Trouble in the Streets',
+  M28:'Over It',M29:'Don’t Say I Didn’t Warn You',M31:'4275',M32:'Colours 2',
+  M33:'Hardstone Psycho',M42:'Woman',M43:'Woman',M44:'Woman',M45:'Home',M46:'Home'
+ };
  const link=(url,label,cls)=>'<a class="track-platform '+cls+'" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+label+' ↗</a>';
  function render(){
   tabs.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.kind===kind));
