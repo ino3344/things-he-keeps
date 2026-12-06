@@ -1,4 +1,4 @@
-import json, re, unicodedata
+import json, re, unicodedata, html
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from urllib.parse import urlparse
@@ -9,9 +9,16 @@ scrape = json.loads((ROOT / "scraped-books.json").read_text(encoding="utf-8"))
 meta = json.loads((ROOT / "decoded-book-meta.json").read_text(encoding="utf-8"))
 
 def clean(s):
-    s = re.sub(r"\s+", " ", str(s or "")).strip()
-    s = re.sub(r"^(MD 한마디|책소개|도서 소개)\s*", "", s)
-    return s[:420].rstrip(" .。") + ("…" if len(s) > 420 else "")
+    s = html.unescape(str(s or ""))
+    s = re.sub(r"<br\s*/?>", " ", s, flags=re.I)
+    s = re.sub(r"<[^>]+>", " ", s)
+    s = re.sub(r"\s+", " ", s).strip()
+    s = re.sub(r"^(책소개|도서 소개|MD 한마디)\s*", "", s)
+    # Keep a concise synopsis rather than copying a full publisher description.
+    if len(s) > 360:
+        cut = max(s.rfind("。", 0, 360), s.rfind(".", 0, 360), s.rfind("다.", 0, 360), s.rfind("요.", 0, 360))
+        s = s[:cut+1] if cut > 180 else s[:357].rstrip() + "…"
+    return s
 
 def translate(text, target):
     if not text:
@@ -73,8 +80,6 @@ for item_id, item in items_by_id.items():
     rec["metadataSource"] = "YES24"
     rec["metadataUrl"] = d.get("url") or ""
     description = d.get("description") or ""
-    if not description:
-        description = d.get("source_context") or ""
     if description:
         translation_jobs.append((item_id, description))
     else:
@@ -96,9 +101,17 @@ for item_id, values in translations.items():
         rec["descriptionI18n"] = values
         rec["description"] = values.get("zh") or values.get("en") or values.get("ko") or ""
 
-# Fix known source-list author discrepancies in the archive data metadata.
-meta.setdefault("B40", {})["creator"] = "한말숙"
-meta.setdefault("B62", {})["creator"] = "김하 편역"
+# Correct author-name discrepancies against the linked YES24 edition records.
+creator_overrides = {
+    "B22": "알베르토 망구엘",
+    "B30": "로런스 블록 편",
+    "B35": "에릭 엠마뉴엘 슈미트",
+    "B40": "한말숙",
+    "B60": "엘머 타운즈",
+    "B62": "김하 편역"
+}
+for item_id, creator in creator_overrides.items():
+    meta.setdefault(item_id, {})["creator"] = creator
 
 (ROOT / "book-meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
 coverage = {
