@@ -1,6 +1,6 @@
 const BOOK_META = window.BOOK_META || {};
 (() => {
- const clone=o=>JSON.parse(JSON.stringify(o)); let data=clone(window.ARCHIVE_DEFAULT); const defaults=new Map(window.ARCHIVE_DEFAULT.items.map(x=>[String(x.id),x]));const enrich=x=>{const m=BOOK_META[String(x.id)]||{};return {...m,...x,originalTitle:x.originalTitle||m.originalTitle||x.title,translations:{...(m.translations||{}),...(x.translations||{})},descriptionI18n:{...(m.descriptionI18n||{}),...(x.descriptionI18n||{})}};};data.items=(data.items||[]).map(enrich);const stored=localStorage.getItem('things-he-keeps-books-v1-data'); if(stored){try{const saved=JSON.parse(stored);data={...data,...saved};data.items=(data.items||[]).map(x=>{const d=defaults.get(String(x.id))||{};return enrich({...d,...x});});}catch(e){}}
+ const clone=o=>JSON.parse(JSON.stringify(o)); let data=clone(window.ARCHIVE_DEFAULT); const defaults=new Map(window.ARCHIVE_DEFAULT.items.map(x=>[String(x.id),x]));const enrich=x=>{const m=BOOK_META[String(x.id)]||{};return {...x,...m,id:x.id,title:x.title,type:x.type,originalTitle:m.originalTitle||x.originalTitle||x.title,creator:m.creator||x.creator,image:m.image||x.image,year:m.year||x.year,description:m.description||x.description,metadataSource:m.metadataSource||x.metadataSource,metadataUrl:m.metadataUrl||x.metadataUrl,translations:{...(x.translations||{}),...(m.translations||{})},descriptionI18n:{...(x.descriptionI18n||{}),...(m.descriptionI18n||{})}};};data.items=(data.items||[]).map(enrich);const stored=localStorage.getItem('things-he-keeps-books-v2-data'); if(stored){try{const saved=JSON.parse(stored);data={...data,...saved};data.items=(data.items||[]).map(x=>{const d=defaults.get(String(x.id))||{};return enrich({...d,...x});});}catch(e){}}
  const $=s=>document.querySelector(s); const $$=s=>[...document.querySelectorAll(s)]; let filter='ALL'; let lang=localStorage.getItem('things-he-keeps-language')||'zh';
  const words={
   zh:{home:'首页',explore:'书籍收藏',surprise:'随机发现',edit:'编辑内容',enter:'进入收藏',intro:'一些被记住的作品、声音与片刻。',all:'全部',items:'本收藏',view:'查看',back:'返回书籍分类',type:'类别',year:'出版年份',creator:'作者 / 创作者',collection:'收藏档案',find:'查找这本书',source:'原始书单',draw:'抽取一本',drawAgain:'再抽一本',waiting:'等待一次偶遇',found:'偶然遇见',click:'点击揭晓',note:'档案会一直记得。',editor:'直接编辑下方 JSON 即可修改网站内容。图片填写图片 URL；改完点保存，页面会立即更新并保存在本机浏览器。',unknown:'暂无可靠译名'},
@@ -88,7 +88,7 @@ const BOOK_META = window.BOOK_META || {};
    }));
    try{
     localStorage.setItem('things-he-keeps-book-api-cache-v3',JSON.stringify(bookCache));
-    localStorage.setItem('things-he-keeps-books-v1-data',JSON.stringify(data));
+    localStorage.setItem('things-he-keeps-books-v2-data',JSON.stringify(data));
    }catch(e){}
    renderCollection();
    // Keep requests gentle to avoid rate limits on public book catalog APIs.
@@ -111,10 +111,10 @@ const BOOK_META = window.BOOK_META || {};
  $('#drawBtn').onclick=draw;$('#drawCard').onclick=draw;
  function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
  const editor=$('#editor');$('#editOpen').onclick=()=>{ $('#jsonEditor').value=JSON.stringify(data,null,2);$('#saveStatus').textContent='';editor.classList.add('open')};$('#editClose').onclick=()=>editor.classList.remove('open');editor.addEventListener('click',e=>{if(e.target===editor)editor.classList.remove('open')});
- $('#saveData').onclick=()=>{try{const next=JSON.parse($('#jsonEditor').value);if(!Array.isArray(next.items)||!Array.isArray(next.categories))throw Error('需要包含 items 和 categories 数组');data=next;localStorage.setItem('things-he-keeps-books-v1-data',JSON.stringify(data));filter='ALL';render();$('#saveStatus').textContent='SAVED ✓';}catch(e){$('#saveStatus').textContent='ERROR: '+e.message;}};
- $('#resetData').onclick=()=>{if(confirm('恢复为初始内容？')){data=clone(window.ARCHIVE_DEFAULT);localStorage.removeItem('things-he-keeps-books-v1-data');$('#jsonEditor').value=JSON.stringify(data,null,2);render();$('#saveStatus').textContent='RESTORED';}};
- $('#exportData').onclick=()=>download(JSON.stringify(data,null,2),'things-he-keeps-content.json');$('#importData').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const next=JSON.parse(await f.text());if(!Array.isArray(next.items)||!Array.isArray(next.categories))throw Error('JSON 格式不正确');data=next;localStorage.setItem('things-he-keeps-books-v1-data',JSON.stringify(data));$('#jsonEditor').value=JSON.stringify(data,null,2);render();$('#saveStatus').textContent='IMPORTED ✓';}catch(err){$('#saveStatus').textContent='ERROR: '+err.message;}};
+ $('#saveData').onclick=()=>{try{const next=JSON.parse($('#jsonEditor').value);if(!Array.isArray(next.items)||!Array.isArray(next.categories))throw Error('需要包含 items 和 categories 数组');data=next;localStorage.setItem('things-he-keeps-books-v2-data',JSON.stringify(data));filter='ALL';render();$('#saveStatus').textContent='SAVED ✓';}catch(e){$('#saveStatus').textContent='ERROR: '+e.message;}};
+ $('#resetData').onclick=()=>{if(confirm('恢复为初始内容？')){data=clone(window.ARCHIVE_DEFAULT);localStorage.removeItem('things-he-keeps-books-v2-data');$('#jsonEditor').value=JSON.stringify(data,null,2);render();$('#saveStatus').textContent='RESTORED';}};
+ $('#exportData').onclick=()=>download(JSON.stringify(data,null,2),'things-he-keeps-content.json');$('#importData').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const next=JSON.parse(await f.text());if(!Array.isArray(next.items)||!Array.isArray(next.categories))throw Error('JSON 格式不正确');data=next;localStorage.setItem('things-he-keeps-books-v2-data',JSON.stringify(data));$('#jsonEditor').value=JSON.stringify(data,null,2);render();$('#saveStatus').textContent='IMPORTED ✓';}catch(err){$('#saveStatus').textContent='ERROR: '+err.message;}};
  function download(text,name){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'application/json'}));a.download=name;a.click();URL.revokeObjectURL(a.href)}
  document.addEventListener('mousemove',e=>{const f=$('.hero-frame');if(f&&$('#home').classList.contains('active')){f.style.left=e.clientX+'px';f.style.top=e.clientY+'px';f.style.transform='translate(-50%,-50%)';}});
- render();renderFilms();hydrateBooks();
+ render();renderFilms();
 })();
