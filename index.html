@@ -28,6 +28,10 @@
   const bundle=JSON.parse(await new Response(stream).text());
   const style=document.createElement('style');
   style.textContent=bundle.style + `
+/* Rose motif: retain the original floating flower placement, refine the silhouette. */
+.rose{font-size:0!important;line-height:1!important;filter:drop-shadow(0 5px 12px rgba(80,12,25,.22));}
+.rose:before{content:'🥀';display:block;font-family:system-ui,sans-serif;font-size:clamp(24px,3vw,42px);line-height:1;transform:rotate(-12deg);}
+.rose.r2:before{transform:rotate(14deg) scale(.82)}.rose.r3:before{transform:rotate(-24deg) scale(1.08)}.rose.r4:before{transform:rotate(9deg) scale(.72)}
 .language-switch{display:flex;align-items:center;gap:4px;margin-left:auto;margin-right:18px}.language-switch button{font:10px var(--mono);letter-spacing:.08em;color:#888;border:1px solid transparent;padding:8px 9px}.language-switch button.active{color:#eee;border-color:#666}.book-title-stack{margin-top:9px}.book-title-stack .item-title{margin:0 0 5px}.translated-title{font:13px/1.5 var(--cond);letter-spacing:.04em;color:#b4aaa0;margin-top:5px}.detail-copy .book-title-stack h1{font:italic clamp(3rem,6vw,6rem)/.98 var(--serif);margin:0 0 12px}.detail-copy .translated-title{font-size:18px;color:#c6bcb2;margin-bottom:20px}.detail-original-note{font:10px var(--mono);color:#8e8880;letter-spacing:.06em;margin:0 0 24px}.item-title{font-size:24px;line-height:1.15;overflow-wrap:anywhere}.item-creator{margin-top:6px}.language-switch button:hover{color:#fff}@media(max-width:800px){.language-switch{gap:0;margin-right:8px}.language-switch button{padding:7px 5px;font-size:9px}.edit-btn{margin-left:0!important;margin-right:9px!important}}
 `;
   document.head.append(style);
@@ -41,7 +45,7 @@
   const musicResponse=await fetch('./music-meta.json?v=20261206d');
   if(!musicResponse.ok) throw new Error('无法读取音乐收藏资料');
   window.MUSIC_META=await musicResponse.json();
-  const app=document.createElement('script');app.src='./app.js?v=20261206m';app.onload=()=>{const music=document.createElement('script');music.src='./music.js?v=20261206f';music.onload=()=>{const search=document.createElement('script');search.src='./archive-search.js?v=20261206c';document.body.append(search);};document.body.append(music);};document.body.append(app);
+  const app=document.createElement('script');app.src='./app.js?v=20261206m';app.onload=()=>{const music=document.createElement('script');music.src='./music.js?v=20261206g';music.onload=()=>{const search=document.createElement('script');search.src='./archive-search.js?v=20261206c';document.body.append(search);};document.body.append(music);};document.body.append(app);
  }catch(error){
   document.body.innerHTML='<main style="max-width:680px;margin:15vh auto;padding:24px;color:#eee;background:#111;font:16px/1.8 sans-serif"><h1>网站暂时无法载入</h1><p>请刷新页面重试。如果问题持续，请联系网站维护者。</p></main>';
   console.error(error);
