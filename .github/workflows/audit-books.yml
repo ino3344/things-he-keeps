@@ -17,31 +17,12 @@ jobs:
           python-version: '3.x'
       - name: Install parser dependencies
         run: pip install requests beautifulsoup4
-      - name: Inspect source page and YES24 links
-        run: |
-          python - <<'PY'
-          import requests, json
-          from bs4 import BeautifulSoup
-          url='https://favorbook.co.kr/en/share/sangwonalpha-drive-one.html'
-          r=requests.get(url,headers={'User-Agent':'Mozilla/5.0'},timeout=30)
-          print('HTTP',r.status_code,'bytes',len(r.content),'url',r.url)
-          soup=BeautifulSoup(r.text,'html.parser')
-          links=[]
-          for a in soup.select('a[href]'):
-              href=a.get('href','')
-              if 'yes24.com' in href:
-                  node=a
-                  for _ in range(4):
-                      if node.parent: node=node.parent
-                  links.append({'text':a.get_text(' ',strip=True),'href':href,'context':node.get_text(' ',strip=True)[:800]})
-          print('YES24_LINKS',len(links))
-          print(json.dumps(links[:12],ensure_ascii=False,indent=2))
-          open('source-audit.json','w',encoding='utf-8').write(json.dumps({'status':r.status_code,'bytes':len(r.content),'links':links},ensure_ascii=False,indent=2))
-          PY
+      - name: Scrape all 71 YES24 records
+        run: python scripts/scrape_yes24.py
       - name: Commit audit output
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add source-audit.json
+          git add scraped-books.json
           git commit -m "Audit source book detail links" || exit 0
           git push
