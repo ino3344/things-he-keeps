@@ -28,7 +28,7 @@
  tabs.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{kind=b.dataset.kind;render();}));
  const style=document.createElement('style');
  style.textContent=`
- .music-intro{margin-top:38px}.music-tabs{gap:clamp(14px,3vw,34px);flex-wrap:wrap}.music-search{display:flex;align-items:center;gap:12px;margin:18px 0 4px;border-bottom:1px solid #51463d;padding:10px 0}.music-search span{font:9px var(--mono);letter-spacing:.14em;color:#8d8176}.music-search input{width:100%;background:transparent;border:0;outline:0;color:#eee;font:12px var(--mono);letter-spacing:.04em}.music-search input::placeholder{color:#6f665e}
+ .music-intro{margin-top:38px}.music-tabs{gap:clamp(14px,3vw,34px);flex-wrap:wrap}.music-search{display:flex;align-items:center;gap:12px;margin:18px 0 4px;border-bottom:1px solid #51463d;padding:10px 0}.music-search .search-label{font:9px var(--mono);letter-spacing:.14em;color:#8d8176;flex:0 0 auto}.music-search .search-icon{position:relative;display:block;width:15px;height:15px;flex:0 0 15px;opacity:.78}.music-search .search-icon:before{content:'';position:absolute;width:8px;height:8px;border:1.4px solid #c1ad9b;border-radius:50%;left:1px;top:1px}.music-search .search-icon:after{content:'';position:absolute;width:6px;height:1.4px;background:#c1ad9b;transform:rotate(45deg);transform-origin:left center;left:9px;top:10px}.music-search input{width:100%;background:transparent;border:0;outline:0;color:#eee;font:12px var(--mono);letter-spacing:.04em}.music-search input::placeholder{color:#6f665e}
  .music-list-intro{display:flex;justify-content:space-between;padding:22px 0 14px;color:#91867c;font:9px var(--mono);letter-spacing:.14em}
  .track-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
  .track-card{min-width:0;display:flex;flex-direction:column;padding:21px 23px 17px;border:1px solid #39322d;background:linear-gradient(135deg,#1b1715,#11100f);min-height:174px;transition:border-color .25s,transform .25s}
@@ -50,7 +50,7 @@
  @media(max-width:390px){.track-platform{padding:5px 6px;font-size:7px}.track-source{max-width:44%}}
  `;
  document.head.append(style);
- const search=document.createElement('label');search.className='music-search';search.innerHTML='<span>SEARCH</span><input type="search" id="musicSearchInput" placeholder="Find a track or artist…" autocomplete="off">';tabs.insertAdjacentElement('afterend',search);
+ const search=document.createElement('label');search.className='music-search';search.innerHTML='<span class="search-icon" aria-hidden="true"></span><span class="search-label">SEARCH</span><input type="search" id="musicSearchInput" placeholder="Find a track or artist…" autocomplete="off">';tabs.insertAdjacentElement('afterend',search);
  search.querySelector('input').addEventListener('input',e=>{query=e.target.value.trim().toLowerCase();render();});
  render();
 })();
