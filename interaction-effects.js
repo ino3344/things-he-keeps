@@ -12,4 +12,47 @@ function draw(){let x=pool[Math.floor(Math.random()*pool.length)];if(last&&x.id=
 function activate(){if(opened){env.classList.remove('open');reveal.classList.remove('show');opened=false;setTimeout(draw,420)}else draw()}
 card.onclick=null;btn.onclick=activate;env.addEventListener('click',activate);env.setAttribute('role','button');env.setAttribute('tabindex','0');env.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();activate()}});btn.textContent='DRAW FROM THE ARCHIVE ↗';}
 
+/* Book cover page-turn transition: preserve the existing archive detail handler. */
+const bookShelf=$('#collection');
+if(bookShelf){
+ const enhanceBookCards=()=>{
+  bookShelf.querySelectorAll('.item-card').forEach(card=>{
+   if(card.dataset.turnAccess==='1')return;
+   card.dataset.turnAccess='1';
+   card.setAttribute('role','button');
+   card.setAttribute('tabindex','0');
+   card.setAttribute('aria-label','Open book '+(card.querySelector('.item-title')?.textContent||card.dataset.id));
+   card.addEventListener('keydown',e=>{
+    if(e.key==='Enter'||e.key===' '){e.preventDefault();card.click();}
+   });
+  });
+ };
+ enhanceBookCards();
+ new MutationObserver(enhanceBookCards).observe(bookShelf,{childList:true,subtree:true});
+ document.addEventListener('click',e=>{
+  const card=e.target.closest?.('#collection .item-card');
+  if(!card||card.dataset.pageTurning==='1'||e.defaultPrevented)return;
+  const visual=card.querySelector('.item-visual');
+  if(!visual)return;
+  e.preventDefault();
+  e.stopImmediatePropagation();
+  card.dataset.pageTurning='1';
+  const rect=visual.getBoundingClientRect();
+  const page=visual.cloneNode(true);
+  page.classList.add('book-page-turn-clone');
+  Object.assign(page.style,{left:rect.left+'px',top:rect.top+'px',width:rect.width+'px',height:rect.height+'px'});
+  document.body.append(page);
+  visual.style.visibility='hidden';
+  void page.offsetWidth;
+  requestAnimationFrame(()=>page.classList.add('is-turning'));
+  const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  window.setTimeout(()=>{
+   page.remove();
+   visual.style.visibility='';
+   delete card.dataset.pageTurning;
+   if(typeof card.onclick==='function')card.onclick.call(card,e);
+  },reduced?40:620);
+ },true);
+}
+
 })();
