@@ -56,7 +56,7 @@ const orbitBase=imagePool.slice();
 const orbitTracks=(window.MUSIC_META?.tracks||[]).slice(0,18);
 card.innerHTML='<svg aria-hidden="true" width="0" height="0" style="position:absolute"><filter id="archiveLiquidSoft" x="-30%" y="-40%" width="160%" height="180%"><feTurbulence type="fractalNoise" baseFrequency="0.008 0.018" numOctaves="2" seed="8" result="noise"><animate attributeName="baseFrequency" values="0.008 0.018;0.011 0.022;0.008 0.018" dur="2.4s" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="noise" scale="0" xChannelSelector="R" yChannelSelector="G"><animate attributeName="scale" values="0;5;0" dur="2.4s" repeatCount="indefinite"/></feDisplacementMap></filter></svg><div class="archive-stage"><div class="archive-wordline"><span class="word-prefix">A RANDOM ENCOUNTER WITH</span><span class="liquid-word" id="liquidWord">BOOKS</span></div><div class="archive-scene"><div class="archive-orbit" id="archiveOrbit" aria-hidden="true"></div><div class="archive-envelope" id="archiveEnvelope"><div class="env-back"></div><div class="env-lining"></div><div class="env-paper"><strong>A little something, kept for you</strong><div style="height:1px;background:#c8b9a6;margin-top:13px;width:80%"></div><small>FROM THE PRIVATE ARCHIVE</small></div><div class="archive-reveal" id="archiveReveal"></div><div class="env-pocket"></div><div class="env-flap"></div></div></div><p class="letter-caption">OPEN THE ENVELOPE · FIND SOMETHING TO KEEP</p></div>';
 const env=$('#archiveEnvelope'),reveal=$('#archiveReveal'),liquid=$('#liquidWord'),orbit=$('#archiveOrbit');let opened=false,last=null;
-function renderOrbit(items){const groups={BOOK:items.filter(x=>x.kind==='BOOK'),FILM:items.filter(x=>x.kind==='FILM'),MUSIC:items.filter(x=>x.kind==='MUSIC')};const list=[];let cursor=0;while(list.length<12){let added=false;for(const key of ['BOOK','FILM','MUSIC']){const item=groups[key][cursor];if(item){list.push(item);added=true;if(list.length>=12)break;}}if(!added)break;cursor++;}const count=list.length;if(!count)return;orbit.innerHTML=list.map((x,i)=>{const a=(Math.PI*2*i/count)-Math.PI/2;const px=50+47*Math.cos(a),py=50+43*Math.sin(a);const tilt=((i%5)-2)*2;const scale=[.82,1.08,.92,1.18,.88,1.02][i%6];const depth=[.48,.72,.9,1,.62,.82][i%6];const blur=depth<.55?'1.2px':depth<.7?'.5px':'0px';return '<div class="orbit-item" style="--orbit-x:'+px+'%;--orbit-y:'+py+'%;--tilt:'+tilt+'deg;--delay:'+(i*.31)+'s;--card-scale:'+scale+';--card-opacity:'+depth+';--card-blur:'+blur+'"><img src="'+esc(x.img)+'" alt="" loading="lazy" onerror="this.parentElement.remove()"></div>';}).join('');}renderOrbit(orbitBase);
+function renderOrbit(items){const groups={BOOK:items.filter(x=>x.kind==='BOOK'),FILM:items.filter(x=>x.kind==='FILM'),MUSIC:items.filter(x=>x.kind==='MUSIC')};const list=[];let cursor=0;while(list.length<12){let added=false;for(const key of ['BOOK','FILM','MUSIC']){const item=groups[key][cursor];if(item){list.push(item);added=true;if(list.length>=12)break;}}if(!added)break;cursor++;}const count=list.length;if(!count)return;orbit.innerHTML='<div class="orbit-rotating-items">'+list.map((x,i)=>{const a=(Math.PI*2*i/count)-Math.PI/2;const px=50+47*Math.cos(a),py=50+43*Math.sin(a);const tilt=((i%5)-2)*2;const scale=[.92,1.04,.96,1.08,.94,1.02][i%6];const depth=[.72,.86,.96,1,.8,.9][i%6];const blur=depth<.76?'.5px':'0px';return '<div class="orbit-item" style="--orbit-x:'+px+'%;--orbit-y:'+py+'%;--tilt:'+tilt+'deg;--card-scale:'+scale+';--card-opacity:'+depth+';--card-blur:'+blur+'"><img src="'+esc(x.img)+'" alt="" loading="lazy" onerror="this.parentElement.remove()"></div>';}).join('')+'</div>';}renderOrbit(orbitBase);
 const words=['BOOKS','FILMS','MUSIC'];let wordIndex=0;setInterval(()=>{if(!liquid||!liquid.isConnected)return;liquid.classList.add('morphing');setTimeout(()=>{if(!liquid.isConnected)return;wordIndex=(wordIndex+1)%words.length;liquid.textContent=words[wordIndex];liquid.classList.remove('morphing');},280);},2600);
 // Music sleeves are only admitted to the orbit after a real matching cover is found.
 const norm=s=>String(s||'').toLowerCase().replace(/[^a-z0-9가-힣]/g,'');
@@ -432,46 +432,48 @@ document.head.append(meliusOrbitField);
 /* Final orbit layout: exactly twelve evenly spaced covers rotate with one shared ring. */
 const sharedOrbitMotion=document.createElement('style');
 sharedOrbitMotion.textContent=`
-/* One shared rotating ellipse. Covers keep their upright orientation. */
+/* Twelve covers travel together around one fixed wide ellipse. */
 #surprise .archive-orbit{
- z-index:6!important;
- opacity:1!important;
- visibility:visible!important;
- transform:translate(-50%,-50%) rotate(0deg)!important;
- transform-origin:50% 50%!important;
- animation:sharedOrbitSpin 88s linear infinite!important;
+ position:absolute!important;left:50%!important;top:50%!important;
+ width:min(96vw,1680px)!important;height:min(72vh,620px)!important;
+ transform:translate(-50%,-50%)!important;transform-origin:50% 50%!important;
+ animation:none!important;opacity:1!important;visibility:visible!important;
+ overflow:visible!important;z-index:2!important;pointer-events:none!important;
 }
-#surprise .archive-scene:has(.archive-envelope.open) .archive-orbit{opacity:1!important;visibility:visible!important}
-#surprise .orbit-item{
- left:var(--orbit-x)!important;
- top:var(--orbit-y)!important;
- z-index:1!important;
- opacity:1!important;
- visibility:visible!important;
- offset-path:none!important;
+#surprise .archive-orbit .orbit-rotating-items{
+ position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+ transform-origin:50% 50%!important;animation:archiveItemsOrbit 88s linear infinite!important;
+ will-change:transform!important;
+}
+#surprise .archive-orbit .orbit-item{
+ position:absolute!important;left:var(--orbit-x)!important;top:var(--orbit-y)!important;
+ width:clamp(64px,6.4vw,104px)!important;height:clamp(90px,9.1vw,144px)!important;
+ box-sizing:border-box!important;padding:3px!important;display:flex!important;overflow:hidden!important;
+ opacity:1!important;visibility:visible!important;
  transform:translate(-50%,-50%) rotate(var(--tilt,0deg))!important;
- animation:sharedOrbitCounterSpin 88s linear infinite!important;
- animation-delay:0s!important;
+ animation:archiveItemKeepUpright 88s linear infinite!important;
 }
+#surprise .archive-orbit .orbit-item img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important}
+#surprise .archive-scene:has(.archive-envelope.open) .archive-orbit,
+#surprise .archive-scene:has(.archive-envelope.open) .orbit-rotating-items,
+#surprise .archive-scene:has(.archive-envelope.open) .orbit-item{opacity:1!important;visibility:visible!important}
 #surprise .archive-envelope{z-index:5!important}
 #surprise .archive-reveal.show{z-index:8!important}
-@keyframes sharedOrbitSpin{
- from{transform:translate(-50%,-50%) rotate(0deg)}
- to{transform:translate(-50%,-50%) rotate(360deg)}
-}
-@keyframes sharedOrbitCounterSpin{
+@keyframes archiveItemsOrbit{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes archiveItemKeepUpright{
  from{transform:translate(-50%,-50%) rotate(var(--tilt,0deg))}
  to{transform:translate(-50%,-50%) rotate(calc(var(--tilt,0deg) - 360deg))}
 }
 @media(max-width:680px){
- #surprise .archive-orbit{animation-duration:76s!important}
- #surprise .orbit-item{animation-duration:76s!important}
+ #surprise .archive-orbit{width:98vw!important;height:min(60vh,430px)!important}
+ #surprise .archive-orbit .orbit-item{width:clamp(42px,10vw,62px)!important;height:clamp(60px,14vw,86px)!important}
+ #surprise .archive-orbit .orbit-rotating-items,#surprise .archive-orbit .orbit-item{animation-duration:76s!important}
 }
 @media(prefers-reduced-motion:reduce){
- #surprise .archive-orbit,#surprise .orbit-item{animation:none!important}
+ #surprise .archive-orbit .orbit-rotating-items,#surprise .archive-orbit .orbit-item{animation:none!important}
 }
 `;
-
+document.head.append(sharedOrbitMotion);
 
 
 })();
