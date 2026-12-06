@@ -4,7 +4,7 @@
  if(!shelf||!tabs)return;
  tabs.innerHTML='<button class="active" data-kind="all">ALL</button><button data-kind="familiar">EARLY PICKS</button><button data-kind="deep">MORE PICKS</button><button data-kind="live">LIVE SET</button><button data-kind="playlist">PLAYLIST</button>';
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- let kind='all';
+ let kind='all', query='';
  const link=(url,label,cls)=>'<a class="track-platform '+cls+'" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+label+' ↗</a>';
  function render(){
   tabs.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.kind===kind));
@@ -13,19 +13,19 @@
    shelf.innerHTML='<div class="music-playlist-feature"><div class="playlist-disc">♫</div><div><p class="eyebrow">THE LISTENING ARCHIVE</p><h3>'+esc(p.title||'A listening archive')+'</h3><p>'+esc(p.description||'A collection of songs and sounds.')+'</p><a class="track-platform spotify" href="'+esc(p.url||'https://www.youtube.com/results?search_query=Lee+Sangwon+playlist')+'" target="_blank" rel="noopener">OPEN PLAYLIST ↗</a></div></div>';
    return;
   }
-  const tracks=(data.tracks||[]).filter(t=>kind==='all'||t.group===kind);
+  const tracks=(data.tracks||[]).filter(t=>(kind==='all'||t.group===kind)&&(!query||[t.title,t.artist,t.album,t.source].join(' ').toLowerCase().includes(query)));
   shelf.innerHTML='<div class="music-list-intro"><span>'+({all:'SELECTED TRACKS',familiar:'EARLY SHARES',deep:'RECENT DISCOVERIES',live:'LIVE PLAYLIST'}[kind]||'TRACKS')+'</span><span>'+String(tracks.length).padStart(2,'0')+' TRACKS</span></div><div class="track-grid">'+tracks.map(t=>'<article class="track-card"><div class="track-card-top"><span class="track-index">'+esc(t.id)+'</span><span class="track-origin">'+({familiar:'EARLY',deep:'PICK',live:'LIVE'}[t.group]||'TRACK')+'</span></div><h3>'+esc(t.title)+'</h3><p class="track-artist">'+esc(t.artist)+(t.year?' · '+esc(t.year):'')+'</p><div class="track-card-bottom"><span class="track-source">'+esc(t.source)+'</span><div class="track-platforms">'+link(t.spotify,'SPOTIFY','spotify')+link(t.youtube,'YOUTUBE','youtube')+'</div></div></article>').join('')+'</div><p class="music-editorial-note">资料整理自公开社交平台、采访、节目及直播歌单；外链跳转至对应平台搜索结果，曲目可用性以平台及地区版权为准。</p>';
  }
  tabs.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{kind=b.dataset.kind;render();}));
  const style=document.createElement('style');
  style.textContent=`
- .music-intro{margin-top:38px}.music-tabs{gap:clamp(14px,3vw,34px);flex-wrap:wrap}
+ .music-intro{margin-top:38px}.music-tabs{gap:clamp(14px,3vw,34px);flex-wrap:wrap}.music-search{display:flex;align-items:center;gap:12px;margin:18px 0 4px;border-bottom:1px solid #51463d;padding:10px 0}.music-search span{font:9px var(--mono);letter-spacing:.14em;color:#8d8176}.music-search input{width:100%;background:transparent;border:0;outline:0;color:#eee;font:12px var(--mono);letter-spacing:.04em}.music-search input::placeholder{color:#6f665e}
  .music-list-intro{display:flex;justify-content:space-between;padding:22px 0 14px;color:#91867c;font:9px var(--mono);letter-spacing:.14em}
  .track-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
  .track-card{min-width:0;display:flex;flex-direction:column;padding:21px 23px 17px;border:1px solid #39322d;background:linear-gradient(135deg,#1b1715,#11100f);min-height:174px;transition:border-color .25s,transform .25s}
  .track-card:hover{border-color:#8a7868;transform:translateY(-2px)}
  .track-card-top,.track-card-bottom{display:flex;justify-content:space-between;align-items:center;gap:12px}
- .track-index,.track-origin{font:9px var(--mono);letter-spacing:.13em;color:#887c71}.track-origin{color:#b59e89}
+ .track-index,.track-album{font:9px var(--mono);letter-spacing:.08em;color:#887c71}.track-album{color:#b59e89;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:65%}
  .track-card h3{font:italic clamp(23px,2.7vw,32px)/1.08 var(--serif);font-weight:400;color:#eee;margin:22px 0 7px;overflow-wrap:anywhere}
  .track-artist{font:11px var(--mono);letter-spacing:.03em;color:#b0a69c;margin:0 0 18px}
  .track-card-bottom{border-top:1px solid #342e29;padding-top:11px;align-items:center}
@@ -40,5 +40,5 @@
  @media(max-width:760px){.track-grid{grid-template-columns:1fr}.track-card{min-height:0;padding:19px}.track-card-bottom{align-items:flex-end}.music-editorial-note{font-size:8px}.music-playlist-feature{padding:28px 22px;gap:24px;flex-direction:column;align-items:flex-start}.playlist-disc{width:112px;height:112px;flex-basis:112px;font-size:42px}.track-card h3{margin-top:18px}}
  @media(max-width:390px){.track-platform{padding:5px 6px;font-size:7px}.track-source{max-width:44%}}
  `;
- document.head.append(style);render();
+ document.head.append(style);\n const search=document.createElement('label');search.className='music-search';search.innerHTML='<span>SEARCH</span><input type="search" id="musicSearchInput" placeholder="Find a track or artist…" autocomplete="off">';tabs.insertAdjacentElement('afterend',search);\n search.querySelector('input').addEventListener('input',e=>{query=e.target.value.trim().toLowerCase();render();});\n render();
 })();
