@@ -56,12 +56,12 @@ const orbitBase=imagePool.slice();
 const orbitTracks=(window.MUSIC_META?.tracks||[]).slice(0,18);
 card.innerHTML='<svg aria-hidden="true" width="0" height="0" style="position:absolute"><filter id="archiveLiquidSoft" x="-30%" y="-40%" width="160%" height="180%"><feTurbulence type="fractalNoise" baseFrequency="0.008 0.018" numOctaves="2" seed="8" result="noise"><animate attributeName="baseFrequency" values="0.008 0.018;0.011 0.022;0.008 0.018" dur="2.4s" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="noise" scale="0" xChannelSelector="R" yChannelSelector="G"><animate attributeName="scale" values="0;5;0" dur="2.4s" repeatCount="indefinite"/></feDisplacementMap></filter></svg><div class="archive-stage"><div class="archive-wordline"><span class="word-prefix">A RANDOM ENCOUNTER WITH</span><span class="liquid-word" id="liquidWord">BOOKS</span></div><div class="archive-scene"><div class="archive-orbit" id="archiveOrbit" aria-hidden="true"></div><div class="archive-envelope" id="archiveEnvelope"><div class="env-back"></div><div class="env-lining"></div><div class="env-paper"><strong>A little something, kept for you</strong><div style="height:1px;background:#c8b9a6;margin-top:13px;width:80%"></div><small>FROM THE PRIVATE ARCHIVE</small></div><div class="archive-reveal" id="archiveReveal"></div><div class="env-pocket"></div><div class="env-flap"></div></div></div><p class="letter-caption">OPEN THE ENVELOPE · FIND SOMETHING TO KEEP</p></div>';
 const env=$('#archiveEnvelope'),reveal=$('#archiveReveal'),liquid=$('#liquidWord'),orbit=$('#archiveOrbit');let opened=false,last=null;
-function renderOrbit(items){const groups={BOOK:items.filter(x=>x.kind==='BOOK'),FILM:items.filter(x=>x.kind==='FILM'),MUSIC:items.filter(x=>x.kind==='MUSIC')};const list=[];let cursor=0;while(list.length<6){let added=false;for(const key of ['BOOK','FILM','MUSIC']){const item=groups[key][cursor];if(item){list.push(item);added=true;if(list.length>=6)break;}}if(!added)break;cursor++;}const count=list.length;if(!count)return;orbit.innerHTML=list.map((x,i)=>{const a=(Math.PI*2*i/count)-Math.PI/2;const px=50+47*Math.cos(a),py=50+45*Math.sin(a);const tilt=((i%3)-1)*1.5;return '<div class="orbit-item" style="--orbit-x:'+px+'%;--orbit-y:'+py+'%;--tilt:'+tilt+'deg;--delay:'+(i*.35)+'s"><img src="'+esc(x.img)+'" alt="" loading="lazy" onerror="this.parentElement.remove()"></div>';}).join('');}renderOrbit(orbitBase);
+function renderOrbit(items){const groups={BOOK:items.filter(x=>x.kind==='BOOK'),FILM:items.filter(x=>x.kind==='FILM'),MUSIC:items.filter(x=>x.kind==='MUSIC')};const list=[];let cursor=0;while(list.length<6){let added=false;for(const key of ['BOOK','FILM','MUSIC']){const item=groups[key][cursor];if(item){list.push(item);added=true;if(list.length>=6)break;}}if(!added)break;cursor++;}const count=list.length;if(!count)return;orbit.innerHTML=list.map((x,i)=>{const a=(Math.PI*2*i/count)-Math.PI/2;const px=50+48*Math.cos(a),py=50+18*Math.sin(a);const tilt=((i%3)-1)*1.5;return '<div class="orbit-item" style="--orbit-x:'+px+'%;--orbit-y:'+py+'%;--tilt:'+tilt+'deg;--delay:'+(i*.35)+'s"><img src="'+esc(x.img)+'" alt="" loading="lazy" onerror="this.parentElement.remove()"></div>';}).join('');}renderOrbit(orbitBase);
 const words=['BOOKS','FILMS','MUSIC'];let wordIndex=0;setInterval(()=>{if(!liquid||!liquid.isConnected)return;liquid.classList.add('morphing');setTimeout(()=>{if(!liquid.isConnected)return;wordIndex=(wordIndex+1)%words.length;liquid.textContent=words[wordIndex];liquid.classList.remove('morphing');},280);},2600);
 // Music sleeves are only admitted to the orbit after a real matching cover is found.
 const norm=s=>String(s||'').toLowerCase().replace(/[^a-z0-9가-힣]/g,'');
 Promise.all(orbitTracks.map(t=>{const term=encodeURIComponent((t.artist||'')+' '+(t.title||''));return fetch('https://itunes.apple.com/search?term='+term+'&entity=song&limit=5').then(r=>r.ok?r.json():null).then(payload=>{const results=payload?.results||[],wanted=norm(t.title),artist=norm(t.artist);const match=results.find(x=>{const got=norm(x.trackName),gotArtist=norm(x.artistName);return (got===wanted||got.includes(wanted)||wanted.includes(got))&&(!artist||gotArtist.includes(artist)||artist.includes(gotArtist));});return match?.artworkUrl100?{kind:'MUSIC',id:t.id,title:t.title,sub:t.artist||'',img:match.artworkUrl100.replace('100x100bb','600x600bb')}:null;}).catch(()=>null);})).then(found=>{if(!orbit.isConnected)return;const withImages=[...orbitBase,...found.filter(Boolean)];renderOrbit(withImages);});
-function openEntry(x){if(x.kind==='BOOK'){const target=document.querySelector('#collection .item-card[data-id="'+CSS.escape(String(x.id))+'"]');if(target)target.click();}else if(x.kind==='FILM'){const target=document.querySelector('#filmGrid .film-card[data-film-id="'+CSS.escape(String(x.id))+'"]');if(target)target.click();}else if(x.kind==='MUSIC'){const nav=document.querySelector('.topbar nav [data-page="explore"]');if(nav)nav.click();requestAnimationFrame(()=>{const art=document.querySelector('#musicShelf [data-track="'+CSS.escape(String(x.id))+'"]');const row=art?.closest('.track-card');if(row){row.scrollIntoView({behavior:'smooth',block:'center'});row.classList.add('archive-track-focus');setTimeout(()=>row.classList.remove('archive-track-focus'),1800);}});}}
+function openEntry(x){if(x.kind==='BOOK'){const target=document.querySelector('#collection .item-card[data-id="'+CSS.escape(String(x.id))+'"]');if(target)target.click();}else if(x.kind==='FILM'){const target=document.querySelector('#filmGrid .film-card[data-film-id="'+CSS.escape(String(x.id))+'"]');if(target)target.click();}else if(x.kind==='MUSIC'){if(typeof window.openMusicDetail==='function')window.openMusicDetail(x.id);}}
 function draw(){let x=pool[Math.floor(Math.random()*pool.length)];if(last&&x.id===last.id&&x.kind===last.kind)x=pool[(pool.indexOf(x)+1)%pool.length];last=x;opened=true;env.classList.add('open');const art=x.img?'<img class="archive-art" src="'+esc(x.img)+'" alt="'+esc(x.title)+'" onerror="this.remove()">':x.kind==='MUSIC'?'<div class="archive-art archive-music-art" aria-hidden="true"></div>':'<div class="archive-art" style="background:radial-gradient(circle,#a78a75,#46352d);font:34px Georgia;color:#eee">🥀</div>';reveal.innerHTML='<a class="archive-entry-link" href="#" aria-label="Open '+esc(x.title)+'">'+art+'<div class="kind">'+esc(x.kind)+' · '+esc(x.id)+'</div><div class="name">'+esc(x.title)+'</div><div class="archive-sub" style="font:7px var(--mono);margin-top:4px">'+esc(x.sub)+'</div><div class="entry-hint">OPEN IN ARCHIVE ↗</div></a>';reveal.classList.add('show');reveal.querySelector('a').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();openEntry(x);});btn.textContent='DRAW AGAIN ↗';}
 function activate(){if(opened){env.classList.remove('open');reveal.classList.remove('show');opened=false;setTimeout(draw,420)}else draw()}
 btn.onclick=activate;env.addEventListener('click',activate);env.setAttribute('role','button');env.setAttribute('tabindex','0');env.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();activate()}});btn.textContent='DRAW FROM THE ARCHIVE ↗';
@@ -132,31 +132,6 @@ document.head.append(finalTune);
 /* Final layout correction: restrained home title + genuinely full-width discovery */
 const finalComposition=document.createElement('style');
 finalComposition.textContent=`
-/* HOME — smaller, quieter editorial typography */
-#home .hero-center{width:min(92vw,900px)!important}
-#home .hero-center h1{
-  font-family:'Barlow Condensed','Arial Narrow',sans-serif!important;
-  font-style:normal!important;
-  font-weight:300!important;
-  font-size:clamp(58px,8.2vw,112px)!important;
-  line-height:.82!important;
-  letter-spacing:.012em!important;
-  margin:clamp(18px,2.4vw,30px) 0!important;
-  transform:none!important;
-}
-#home .hero-center h1 em{
-  font-family:'Barlow Condensed','Arial Narrow',sans-serif!important;
-  font-style:normal!important;
-  font-weight:300!important;
-  letter-spacing:.012em!important;
-}
-#home .hero-center .eyebrow{font-size:8px!important;letter-spacing:.2em!important}
-#home .hero-cn{font-size:12px!important;letter-spacing:.12em!important;margin-top:18px!important}
-#home .enter-btn{margin-top:26px!important}
-@media(max-width:680px){
-  #home .hero-center h1{font-size:clamp(54px,14vw,82px)!important;line-height:.84!important;letter-spacing:.005em!important;margin:18px 0!important}
-  #home .hero-cn{font-size:11px!important}
-}
 /* DISCOVERY — center the entire composition in the full viewport canvas */
 #surprise{
   position:relative!important;
@@ -219,37 +194,6 @@ document.head.append(finalComposition);
 /* Precision composition pass: pixel-elegant title and centered, non-overlapping reveal */
 const precisionPass=document.createElement('style');
 precisionPass.textContent=`
-/* HOME title: restrained pixel typography, composed as a title rather than a giant slogan */
-#home .hero-center{width:min(92%,980px)!important}
-#home .hero-center h1{
-  font-family:'DotGothic16','IBM Plex Mono',monospace!important;
-  font-style:normal!important;
-  font-weight:400!important;
-  font-size:clamp(42px,6.4vw,82px)!important;
-  line-height:1.12!important;
-  letter-spacing:.055em!important;
-  margin:22px 0 16px!important;
-  text-transform:uppercase!important;
-  text-shadow:0 2px 24px #0008!important;
-}
-#home .hero-center h1 em{
-  font-family:'DotGothic16','IBM Plex Mono',monospace!important;
-  font-style:normal!important;
-  font-weight:400!important;
-  letter-spacing:.025em!important;
-}
-#home .hero-center .eyebrow{
-  font:8px 'IBM Plex Mono',monospace!important;
-  letter-spacing:.22em!important;
-  color:#b5a091!important;
-  opacity:.82!important;
-}
-#home .hero-cn{font-size:11px!important;letter-spacing:.2em!important;color:#c4b2a2!important;margin-top:16px!important}
-#home .enter-btn{margin-top:24px!important}
-@media(max-width:680px){
- #home .hero-center h1{font-size:clamp(32px,9vw,54px)!important;line-height:1.2!important;letter-spacing:.035em!important;margin:18px 0 14px!important}
- #home .hero-center .eyebrow{font-size:7px!important;letter-spacing:.12em!important}
-}
 /* Reset the broken 100vw + left:50% offsets. Keep the section in its real parent canvas. */
 #surprise{
  box-sizing:border-box!important;
@@ -460,5 +404,24 @@ precisionPass.textContent=`
 }
 `;
 document.head.append(precisionPass);
+
+
+/* Wide horizontal orbit only — do not alter the rest of the discovery composition */
+const horizontalOrbit=document.createElement('style');
+horizontalOrbit.textContent=`
+#surprise .archive-orbit{
+ width:min(100%,1480px)!important;
+ height:clamp(150px,34vh,300px)!important;
+ max-height:48%!important;
+}
+#surprise .orbit-item{
+ left:var(--orbit-x)!important;
+ top:var(--orbit-y)!important;
+}
+@media(max-width:680px){
+ #surprise .archive-orbit{width:100%!important;height:clamp(120px,28vh,210px)!important;max-height:44%!important}
+}
+`;
+document.head.append(horizontalOrbit);
 
 })();
