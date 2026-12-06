@@ -73,8 +73,11 @@ async function loadDrawPool(){
 }
 function drawFromArchive(){
  if(!pool.length)return;
- let pick=pool[Math.floor(Math.random()*pool.length)];
- if(pool.length>1&&lastPick&&pick.id===lastPick.id&&pick.kind===lastPick.kind)pick=pool[(pool.indexOf(pick)+1)%pool.length];
+ const categories=['BOOK','FILM','MUSIC'].filter(kind=>pool.some(item=>item.kind===kind));
+ const kind=categories[Math.floor(Math.random()*categories.length)];
+ const candidates=pool.filter(item=>item.kind===kind);
+ let pick=candidates[Math.floor(Math.random()*candidates.length)];
+ if(candidates.length>1&&lastPick&&pick.id===lastPick.id&&pick.kind===lastPick.kind)pick=candidates[(candidates.indexOf(pick)+1)%candidates.length];
  lastPick=pick;
  env.classList.add('note-out');opened=true;
  const art=pick.image?'<img src="'+safe(pick.image)+'" alt="" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;opacity:.9">':'<span style="font:italic 34px Georgia;color:#8d7560;position:absolute;inset:0;display:grid;place-items:center">'+safe(pick.kind==='MUSIC'?'♫':pick.kind==='FILM'?'✳':'❧')+'</span>';
