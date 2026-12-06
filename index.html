@@ -8,7 +8,7 @@
 </head>
 <body>
 <div class="grain"></div>
-<header class="topbar"><a class="wordmark" href="#home" data-page="home">THINGS <i>HE KEEPS</i><small>PRIVATE ARCHIVE / 01</small></a><nav><button data-page="home">HOME</button><button data-page="explore">EXPLORE</button><button data-page="surprise">SURPRISE ME</button></nav><button class="edit-btn" id="editOpen">EDIT CONTENT ↗</button><button class="mobile-menu" id="menuToggle">☰</button></header>
+<header class="topbar"><a class="wordmark" href="#home" data-page="home">THINGS <i>HE KEEPS</i><small>PRIVATE ARCHIVE / 01</small></a><nav><button data-page="home">HOME</button><button data-page="explore">EXPLORE</button><button data-page="surprise">SURPRISE ME</button></nav><div class="language-switch" aria-label="Language"><button data-lang="zh" class="active">中</button><button data-lang="en">EN</button><button data-lang="ko">한국어</button></div><button class="edit-btn" id="editOpen">EDIT CONTENT ↗</button><button class="mobile-menu" id="menuToggle">☰</button></header>
 <main id="app">
 <section class="page active" id="home"><div class="hero-bg"></div><div class="hero-frame"></div><div class="hero-side">WRITTEN IN THE THINGS HE KEEPS</div><div class="hero-center"><p class="eyebrow">AN UNOFFICIAL PERSONAL ARCHIVE · EST. 2026</p><h1>THINGS<br><em>HE KEEPS</em></h1><p class="hero-cn">私 — 关于那些被留下的瞬间</p><button class="enter-btn" data-page="explore">ENTER THE ARCHIVE <span>↗</span></button></div><div class="hero-bottom"><span>01 / A COLLECTION OF FRAGMENTS</span><span>SCROLL TO DISCOVER ↓</span><span>SEOUL · EVERYWHERE</span></div><div class="rose r1">✿</div><div class="rose r2">✿</div><div class="rose r3">✿</div><div class="rose r4">✿</div></section>
 <section class="page" id="explore"><div class="section-head"><div><p class="eyebrow">THE COLLECTION / 001—</p><h2>Collected <i>Fragments.</i></h2><p class="muted">一些被记住的作品、声音与片刻。</p></div><div class="count" id="count">00 ITEMS</div></div><div class="filters" id="filters"></div><div class="collection-grid" id="collection"></div><footer class="page-foot"><span>THINGS HE KEEPS / 私</span><span>EVERYTHING HAS A PLACE.</span></footer></section>
@@ -26,9 +26,17 @@
   const bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));
   const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
   const bundle=JSON.parse(await new Response(stream).text());
-  const style=document.createElement('style');style.textContent=bundle.style;document.head.append(style);
+  const style=document.createElement('style');
+  style.textContent=bundle.style + `
+.language-switch{display:flex;align-items:center;gap:4px;margin-left:auto;margin-right:18px}.language-switch button{font:10px var(--mono);letter-spacing:.08em;color:#888;border:1px solid transparent;padding:8px 9px}.language-switch button.active{color:#eee;border-color:#666}.book-title-stack{margin-top:9px}.book-title-stack .item-title{margin:0 0 5px}.translated-title{font:13px/1.5 var(--cond);letter-spacing:.04em;color:#b4aaa0;margin-top:5px}.detail-copy .book-title-stack h1{font:italic clamp(3rem,6vw,6rem)/.98 var(--serif);margin:0 0 12px}.detail-copy .translated-title{font-size:18px;color:#c6bcb2;margin-bottom:20px}.detail-original-note{font:10px var(--mono);color:#8e8880;letter-spacing:.06em;margin:0 0 24px}.item-title{font-size:24px;line-height:1.15;overflow-wrap:anywhere}.item-creator{margin-top:6px}.language-switch button:hover{color:#fff}@media(max-width:800px){.language-switch{gap:0;margin-right:8px}.language-switch button{padding:7px 5px;font-size:9px}.edit-btn{margin-left:0!important;margin-right:9px!important}}
+`;
+  document.head.append(style);
   const content=document.createElement('script');content.textContent=bundle.content;document.body.append(content);
-  const app=document.createElement('script');app.textContent=bundle.app;document.body.append(app);
+  const metaEncoded=(await (await fetch('./book-meta.gz.b64')).text()).trim();
+  const metaBinary=atob(metaEncoded);const metaBytes=Uint8Array.from(metaBinary,c=>c.charCodeAt(0));
+  const metaStream=new Blob([metaBytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+  window.BOOK_META=JSON.parse(await new Response(metaStream).text());
+  const app=document.createElement('script');app.src='./app.js';document.body.append(app);
  }catch(error){
   document.body.innerHTML='<main style="max-width:680px;margin:15vh auto;padding:24px;color:#eee;background:#111;font:16px/1.8 sans-serif"><h1>网站暂时无法载入</h1><p>请刷新页面重试。如果问题持续，请联系网站维护者。</p></main>';
   console.error(error);
