@@ -56,7 +56,7 @@ const orbitBase=imagePool.slice();
 const orbitTracks=(window.MUSIC_META?.tracks||[]).slice(0,18);
 card.innerHTML='<svg aria-hidden="true" width="0" height="0" style="position:absolute"><filter id="archiveLiquidSoft" x="-30%" y="-40%" width="160%" height="180%"><feTurbulence type="fractalNoise" baseFrequency="0.008 0.018" numOctaves="2" seed="8" result="noise"><animate attributeName="baseFrequency" values="0.008 0.018;0.011 0.022;0.008 0.018" dur="2.4s" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="noise" scale="0" xChannelSelector="R" yChannelSelector="G"><animate attributeName="scale" values="0;5;0" dur="2.4s" repeatCount="indefinite"/></feDisplacementMap></filter></svg><div class="archive-stage"><div class="archive-wordline"><span class="word-prefix">A RANDOM ENCOUNTER WITH</span><span class="liquid-word" id="liquidWord">BOOKS</span></div><div class="archive-scene"><div class="archive-orbit" id="archiveOrbit" aria-hidden="true"></div><div class="archive-envelope" id="archiveEnvelope"><div class="env-back"></div><div class="env-lining"></div><div class="env-paper"><strong>A little something, kept for you</strong><div style="height:1px;background:#c8b9a6;margin-top:13px;width:80%"></div><small>FROM THE PRIVATE ARCHIVE</small></div><div class="archive-reveal" id="archiveReveal"></div><div class="env-pocket"></div><div class="env-flap"></div></div></div><p class="letter-caption">OPEN THE ENVELOPE · FIND SOMETHING TO KEEP</p></div>';
 const env=$('#archiveEnvelope'),reveal=$('#archiveReveal'),liquid=$('#liquidWord'),orbit=$('#archiveOrbit');let opened=false,last=null;
-function renderOrbit(items){const groups={BOOK:items.filter(x=>x.kind==='BOOK'),FILM:items.filter(x=>x.kind==='FILM'),MUSIC:items.filter(x=>x.kind==='MUSIC')};const list=[];let cursor=0;while(list.length<6){let added=false;for(const key of ['BOOK','FILM','MUSIC']){const item=groups[key][cursor];if(item){list.push(item);added=true;if(list.length>=6)break;}}if(!added)break;cursor++;}const count=list.length;if(!count)return;orbit.innerHTML=list.map((x,i)=>{const a=(Math.PI*2*i/count)-Math.PI/2;const px=50+48*Math.cos(a),py=50+18*Math.sin(a);const tilt=((i%3)-1)*1.5;return '<div class="orbit-item" style="--orbit-x:'+px+'%;--orbit-y:'+py+'%;--tilt:'+tilt+'deg;--delay:'+(i*.35)+'s"><img src="'+esc(x.img)+'" alt="" loading="lazy" onerror="this.parentElement.remove()"></div>';}).join('');}renderOrbit(orbitBase);
+function renderOrbit(items){const groups={BOOK:items.filter(x=>x.kind==='BOOK'),FILM:items.filter(x=>x.kind==='FILM'),MUSIC:items.filter(x=>x.kind==='MUSIC')};const list=[];let cursor=0;while(list.length<14){let added=false;for(const key of ['BOOK','FILM','MUSIC']){const item=groups[key][cursor];if(item){list.push(item);added=true;if(list.length>=14)break;}}if(!added)break;cursor++;}const count=list.length;if(!count)return;orbit.innerHTML=list.map((x,i)=>{const a=(Math.PI*2*i/count)-Math.PI/2;const px=50+47*Math.cos(a),py=50+43*Math.sin(a);const tilt=((i%5)-2)*2;const scale=[.82,1.08,.92,1.18,.88,1.02][i%6];const depth=[.48,.72,.9,1,.62,.82][i%6];const blur=depth<.55?'1.2px':depth<.7?'.5px':'0px';return '<div class="orbit-item" style="--orbit-x:'+px+'%;--orbit-y:'+py+'%;--tilt:'+tilt+'deg;--delay:'+(i*.31)+'s;--card-scale:'+scale+';--card-opacity:'+depth+';--card-blur:'+blur+'"><img src="'+esc(x.img)+'" alt="" loading="lazy" onerror="this.parentElement.remove()"></div>';}).join('');}renderOrbit(orbitBase);
 const words=['BOOKS','FILMS','MUSIC'];let wordIndex=0;setInterval(()=>{if(!liquid||!liquid.isConnected)return;liquid.classList.add('morphing');setTimeout(()=>{if(!liquid.isConnected)return;wordIndex=(wordIndex+1)%words.length;liquid.textContent=words[wordIndex];liquid.classList.remove('morphing');},280);},2600);
 // Music sleeves are only admitted to the orbit after a real matching cover is found.
 const norm=s=>String(s||'').toLowerCase().replace(/[^a-z0-9가-힣]/g,'');
@@ -423,5 +423,50 @@ horizontalOrbit.textContent=`
 }
 `;
 document.head.append(horizontalOrbit);
+
+
+/* Melius-like wide floating cover field — orbit only */
+const meliusOrbitField=document.createElement('style');
+meliusOrbitField.textContent=`
+#surprise .archive-orbit{
+ width:min(100%,1560px)!important;
+ height:min(100%,560px)!important;
+ max-height:none!important;
+ border-radius:0!important;
+ transform:translate(-50%,-50%)!important;
+ animation:none!important;
+}
+#surprise .archive-orbit:before,
+#surprise .archive-orbit:after{display:none!important}
+#surprise .orbit-item{
+ left:var(--orbit-x)!important;
+ top:var(--orbit-y)!important;
+ width:clamp(66px,7.2vw,112px)!important;
+ height:clamp(92px,10vw,148px)!important;
+ padding:3px!important;
+ opacity:var(--card-opacity,.85)!important;
+ filter:blur(var(--card-blur,0px))!important;
+ transform:translate(-50%,-50%) rotate(var(--tilt,0deg)) scale(var(--card-scale,1))!important;
+ animation:meliusCardDrift 7s ease-in-out var(--delay,0s) infinite alternate!important;
+ z-index:1!important;
+}
+#surprise .orbit-item img{
+ width:100%!important;height:100%!important;object-fit:cover!important;
+}
+@keyframes meliusCardDrift{
+ 0%{translate:0 -7px;rotate:-1.5deg}
+ 50%{translate:0 5px;rotate:1deg}
+ 100%{translate:0 12px;rotate:-.5deg}
+}
+@media(max-width:680px){
+ #surprise .archive-orbit{width:100%!important;height:100%!important}
+ #surprise .orbit-item{
+  width:clamp(42px,10vw,62px)!important;
+  height:clamp(60px,14vw,86px)!important;
+  opacity:var(--card-opacity,.85)!important;
+ }
+}
+`;
+document.head.append(meliusOrbitField);
 
 })();
