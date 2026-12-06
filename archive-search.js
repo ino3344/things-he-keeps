@@ -5,7 +5,7 @@
   const search = document.createElement('label');
   search.id = 'archiveSearch';
   search.className = 'archive-search';
-  search.innerHTML = '<span>SEARCH THE COLLECTION</span><input type="search" placeholder="Search books, films, titles or creators…" autocomplete="off">';
+  search.innerHTML = '<span>SEARCH BOOKS & FILMS</span><input type="search" placeholder="Search books, films, titles or creators…" autocomplete="off">';
   const head = section.querySelector('.section-head');
   if (head) head.insertAdjacentElement('afterend', search);
   const input = search.querySelector('input');
