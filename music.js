@@ -31,8 +31,9 @@
  .music-intro{margin-top:38px}.music-tabs{gap:clamp(14px,3vw,34px);flex-wrap:wrap}.music-search{display:flex;align-items:center;gap:12px;margin:18px 0 4px;border-bottom:1px solid #51463d;padding:10px 0}.music-search .search-label{font:9px var(--mono);letter-spacing:.14em;color:#8d8176;flex:0 0 auto}.music-search .search-icon{position:relative;display:block;width:15px;height:15px;flex:0 0 15px;opacity:.78}.music-search .search-icon:before{content:'';position:absolute;width:8px;height:8px;border:1.4px solid #c1ad9b;border-radius:50%;left:1px;top:1px}.music-search .search-icon:after{content:'';position:absolute;width:6px;height:1.4px;background:#c1ad9b;transform:rotate(45deg);transform-origin:left center;left:9px;top:10px}.music-search input{width:100%;background:transparent;border:0;outline:0;color:#eee;font:12px var(--mono);letter-spacing:.04em}.music-search input::placeholder{color:#6f665e}
  .music-list-intro{display:flex;justify-content:space-between;padding:22px 0 14px;color:#91867c;font:9px var(--mono);letter-spacing:.14em}
  .track-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
- .track-card{min-width:0;display:flex;flex-direction:column;padding:21px 23px 17px;border:1px solid #39322d;background:linear-gradient(135deg,#1b1715,#11100f);min-height:174px;transition:border-color .25s,transform .25s}
+ .track-card{min-width:0;display:flex;flex-direction:column;padding:0 0 17px;border:1px solid #39322d;background:linear-gradient(135deg,#1b1715,#11100f);min-height:174px;overflow:hidden;transition:border-color .25s,transform .25s}.track-card-top,.track-card h3,.track-artist,.track-card-bottom{margin-left:21px;margin-right:21px}.track-card-top{margin-top:17px}.track-card h3{margin-top:18px}
  .track-card:hover{border-color:#8a7868;transform:translateY(-2px)}
+ .track-artwork{position:relative;width:100%;aspect-ratio:16/7;overflow:hidden;display:flex;align-items:flex-end;padding:15px 18px;background:radial-gradient(circle at 72% 20%,#8d6557 0,transparent 32%),linear-gradient(125deg,#30231f,#171311 68%,#4a3029);isolation:isolate}.track-artwork:before,.track-artwork:after{content:'';position:absolute;border:1px solid rgba(232,211,190,.22);border-radius:50%;z-index:-1}.track-artwork:before{width:46%;aspect-ratio:1;right:9%;top:-35%}.track-artwork:after{width:28%;aspect-ratio:1;right:19%;top:-12%;box-shadow:0 0 0 14px rgba(255,255,255,.025),0 0 0 30px rgba(255,255,255,.02)}.track-artwork img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.82;filter:saturate(.72)}.artwork-monogram{font:italic 36px/1 var(--serif);color:#eee2d6;letter-spacing:-.06em;text-shadow:0 2px 16px #000}.artwork-caption{margin-left:auto;font:8px var(--mono);letter-spacing:.16em;color:#d2bca8;align-self:flex-end}.track-artwork.has-image .artwork-monogram,.track-artwork.has-image .artwork-caption{opacity:.0}
  .track-card-top,.track-card-bottom{display:flex;justify-content:space-between;align-items:center;gap:12px}
  .track-index,.track-album{font:9px var(--mono);letter-spacing:.08em;color:#887c71}.track-album{color:#b59e89;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:65%}
  .track-card h3{font:italic clamp(23px,2.7vw,32px)/1.08 var(--serif);font-weight:400;color:#eee;margin:22px 0 7px;overflow-wrap:anywhere}
@@ -46,11 +47,31 @@
  .music-playlist-feature{margin:32px 0 0;padding:42px;display:flex;gap:36px;align-items:center;border:1px solid #3a332e;background:radial-gradient(ellipse at 25% 50%,#30241e,#141211 65%)}
  .playlist-disc{width:150px;height:150px;flex:0 0 150px;border-radius:50%;display:grid;place-items:center;color:#d5c2af;font:54px var(--serif);background:repeating-radial-gradient(circle,#171311 0 4px,#312721 5px 6px);border:1px solid #766252;box-shadow:0 0 0 9px #201a16,0 0 0 10px #6a5748}
  .music-playlist-feature h3{font:italic clamp(28px,4vw,42px)/1.1 var(--serif);font-weight:400;color:#eee;margin:12px 0}.music-playlist-feature p:not(.eyebrow){font:13px/1.8 var(--cond);color:#aaa098}
- @media(max-width:760px){.track-grid{grid-template-columns:1fr}.track-card{min-height:0;padding:19px}.track-card-bottom{align-items:flex-end}.music-editorial-note{font-size:8px}.music-playlist-feature{padding:28px 22px;gap:24px;flex-direction:column;align-items:flex-start}.playlist-disc{width:112px;height:112px;flex-basis:112px;font-size:42px}.track-card h3{margin-top:18px}}
+ @media(max-width:760px){.track-grid{grid-template-columns:1fr}.track-card{min-height:0;padding:0 0 17px}.track-artwork{aspect-ratio:16/6}.track-card-bottom{align-items:flex-end}.music-editorial-note{font-size:8px}.music-playlist-feature{padding:28px 22px;gap:24px;flex-direction:column;align-items:flex-start}.playlist-disc{width:112px;height:112px;flex-basis:112px;font-size:42px}.track-card h3{margin-top:18px}}
  @media(max-width:390px){.track-platform{padding:5px 6px;font-size:7px}.track-source{max-width:44%}}
  `;
  document.head.append(style);
  const search=document.createElement('label');search.className='music-search';search.innerHTML='<span class="search-icon" aria-hidden="true"></span><span class="search-label">SEARCH</span><input type="search" id="musicSearchInput" placeholder="Find a track or artist…" autocomplete="off">';tabs.insertAdjacentElement('afterend',search);
  search.querySelector('input').addEventListener('input',e=>{query=e.target.value.trim().toLowerCase();render();});
  render();
+ // Load matching cover artwork lazily; fall back to the typographic sleeve when no reliable match exists.
+ const artworkObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
+  if(!entry.isIntersecting)return;
+  const el=entry.target;artworkObserver.unobserve(el);
+  const title=el.dataset.title||'',artist=el.dataset.artist||'';
+  const term=encodeURIComponent(artist+' '+title);
+  fetch('https://itunes.apple.com/search?term='+term+'&entity=song&limit=5')
+   .then(r=>r.ok?r.json():null).then(payload=>{
+    const results=(payload?.results||[]);
+    const norm=s=>String(s||'').toLowerCase().replace(/[^a-z0-9가-힣]/g,'');
+    const wanted=norm(title);
+    const match=results.find(x=>{const got=norm(x.trackName);return got===wanted||got.includes(wanted)||wanted.includes(got);});
+    if(!match?.artworkUrl100)return;
+    const img=document.createElement('img');img.loading='lazy';img.alt=title+' — '+artist+' cover artwork';img.src=match.artworkUrl100.replace('100x100bb','600x600bb');
+    img.onload=()=>el.classList.add('has-image');el.prepend(img);
+   }).catch(()=>{});
+ }),{rootMargin:'180px'});
+ const observeArtwork=()=>document.querySelectorAll('.track-artwork:not([data-observed])').forEach(el=>{el.dataset.observed='1';artworkObserver.observe(el);});
+ observeArtwork();
+ const artworkMutation=new MutationObserver(observeArtwork);artworkMutation.observe(shelf,{childList:true,subtree:true});
 })();
