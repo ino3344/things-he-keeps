@@ -567,26 +567,26 @@
     {
       "id": "M48",
       "title": "utopic dreamer",
-      "artist": "未注明",
+      "artist": "utopic.dreamer（音乐创作者 / 频道）",
       "year": "",
       "group": "deep",
-      "note": "",
-      "source": "User-provided recommendation · 2026-12-06",
+      "note": "相沅在 Spotify 回复中提及的音乐推荐名称。公开资料显示 utopic.dreamer 是以复古氛围、vaporwave 与 ambient 音乐为主的创作者频道；原推荐未指向具体单曲，因此保留为创作者/频道条目。",
+      "source": "Sangwon Spotify recommendation reply · 2026-12-06",
       "sourceUrl": "",
-      "spotify": "https://open.spotify.com/search/utopic%20dreamer",
-      "youtube": "https://www.youtube.com/results?search_query=utopic+dreamer"
+      "spotify": "https://open.spotify.com/search/utopic.dreamer",
+      "youtube": "https://www.youtube.com/@utopicdreamer"
     },
     {
       "id": "M49",
       "title": "60s memories",
-      "artist": "未注明",
-      "year": "",
+      "artist": "Various Artists（合辑）",
+      "year": "2018",
       "group": "deep",
-      "note": "",
-      "source": "User-provided recommendation · 2026-12-06",
+      "note": "相沅在 Spotify 回复中提及的 60s Memories。公开音乐平台可查到 Various Artists 的同名合辑（2018，25 首）；目前无法确认是否与他所指的 Spotify 版本完全相同，因此不擅自补写具体曲目。",
+      "source": "Sangwon Spotify recommendation reply · 2026-12-06",
       "sourceUrl": "",
-      "spotify": "https://open.spotify.com/search/60s%20memories",
-      "youtube": "https://www.youtube.com/results?search_query=60s+memories"
+      "spotify": "https://open.spotify.com/search/60s%20Memories",
+      "youtube": "https://www.youtube.com/results?search_query=60s+Memories+Various+Artists"
     },
     {
       "id": "M50",
