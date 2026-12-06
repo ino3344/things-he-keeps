@@ -35,10 +35,10 @@
   const metaResponse=await fetch('./book-meta.json');
   if(!metaResponse.ok) throw new Error('无法读取静态书籍资料');
   window.BOOK_META=await metaResponse.json();
-  const filmResponse=await fetch('./film-meta.json?v=20261206a');
+  const filmResponse=await fetch('./film-meta.json?v=20261206b');
   if(!filmResponse.ok) throw new Error('无法读取静态电影资料');
   window.FILM_META=await filmResponse.json();
-  const app=document.createElement('script');app.src='./app.js?v=20261206h';document.body.append(app);
+  const app=document.createElement('script');app.src='./app.js?v=20261206i';document.body.append(app);
  }catch(error){
   document.body.innerHTML='<main style="max-width:680px;margin:15vh auto;padding:24px;color:#eee;background:#111;font:16px/1.8 sans-serif"><h1>网站暂时无法载入</h1><p>请刷新页面重试。如果问题持续，请联系网站维护者。</p></main>';
   console.error(error);
