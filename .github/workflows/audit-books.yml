@@ -3,8 +3,7 @@ on:
   push:
     branches: [main]
     paths:
-      - '.github/workflows/audit-books.yml'
-      - 'scripts/**'
+      - 'scripts/scrape_yes24.py'
 permissions:
   contents: write
 jobs:
