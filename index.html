@@ -7,7 +7,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;500;600&family=IBM+Plex+Mono:wght@300;400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
 </head>
 <body>
-<div class="grain"></div>
+<div class="grain"></div><div id="site-soundtrack" aria-label="网站背景音乐：杨花大桥"><iframe title="杨花大桥 — Spotify" src="https://open.spotify.com/embed/track/7saJl9V0kRYGWuyeURHYNU?utm_source=generator&theme=0" width="320" height="152" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></div>
 <header class="topbar"><a class="wordmark" href="#home" data-page="home">THINGS <i>HE KEEPS</i><small>PRIVATE ARCHIVE / 01</small></a><nav><button data-page="home">HOME</button><button data-page="explore">EXPLORE</button><button data-page="surprise">SURPRISE ME</button></nav><div class="language-switch" aria-label="Language"><button data-lang="zh" class="active">中</button><button data-lang="en">EN</button><button data-lang="ko">한국어</button></div><button class="edit-btn" id="editOpen">EDIT CONTENT ↗</button><button class="mobile-menu" id="menuToggle">☰</button></header>
 <main id="app">
 <section class="page active" id="home"><div class="hero-bg"></div><div class="hero-frame"></div><div class="hero-side">WRITTEN IN THE THINGS HE KEEPS</div><div class="hero-center"><p class="eyebrow">AN UNOFFICIAL PERSONAL ARCHIVE · EST. 2026</p><h1>THINGS<br><em>HE KEEPS</em></h1><p class="hero-cn">私 — 关于那些被留下的瞬间</p><button class="enter-btn" data-page="explore">ENTER THE ARCHIVE <span>↗</span></button></div><div class="hero-bottom"><span>01 / A COLLECTION OF FRAGMENTS</span><span>SCROLL TO DISCOVER ↓</span><span>SEOUL · EVERYWHERE</span></div><div class="rose r1">✿</div><div class="rose r2">✿</div><div class="rose r3">✿</div><div class="rose r4">✿</div></section>
@@ -28,6 +28,8 @@
   const bundle=JSON.parse(await new Response(stream).text());
   const style=document.createElement('style');
   style.textContent=bundle.style + `
+
+#site-soundtrack{position:fixed;z-index:120;right:22px;bottom:20px;width:320px;height:152px;border:1px solid rgba(207,184,166,.24);background:rgba(12,10,9,.94);box-shadow:0 12px 44px rgba(0,0,0,.42);backdrop-filter:blur(12px);overflow:hidden;transition:opacity .25s,transform .25s}#site-soundtrack iframe{display:block;border:0;width:100%;height:152px}#site-soundtrack:hover{transform:translateY(-3px)}@media(max-width:600px){#site-soundtrack{right:10px;bottom:10px;width:min(320px,calc(100vw - 20px));height:152px}}
 /* Rose motif: retain the original floating flower placement, refine the silhouette. */
 .rose{font-size:0!important;line-height:1!important;filter:drop-shadow(0 5px 12px rgba(80,12,25,.22));}
 .rose:before{content:'🥀';display:block;font-family:system-ui,sans-serif;font-size:clamp(24px,3vw,42px);line-height:1;transform:rotate(-12deg);}
