@@ -61,20 +61,20 @@ let opened=false, pool=[], lastPick=null;
 const safe=s=>String(s??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 async function loadDrawPool(){
  try{
-  const [bundleResponse,filmResponse,musicResponse]=await Promise.all([
-   fetch('./site.bundle.gz.b64'),fetch('./film-meta.json?v=20261206b'),fetch('./music-meta.json?v=20261206d')
+  const [bundleResponse,bookResponse,filmResponse,musicResponse]=await Promise.all([
+   fetch('./site.bundle.gz.b64'),fetch('./book-meta.json?v=20261206a'),fetch('./film-meta.json?v=20261206b'),fetch('./music-meta.json?v=20261206d')
   ]);
-  if(!bundleResponse.ok||!filmResponse.ok||!musicResponse.ok)throw new Error('Archive data unavailable');
+  if(!bundleResponse.ok||!bookResponse.ok||!filmResponse.ok||!musicResponse.ok)throw new Error('Archive data unavailable');
   const encoded=(await bundleResponse.text()).trim(),binary=atob(encoded),bytes=Uint8Array.from(binary,ch=>ch.charCodeAt(0));
   const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
   const bundle=JSON.parse(await new Response(stream).text());
   const script=document.createElement('script');script.textContent=bundle.content;document.body.append(script);
-  const films=(await filmResponse.json()).films||[],music=(await musicResponse.json()).tracks||[];
+  const bookMeta=await bookResponse.json(),films=(await filmResponse.json()).films||[],music=(await musicResponse.json()).tracks||[];
   const books=window.ARCHIVE_DEFAULT?.items||[];
   pool=[
-   ...books.map(x=>({kind:'BOOK',id:x.id,title:x.title||x.originalTitle,subtitle:x.creator||x.author||'',image:x.image||'',year:x.year||'',description:x.description||x.summary||'',target:'./#explore'})),
+   ...books.map(x=>{const m=bookMeta[String(x.id)]||{};return {kind:'BOOK',id:x.id,title:x.title||m.translations?.zh||m.originalTitle,subtitle:x.creator||x.author||m.creator||'',image:m.image||x.image||'',year:m.year||x.year||'',description:m.description||x.description||x.summary||'',target:'./#explore'};}),
    ...films.map(x=>({kind:'FILM',id:x.id,title:typeof x.title==='object'?(x.title.zh||x.original):x.title,subtitle:x.original||'',image:x.poster||'',year:x.year||'',description:x.synopsis?.zh||'',target:''})),
-   ...music.map(x=>({kind:'MUSIC',id:x.id,title:x.title,subtitle:x.artist||'',image:'',year:x.year||'',description:x.note||'',target:''}))
+   ...music.map(x=>({kind:'MUSIC',id:x.id,title:x.title,subtitle:x.artist||'',image:'',year:x.year||'',description:x.note||'',spotify:x.spotify||'',target:''}))
   ].filter(x=>x.title);
   open.disabled=!pool.length;
   if(!pool.length)reveal.textContent='No archive items could be loaded.';
@@ -92,6 +92,16 @@ function drawFromArchive(){
  const art=pick.image?'<img src="'+safe(pick.image)+'" alt="">':'<span style="font:italic 38px Georgia;color:#8d7560">'+safe(pick.kind==='MUSIC'?'♫':pick.kind==='FILM'?'✳':'❧')+'</span>';
  reveal.innerHTML='<div class="draw-card"><div class="draw-art">'+art+'</div><div class="draw-meta"><div class="draw-kind">'+safe(pick.kind)+' / '+safe(pick.id)+'</div><div class="draw-title">'+safe(pick.title)+'</div><div class="draw-subtitle">'+safe(pick.subtitle)+(pick.year?' · '+safe(pick.year):'')+'</div></div></div>';
  reveal.classList.remove('show');void reveal.offsetWidth;reveal.classList.add('show');
+ if(pick.kind==='MUSIC'){
+  const term=encodeURIComponent(pick.title+' '+pick.subtitle);
+  fetch('https://itunes.apple.com/search?term='+term+'&entity=song&limit=6').then(r=>r.ok?r.json():null).then(data=>{
+   if(!data?.results?.length||lastPick!==pick)return;
+   const norm=v=>String(v||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+   const titleKey=norm(pick.title),artistKey=norm(pick.subtitle);
+   const match=data.results.find(x=>norm(x.trackName)===titleKey&&norm(x.artistName).includes(artistKey.slice(0,Math.min(8,artistKey.length))))||data.results.find(x=>norm(x.trackName)===titleKey);
+   if(match?.artworkUrl100){const img=document.createElement('img');img.src=match.artworkUrl100.replace('100x100bb','600x600bb');img.alt='';const holder=reveal.querySelector('.draw-art');if(holder&&lastPick===pick){holder.innerHTML='';holder.append(img);}}
+  }).catch(()=>{});
+ }
  open.textContent='DRAW AGAIN ↗';
 }
 function openEnvelope(){if(!opened){drawFromArchive();}else{drawFromArchive();}}
