@@ -660,4 +660,10 @@ sangwonStyle.textContent=`
 `;
 document.head.append(sangwonStyle);
 
+
+/* HOMEPAGE ROSE: brighter, clearer focal accents. */
+const roseBrightness=document.createElement('style');
+roseBrightness.textContent=`.rose{opacity:.94!important;filter:brightness(1.72) saturate(1.42) drop-shadow(0 5px 13px rgba(160,48,67,.42))!important}#home .rose:before{filter:brightness(1.12) saturate(1.18)!important;text-shadow:0 0 18px rgba(190,92,106,.28)}`;
+document.head.append(roseBrightness);
+
 })();
