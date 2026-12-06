@@ -56,7 +56,19 @@ const orbitBase=imagePool.slice();
 const orbitTracks=(window.MUSIC_META?.tracks||[]).slice(0,18);
 card.innerHTML='<svg aria-hidden="true" width="0" height="0" style="position:absolute"><filter id="archiveLiquidSoft" x="-30%" y="-40%" width="160%" height="180%"><feTurbulence type="fractalNoise" baseFrequency="0.008 0.018" numOctaves="2" seed="8" result="noise"><animate attributeName="baseFrequency" values="0.008 0.018;0.011 0.022;0.008 0.018" dur="2.4s" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="noise" scale="0" xChannelSelector="R" yChannelSelector="G"><animate attributeName="scale" values="0;5;0" dur="2.4s" repeatCount="indefinite"/></feDisplacementMap></filter></svg><div class="archive-stage"><div class="archive-wordline"><span class="word-prefix">A RANDOM ENCOUNTER WITH</span><span class="liquid-word" id="liquidWord">BOOKS</span></div><div class="archive-scene"><div class="archive-orbit" id="archiveOrbit" aria-hidden="true"></div><div class="archive-envelope" id="archiveEnvelope"><div class="env-back"></div><div class="env-lining"></div><div class="env-paper"><strong>A little something, kept for you</strong><div style="height:1px;background:#c8b9a6;margin-top:13px;width:80%"></div><small>FROM THE PRIVATE ARCHIVE</small></div><div class="archive-reveal" id="archiveReveal"></div><div class="env-pocket"></div><div class="env-flap"></div></div></div><p class="letter-caption">OPEN THE ENVELOPE · FIND SOMETHING TO KEEP</p></div>';
 const env=$('#archiveEnvelope'),reveal=$('#archiveReveal'),liquid=$('#liquidWord'),orbit=$('#archiveOrbit');let opened=false,last=null;
-function renderOrbit(items){const groups={BOOK:items.filter(x=>x.kind==='BOOK'),FILM:items.filter(x=>x.kind==='FILM'),MUSIC:items.filter(x=>x.kind==='MUSIC')};const list=[];let cursor=0;while(list.length<12){let added=false;for(const key of ['BOOK','FILM','MUSIC']){const item=groups[key][cursor];if(item){list.push(item);added=true;if(list.length>=12)break;}}if(!added)break;cursor++;}const count=list.length;if(!count)return;orbit.innerHTML='<div class="orbit-rotating-items">'+list.map((x,i)=>{const a=(Math.PI*2*i/count)-Math.PI/2;const px=50+47*Math.cos(a),py=50+43*Math.sin(a);const tilt=((i%5)-2)*2;const scale=[.92,1.04,.96,1.08,.94,1.02][i%6];const depth=[.72,.86,.96,1,.8,.9][i%6];const blur=depth<.76?'.5px':'0px';return '<div class="orbit-item" style="--orbit-x:'+px+'%;--orbit-y:'+py+'%;--tilt:'+tilt+'deg;--card-scale:'+scale+';--card-opacity:'+depth+';--card-blur:'+blur+'"><img src="'+esc(x.img)+'" alt="" loading="lazy" onerror="this.parentElement.remove()"></div>';}).join('')+'</div>';}renderOrbit(orbitBase);
+function renderOrbit(items){
+ const groups={BOOK:items.filter(x=>x.kind==='BOOK'),FILM:items.filter(x=>x.kind==='FILM'),MUSIC:items.filter(x=>x.kind==='MUSIC')};
+ const list=[];let cursor=0;
+ while(list.length<12){let added=false;for(const key of ['BOOK','FILM','MUSIC']){const item=groups[key][cursor];if(item){list.push(item);added=true;if(list.length>=12)break;}}if(!added)break;cursor++;}
+ const count=list.length;if(!count)return;
+ orbit.innerHTML='<div class="orbit-rotating-items">'+list.map((x,i)=>{
+  const a=(Math.PI*2*i/count)-Math.PI/2;
+  const px=50+47*Math.cos(a),py=50+43*Math.sin(a);
+  const tilt=((i%5)-2)*2;
+  const scale=[.94,1.02,.97,1.05,.95,1][i%6];
+  return '<div class="orbit-item" style="--orbit-x:'+px+'%;--orbit-y:'+py+'%;--tilt:'+tilt+'deg;--card-scale:'+scale+'"><img src="'+esc(x.img)+'" alt="" loading="lazy" onerror="this.parentElement.remove()"></div>';
+ }).join('')+'</div>';
+}renderOrbit(orbitBase);
 const words=['BOOKS','FILMS','MUSIC'];let wordIndex=0;setInterval(()=>{if(!liquid||!liquid.isConnected)return;liquid.classList.add('morphing');setTimeout(()=>{if(!liquid.isConnected)return;wordIndex=(wordIndex+1)%words.length;liquid.textContent=words[wordIndex];liquid.classList.remove('morphing');},280);},2600);
 // Music sleeves are only admitted to the orbit after a real matching cover is found.
 const norm=s=>String(s||'').toLowerCase().replace(/[^a-z0-9가-힣]/g,'');
@@ -475,5 +487,107 @@ sharedOrbitMotion.textContent=`
 `;
 document.head.append(sharedOrbitMotion);
 
+
+
+
+/* THE KEEPSAKE EDITION — visual skin only; archive structure and interactions stay intact */
+const keepsakeSkin=document.createElement('style');
+keepsakeSkin.textContent=`
+:root{--ink:#17120f;--ink-soft:#211914;--paper:#d8c9b6;--paper-dim:#b7a590;--sepia:#92745c;--wine:#74483f;--line:rgba(190,158,126,.24);--serif:'Playfair Display',Georgia,serif;--mono:'IBM Plex Mono',monospace}
+html{background:#130f0d}
+body{background:radial-gradient(ellipse at 50% 0%,#30231c 0%,#1b1511 48%,#120f0d 100%)!important;color:#d8cbbb!important}
+body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,rgba(105,70,48,.045),transparent 18%,transparent 82%,rgba(105,70,48,.04)),repeating-linear-gradient(0deg,rgba(224,198,166,.012) 0 1px,transparent 1px 4px);mix-blend-mode:screen;opacity:.55}
+.grain{opacity:.18!important;mix-blend-mode:soft-light!important}
+.topbar{background:rgba(22,17,14,.94)!important;border-bottom:1px solid var(--line)!important;box-shadow:0 8px 30px #08060555!important;backdrop-filter:blur(14px)}
+.wordmark{color:#e3d6c6!important;letter-spacing:.13em!important}
+.wordmark i{color:#b28e78!important}
+.wordmark small,.topbar nav button,.edit-btn,.language-switch button{color:#a99683!important}
+.topbar nav button{letter-spacing:.16em!important;transition:color .25s,border-color .25s!important}
+.topbar nav button:hover,.topbar nav button.current,.language-switch button.active{color:#ead8c3!important;border-color:#92745c!important}
+.edit-btn{border-color:var(--line)!important}
+.page{background:transparent!important;color:#d8cbbb!important}
+.eyebrow,.count,.muted,.page-foot,.music-bottomline,.film-footnote{color:#a18d79!important}
+h1,h2,h3,.section-head h2,.series-head h3{color:#e4d6c5!important}
+.section-head{border-bottom:1px solid var(--line)!important}
+.section-head h2,.series-head h3{font-family:var(--serif)!important;font-weight:400!important;letter-spacing:-.035em!important}
+.section-head h2 i,.series-head h3 i{color:#b28d76!important}
+#home{background-color:#17110e!important}
+#home .hero-bg{filter:sepia(.28) saturate(.72) brightness(.76)!important}
+#home .hero-frame{border-color:rgba(195,164,133,.34)!important}
+#home .hero-center h1{font-family:var(--serif)!important;font-weight:400!important;letter-spacing:-.045em!important;text-shadow:0 8px 36px #0008!important}
+#home .hero-center h1 em{color:#c19a80!important}
+#home .hero-cn{color:#c2ae99!important;letter-spacing:.18em!important}
+#home .eyebrow,#home .hero-bottom,#home .hero-side{color:#a48c77!important}
+#home .enter-btn{border-color:#9d8069!important;color:#e0cbb5!important;background:rgba(35,24,19,.32)!important}
+#home .enter-btn:hover{background:#765044!important;color:#f4e8d9!important}
+#home .rose{opacity:.25!important;filter:sepia(.5) saturate(.7)!important}
+#explore,#films,#music,#guestbook,#detail{background:linear-gradient(180deg,rgba(39,29,23,.32),rgba(18,14,12,.12))!important}
+#collection .item-card{background:linear-gradient(145deg,#30241d,#1c1612)!important;border:1px solid rgba(184,151,119,.2)!important;box-shadow:0 14px 34px #08060555!important}
+#collection .item-visual{background:#211812!important}
+#collection .item-title{font-family:var(--serif)!important;font-weight:400!important;color:#e4d5c3!important}
+#collection .item-creator{color:#a99480!important}
+#collection .item-card:hover{border-color:rgba(190,151,116,.48)!important;filter:drop-shadow(0 14px 18px #0008)!important}
+#films .film-card{background:#211914!important;border:1px solid rgba(186,151,118,.24)!important;box-shadow:0 12px 32px #08060566!important}
+#films .film-poster{border-color:#2a201a!important;box-shadow:inset 0 0 0 1px #b49a7b22!important}
+#films .film-card h3,#films .film-title{font-family:var(--serif)!important;font-weight:400!important;color:#e6d8c7!important}
+#films .film-card p,#films .film-meta{color:#a99581!important}
+#films .film-scroll-hint{color:#a38b76!important}
+#music .music-intro{border-top:1px solid var(--line)!important;border-bottom:1px solid var(--line)!important;color:#c7b49f!important}
+#music .music-intro p{font:italic clamp(22px,3vw,34px)/1.2 var(--serif)!important;color:#e1d1be!important}
+#music .music-intro span{color:#a38c77!important}
+#music .music-tabs{border-bottom:1px solid var(--line)!important}
+#music .music-tabs button,#music .music-tabs button i{color:#a99480!important}
+#music .music-tabs button.active,#music .music-tabs button:hover{color:#e6d6c4!important;border-color:#a17f66!important}
+#music .track-card{background:linear-gradient(145deg,#30241d,#1d1713)!important;border:1px solid rgba(186,151,118,.22)!important;box-shadow:0 12px 30px #08060555!important}
+#music .track-info h3{font-family:var(--serif)!important;font-weight:400!important;color:#e5d5c3!important}
+#music .track-info p,#music .track-origin,#music .track-index,#music .track-source{color:#a99581!important}
+#music .track-platform{border-color:var(--line)!important;color:#c4aa92!important}
+#music .track-artwork{box-shadow:0 0 0 8px #181310,0 0 0 9px #80634d,0 8px 24px #0009!important}
+#detail .back-link{color:#bba58f!important}
+#detail .detail-copy h1,#detail h1{font-family:var(--serif)!important;font-weight:400!important;color:#eadbc9!important}
+#detail .detail-copy p,#detail .detail-copy .detail-meta{color:#b8a48f!important}
+#guestbook .guestbook-card,#guestbook .guestbook-form,#guestbook .guestbook-entry{background:#241b16!important;border-color:var(--line)!important}
+#guestbook input,#guestbook textarea{background:#17120f!important;color:#e0d1bf!important;border-color:#765f4d!important}
+button,.outline-btn,.solid-btn,.text-btn{transition:background .25s,border-color .25s,color .25s,transform .25s!important}
+.outline-btn,.solid-btn{border-color:#94745b!important;color:#e3d0bb!important}
+.outline-btn:hover,.solid-btn:hover{background:#745044!important;color:#f3e7d8!important}
+.modal-panel{background:#211914!important;border:1px solid var(--line)!important;color:#e1d2c0!important}
+#surprise .archive-wordline .word-prefix{color:#a48a74!important}
+#surprise .liquid-word{font-family:var(--serif)!important;color:#d9b99d!important}
+#surprise .archive-orbit{
+ position:absolute!important;left:50%!important;top:50%!important;
+ width:min(96vw,1680px)!important;height:min(72vh,620px)!important;
+ max-width:none!important;max-height:none!important;border-radius:50%!important;
+ transform:translate(-50%,-50%)!important;transform-origin:50% 50%!important;
+ animation:none!important;overflow:visible!important;z-index:2!important;
+ opacity:1!important;visibility:visible!important;pointer-events:none!important
+}
+#surprise .archive-orbit .orbit-rotating-items{
+ position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+ transform-origin:50% 50%!important;animation:keepsakeOrbit 100s linear infinite!important;
+ will-change:transform!important
+}
+#surprise .archive-orbit .orbit-item{
+ position:absolute!important;left:var(--orbit-x)!important;top:var(--orbit-y)!important;
+ offset-path:none!important;offset-distance:auto!important;
+ width:clamp(58px,5.5vw,88px)!important;height:clamp(82px,7.8vw,118px)!important;
+ box-sizing:border-box!important;padding:3px!important;display:flex!important;overflow:hidden!important;
+ transform:translate(-50%,-50%) rotate(var(--tilt,0deg))!important;
+ animation:keepsakeUpright 100s linear infinite!important;
+ opacity:1!important;visibility:visible!important
+}
+#surprise .archive-orbit .orbit-item img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;filter:sepia(.16) saturate(.82)!important}
+#surprise .archive-envelope{z-index:5!important}
+#surprise .archive-reveal.show{z-index:8!important}
+@keyframes keepsakeOrbit{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes keepsakeUpright{from{transform:translate(-50%,-50%) rotate(var(--tilt,0deg))}to{transform:translate(-50%,-50%) rotate(calc(var(--tilt,0deg) - 360deg))}}
+@media(max-width:680px){
+ #surprise .archive-orbit{width:98vw!important;height:min(60vh,430px)!important}
+ #surprise .archive-orbit .orbit-item{width:clamp(42px,10vw,58px)!important;height:clamp(60px,14vw,82px)!important}
+ #surprise .archive-orbit .orbit-rotating-items,#surprise .archive-orbit .orbit-item{animation-duration:100s!important}
+}
+@media(prefers-reduced-motion:reduce){#surprise .archive-orbit .orbit-rotating-items,#surprise .archive-orbit .orbit-item{animation:none!important}}
+`;
+document.head.append(keepsakeSkin);
 
 })();
