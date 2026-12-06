@@ -34,7 +34,7 @@ const BOOK_META = window.BOOK_META || {};
  @media(max-width:850px){.film-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}}@media(max-width:560px){.film-grid{grid-template-columns:1fr;gap:32px}.film-card{max-width:380px;margin:auto}.film-title{font-size:32px}}
  `;document.head.append(filmStyle);
  function renderFilms(){const grid=$('#filmGrid');if(!grid)return;grid.innerHTML=filmData.map(f=>`<article class="film-card"><div class="film-poster"><img src="${esc(f.poster)}" alt="${esc(f.original)} poster" loading="lazy"><span class="film-index">${f.id} / FILM</span></div><div class="film-meta"><span>${f.year} · ${f.runtime}</span><span>${esc(f.rating)} · ${esc(f.genres[lang])}</span></div><h3 class="film-title">${esc(f.title[lang])}</h3><div class="film-original">${esc(f.original)}</div><div class="film-facts">${lang==='zh'?'烂番茄影评人':'TOMATOMETER'} ${f.critics}%　·　${lang==='zh'?'观众评分':'AUDIENCE'} ${f.audience}%</div><p class="film-synopsis">${esc(f.synopsis[lang])}</p><p class="film-note">${esc(f.note[lang])}</p><a class="film-source" href="${esc(f.source)}" target="_blank" rel="noopener">${esc(f.sourceLabel)} ↗</a></article>`).join('');}
- function bookDescription(x){const d=x.descriptionI18n?.[lang];if(d&&!d.includes('现有公开资料未提供')&&!d.includes('available source does not provide')&&!d.includes('공개된 원자료에 추가 판본 정보'))return d;const raw=x.description||'';if(raw.includes('상원의 독서 기록에 포함된 책입니다'))return lang==='zh'?'简介待核对，暂不以推测内容代替原书简介。':lang==='en'?'Synopsis pending verification.':'책 소개 확인 중입니다.';return raw;}
+ function bookDescription(x){const d=x.descriptionI18n?.[lang];if(d&&!d.includes('现有公开资料未提供')&&!d.includes('available source does not provide')&&!d.includes('공개된 원자료에 추가 판본 정보'))return d;const raw=x.description||'';if(raw.includes('상원의 독서 기록에 포함된 책입니다'))return lang==='zh'?'简介待核对，暂不以推测内容代替原书简介。':lang==='en'?'Synopsis pending verification.':'책 소개 확인 중입니다.';return raw|| (lang==='zh'?'简介暂缺，待可靠书目资料补充。':lang==='en'?'Synopsis unavailable in the linked bibliographic records.':'확인 가능한 서지 자료에 소개글이 없습니다.');}
  const bookCache=(()=>{try{return JSON.parse(localStorage.getItem('things-he-keeps-book-api-cache-v2')||'{}')}catch(e){return {}}})();
  function normalizeBookTitle(v){return String(v||'').normalize('NFKC').toLocaleLowerCase().replace(/[^\p{L}\p{N}]/gu,'');}
  function titleMatch(target,candidate){const a=normalizeBookTitle(target),b=normalizeBookTitle(candidate);return a&&b&&(a===b||b.includes(a)||a.includes(b)&&b.length/a.length>.72);}
@@ -51,8 +51,11 @@ const BOOK_META = window.BOOK_META || {};
    const r=await fetch('https://www.googleapis.com/books/v1/volumes?q='+encodeURIComponent(q)+'&maxResults=20&printType=books');
    if(r.ok){
     const j=await r.json();
-    const hits=(j.items||[]).map(v=>{const z=v.volumeInfo||{},im=z.imageLinks||{},cover=im.extraLarge||im.large||im.medium||im.thumbnail||im.smallThumbnail||'',authors=(z.authors||[]).join(' '),language=z.language||'';return {v,z,cover,score:(norm(z.title)===norm(target)?10:5)+(language===expected?4:0)+(sameAuthor(authors)?4:0)+(cover?3:0)+(z.description?2:0)};}).filter(x=>sameTitle(x.z.title)&&sameAuthor((x.z.authors||[]).join(' '))&&(!x.z.language||x.z.language===expected)).sort((x,y)=>y.score-x.score);
-    const hit=hits.find(x=>x.cover)||hits[0];
+    const hits=(j.items||[]).map(v=>{const z=v.volumeInfo||{},im=z.imageLinks||{},cover=im.extraLarge||im.large||im.medium||im.thumbnail||im.smallThumbnail||'',authors=(z.authors||[]).join(' '),language=z.language||'';return {v,z,cover,score:(norm(z.title)===norm(target)?10:5)+(language===expected?4:0)+(sameAuthor(authors)?4:0)+(cover?3:0)+(z.description?2:0)};}).filter(x=>sameTitle(x.z.title)).sort((x,y)=>y.score-x.score);
+    const preferred=hits.filter(x=>sameAuthor((x.z.authors||[]).join(' '))&&(!x.z.language||x.z.language===expected));
+    const authorMatches=hits.filter(x=>sameAuthor((x.z.authors||[]).join(' ')));
+    const ranked=preferred.length?preferred:authorMatches.length?authorMatches:hits;
+    const hit=ranked.find(x=>x.cover)||ranked[0];
     if(hit){const z=hit.z;let d=String(z.description||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();if(d.length>620)d=d.slice(0,617)+'…';return {image:hit.cover.replace(/^http:/,'https:').replace('&edge=curl',''),year:(z.publishedDate||'').slice(0,4),description:d,source:'Google Books',sourceUrl:z.infoLink||('https://books.google.com/books?id='+hit.v.id)};}
    }
   }catch(e){}
@@ -60,7 +63,7 @@ const BOOK_META = window.BOOK_META || {};
    const p=new URLSearchParams({title:target,limit:'12'});if(author)p.set('author',author.split(/[;,，、]/)[0]);
    const r=await fetch('https://openlibrary.org/search.json?'+p.toString());if(!r.ok)return null;
    const j=await r.json(),docs=(j.docs||[]).filter(d=>sameTitle(d.title)&&sameAuthor((d.author_name||[]).join(' '))).sort((x,y)=>(y.cover_i?1:0)-(x.cover_i?1:0));
-   const d=docs.find(x=>x.cover_i)||docs[0];if(!d)return null;
+   const authorDocs=docs.filter(x=>sameAuthor((x.author_name||[]).join(' ')));const ranked=authorDocs.length?authorDocs:docs;const d=ranked.find(x=>x.cover_i)||ranked[0];if(!d)return null;
    let desc=typeof d.first_sentence==='string'?d.first_sentence:Array.isArray(d.first_sentence)?d.first_sentence[0]||'':'';
    if(!desc&&d.key){try{const w=await fetch('https://openlibrary.org'+d.key+'.json');if(w.ok){const v=await w.json();desc=typeof v.description==='string'?v.description:v.description?.value||'';}}catch(e){}}
    if(desc.length>620)desc=desc.slice(0,617)+'…';
@@ -74,7 +77,7 @@ const BOOK_META = window.BOOK_META || {};
     const m=await lookupBook(item);bookCache[item.id]=m||{checked:true};if(!m)return;
     if(m.image)item.image=m.image;
     if(m.year)item.year=m.year;
-    if(m.description){item.description=m.description;item.descriptionI18n={};}
+    item.description=m.description||'';item.descriptionI18n={};
     if(m.source){item.metadataSource=m.source;item.metadataUrl=m.sourceUrl;}
    }));
    try{localStorage.setItem('things-he-keeps-book-api-cache-v2',JSON.stringify(bookCache));localStorage.setItem('things-he-keeps-books-v1-data',JSON.stringify(data));}catch(e){}
