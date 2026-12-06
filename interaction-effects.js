@@ -477,7 +477,7 @@ meliusOrbitField.textContent=`
  display:flex!important;
  overflow:hidden!important;
  /* Counter-rotate each cover so the artwork stays upright as it travels around the ring. */
- rotate:0deg!important;
+ rotate:0deg;
  animation:orbitCounter 88s linear infinite!important;
  animation-delay:0s!important;
  z-index:1!important;
