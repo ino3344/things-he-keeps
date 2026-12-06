@@ -592,7 +592,7 @@ button,.outline-btn,.solid-btn,.text-btn{transition:background .25s,border-color
 :root{--serif:'Cormorant Garamond',Georgia,serif;--mono:'IBM Plex Mono',monospace}
 body{font-family:'IBM Plex Sans','Noto Serif SC',sans-serif}
 h1,h2,h3,.wordmark,.section-head h2,.series-head h3,#collection .item-title,#films .film-title,#music .track-info h3,#detail .detail-copy h1{font-family:'Cormorant Garamond','Noto Serif SC',serif!important}
-.hero-cn,.muted,.book-summary,.description,.item-creator,.film-synopsis,.detail-copy,.tiny-note{font-family:'Noto Serif SC','Noto Serif KR',serif}
+.muted,.book-summary,.description,.item-creator,.film-synopsis,.detail-copy,.tiny-note{font-family:'Noto Serif SC','Noto Serif KR',serif}
 #site-soundtrack strong{font-family:'Cormorant Garamond','Noto Serif SC',serif!important}
 #surprise .env-paper strong{font:500 26px/1.1 'Caveat',cursive!important;color:#75534a}
 #surprise .letter-caption{font-family:'DotGothic16','IBM Plex Mono',monospace!important;letter-spacing:.12em}
@@ -601,7 +601,7 @@ h1,h2,h3,.wordmark,.section-head h2,.series-head h3,#collection .item-title,#fil
 }
 .item-number,.film-index,.track-index{font-size:8px!important}
 #surprise .archive-wordline .word-prefix{font-size:8px!important}
-#guestbook .tiny-note,.desk-form .desk-privacy{font-family:'LXGW WenKai','Noto Serif SC',serif!important}
+.hero-cn,.desk-form .desk-privacy{font-family:'LXGW WenKai','Noto Serif SC',serif!important}
 \n`;
 document.head.append(keepsakeSkin);
 
