@@ -35,7 +35,7 @@ const BOOK_META = window.BOOK_META || {};
  `;document.head.append(filmStyle);
  function renderFilms(){const grid=$('#filmGrid');if(!grid)return;grid.innerHTML=filmData.map(f=>`<article class="film-card"><div class="film-poster"><img src="${esc(f.poster)}" alt="${esc(f.original)} poster" loading="lazy"><span class="film-index">${f.id} / FILM</span></div><div class="film-meta"><span>${f.year} · ${f.runtime}</span><span>${esc(f.rating)} · ${esc(f.genres[lang])}</span></div><h3 class="film-title">${esc(f.title[lang])}</h3><div class="film-original">${esc(f.original)}</div><div class="film-facts">${lang==='zh'?'烂番茄影评人':'TOMATOMETER'} ${f.critics}%　·　${lang==='zh'?'观众评分':'AUDIENCE'} ${f.audience}%</div><p class="film-synopsis">${esc(f.synopsis[lang])}</p><p class="film-note">${esc(f.note[lang])}</p><a class="film-source" href="${esc(f.source)}" target="_blank" rel="noopener">${esc(f.sourceLabel)} ↗</a></article>`).join('');}
  function bookDescription(x){const d=x.descriptionI18n?.[lang];if(d&&!d.includes('现有公开资料未提供')&&!d.includes('available source does not provide')&&!d.includes('공개된 원자료에 추가 판본 정보'))return d;const raw=x.description||'';if(raw.includes('상원의 독서 기록에 포함된 책입니다'))return lang==='zh'?'简介待核对，暂不以推测内容代替原书简介。':lang==='en'?'Synopsis pending verification.':'책 소개 확인 중입니다.';return raw|| (lang==='zh'?'简介暂缺，待可靠书目资料补充。':lang==='en'?'Synopsis unavailable in the linked bibliographic records.':'확인 가능한 서지 자료에 소개글이 없습니다.');}
- const bookCache=(()=>{try{return JSON.parse(localStorage.getItem('things-he-keeps-book-api-cache-v2')||'{}')}catch(e){return {}}})();
+ const bookCache=(()=>{try{return JSON.parse(localStorage.getItem('things-he-keeps-book-api-cache-v3')||'{}')}catch(e){return {}}})();
  function normalizeBookTitle(v){return String(v||'').normalize('NFKC').toLocaleLowerCase().replace(/[^\p{L}\p{N}]/gu,'');}
  function titleMatch(target,candidate){const a=normalizeBookTitle(target),b=normalizeBookTitle(candidate);return a&&b&&(a===b||b.includes(a)||a.includes(b)&&b.length/a.length>.72);}
  function expectedBookLanguage(item){const id=String(item.id);if(['B02','B03','B04','B09','B16','B27','B31','B33','B52','B57','B61','B69'].includes(id))return 'ja';if(id==='B01'||id==='B41')return 'pt';if(['B58','B59','B67'].includes(id))return 'fr';if(id==='B39')return 'de';if(/[가-힣]/.test(originalTitle(item)))return 'ko';if(/[ぁ-ゟ゠-ヿ]/.test(originalTitle(item)))return 'ja';return 'en';}
@@ -71,17 +71,28 @@ const BOOK_META = window.BOOK_META || {};
   }catch(e){return null;}
  }
  async function hydrateBooks(){
+  // Only successful bibliographic matches are cached. A failed network lookup
+  // must remain retryable; otherwise one transient API/CORS failure permanently
+  // marks a title as checked and the archive never tries it again.
   const queue=(data.items||[]).filter(x=>!bookCache[x.id]);
-  for(let i=0;i<queue.length;i+=3){
-   await Promise.all(queue.slice(i,i+3).map(async item=>{
-    const m=await lookupBook(item);bookCache[item.id]=m||{checked:true};if(!m)return;
+  for(let i=0;i<queue.length;i+=2){
+   await Promise.all(queue.slice(i,i+2).map(async item=>{
+    let m=null;
+    try{m=await lookupBook(item);}catch(e){console.warn('Book metadata lookup failed:',item.id,e);}
+    if(!m||(!m.image&&!m.year&&!m.description))return;
+    bookCache[item.id]=m;
     if(m.image)item.image=m.image;
     if(m.year)item.year=m.year;
-    item.description=m.description||'';item.descriptionI18n={};
+    if(m.description){item.description=m.description;item.descriptionI18n={};}
     if(m.source){item.metadataSource=m.source;item.metadataUrl=m.sourceUrl;}
    }));
-   try{localStorage.setItem('things-he-keeps-book-api-cache-v2',JSON.stringify(bookCache));localStorage.setItem('things-he-keeps-books-v1-data',JSON.stringify(data));}catch(e){}
-   renderCollection();await new Promise(r=>setTimeout(r,180));
+   try{
+    localStorage.setItem('things-he-keeps-book-api-cache-v3',JSON.stringify(bookCache));
+    localStorage.setItem('things-he-keeps-books-v1-data',JSON.stringify(data));
+   }catch(e){}
+   renderCollection();
+   // Keep requests gentle to avoid rate limits on public book catalog APIs.
+   await new Promise(r=>setTimeout(r,1200));
   }
  }
  
