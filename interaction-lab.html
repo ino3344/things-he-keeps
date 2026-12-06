@@ -30,7 +30,7 @@
 .env-flap{position:absolute;left:0;top:0;width:100%;height:50%;background:linear-gradient(160deg,#493633,#2a201f 80%);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .8s;z-index:5}
 .env-flap:after{content:"";position:absolute;inset:8px 10px 0;border-top:1px solid #604a43;clip-path:polygon(0 0,100% 0,50% 100%)}
 .envelope.open .env-flap{transform:rotateX(180deg);opacity:0}
-.envelope.open .env-paper{transform:translateY(-20%);opacity:1}
+.envelope.note-out .env-paper{transform:translateY(-20%);opacity:1}
 .reveal{font:italic 16px/1.5 var(--serif);color:#d2bca8;min-height:28px;margin:12px auto;opacity:0;transform:translateY(6px);transition:.6s .25s}
 .reveal.show{opacity:1;transform:none}
 .letter-caption{font-size:8px;letter-spacing:.2em;color:#8f7d6b;margin-top:0}
@@ -53,6 +53,6 @@
 const page=document.getElementById('pageTurn');function flip(){page.classList.toggle('flipped')}document.getElementById('turnBtn').onclick=flip;page.onclick=flip;document.getElementById('resetBook').onclick=()=>page.classList.remove('flipped');
 const frames=[...document.querySelectorAll('.frame')];frames.forEach((f,i)=>f.onclick=()=>{frames.forEach(x=>x.classList.remove('active'));f.classList.add('active');document.getElementById('filmTitle').textContent=f.dataset.title;document.getElementById('filmNum').textContent=String(i+1).padStart(3,'0')});
 const record=document.getElementById('record'),play=document.getElementById('playVisual'),status=document.getElementById('musicStatus');let playing=false;play.onclick=()=>{playing=!playing;record.classList.toggle('playing',playing);status.textContent=playing?'VISUAL PLAYING · NO AUDIO':'PAUSED · THE RECORD IS STILL';play.textContent=playing?'PAUSE VISUAL ↗':'PLAY VISUAL ↗'};
-const env=document.getElementById('envelope'),reveal=document.getElementById('reveal'),open=document.getElementById('openNote');let opened=false;function openEnvelope(){opened=!opened;env.classList.toggle('open',opened);reveal.classList.toggle('show',opened);open.textContent=opened?'CLOSE THE NOTE ↗':'LIFT THE NOTE ↗'}env.onclick=openEnvelope;env.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openEnvelope()}};open.onclick=openEnvelope;
+const env=document.getElementById('envelope'),reveal=document.getElementById('reveal'),open=document.getElementById('openNote');let opened=false;function openEnvelope(){opened=!opened;env.classList.toggle('note-out',opened);reveal.classList.toggle('show',opened);open.textContent=opened?'CLOSE THE NOTE ↗':'LIFT THE NOTE ↗'}env.onclick=openEnvelope;env.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openEnvelope()}};open.onclick=openEnvelope;
 document.getElementById('stampBtn').onclick=()=>{const s=document.getElementById('stamp');s.classList.add('show');s.textContent=document.getElementById('noteText').value.trim()?'NOTE PREVIEWED · NOT SENT':'A NOTE IS WAITING · NOT SENT'};
 </script></body></html>
