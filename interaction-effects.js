@@ -425,46 +425,82 @@ horizontalOrbit.textContent=`
 document.head.append(horizontalOrbit);
 
 
-/* Melius-like wide floating cover field — orbit only */
+/* Melius-style orbit: the entire cover rail revolves around the page center */
 const meliusOrbitField=document.createElement('style');
 meliusOrbitField.textContent=`
-#surprise .archive-orbit{
- width:min(100%,1560px)!important;
- height:min(100%,560px)!important;
- max-height:none!important;
- border-radius:0!important;
- transform:translate(-50%,-50%)!important;
- animation:none!important;
+#surprise .archive-scene{
+ width:100%!important;
+ max-width:none!important;
+ min-width:0!important;
 }
-#surprise .archive-orbit:before,
-#surprise .archive-orbit:after{display:none!important}
+#surprise .archive-orbit{
+ position:absolute!important;
+ left:50%!important;
+ top:50%!important;
+ width:min(96vw,1680px)!important;
+ height:min(72vh,620px)!important;
+ max-width:none!important;
+ max-height:none!important;
+ border-radius:50%!important;
+ transform:translate(-50%,-50%) rotate(0deg)!important;
+ transform-origin:50% 50%!important;
+ animation:archiveOrbitMotion 88s linear infinite!important;
+ pointer-events:none!important;
+}
+#surprise .archive-orbit:before{
+ display:block!important;
+ content:""!important;
+ position:absolute!important;
+ inset:1%!important;
+ border:1px solid #b99a813b!important;
+ border-radius:50%!important;
+ box-shadow:0 0 85px #9e786018,inset 0 0 65px #9e78600b!important;
+}
+#surprise .archive-orbit:after{
+ display:block!important;
+ content:""!important;
+ position:absolute!important;
+ inset:8% 7%!important;
+ border:1px solid #a68d7517!important;
+ border-radius:50%!important;
+}
 #surprise .orbit-item{
+ position:absolute!important;
  left:var(--orbit-x)!important;
  top:var(--orbit-y)!important;
- width:clamp(66px,7.2vw,112px)!important;
- height:clamp(92px,10vw,148px)!important;
+ width:clamp(64px,6.4vw,104px)!important;
+ height:clamp(90px,9.1vw,144px)!important;
  padding:3px!important;
- opacity:var(--card-opacity,.85)!important;
- filter:blur(var(--card-blur,0px))!important;
- transform:translate(-50%,-50%) rotate(var(--tilt,0deg)) scale(var(--card-scale,1))!important;
- animation:meliusCardDrift 7s ease-in-out var(--delay,0s) infinite alternate!important;
+ background:#e7ddcf!important;
+ box-shadow:0 12px 30px #0008,0 0 0 1px #f2e6d622!important;
+ transform:translate(-50%,-50%) rotate(var(--tilt,0deg))!important;
+ display:flex!important;
+ overflow:hidden!important;
+ /* Counter-rotate each cover so the artwork stays upright as it travels around the ring. */
+ rotate:0deg!important;
+ animation:orbitCounter 88s linear infinite!important;
+ animation-delay:0s!important;
  z-index:1!important;
 }
 #surprise .orbit-item img{
  width:100%!important;height:100%!important;object-fit:cover!important;
-}
-@keyframes meliusCardDrift{
- 0%{translate:0 -7px;rotate:-1.5deg}
- 50%{translate:0 5px;rotate:1deg}
- 100%{translate:0 12px;rotate:-.5deg}
+ display:block!important;filter:saturate(.84)!important;
 }
 @media(max-width:680px){
- #surprise .archive-orbit{width:100%!important;height:100%!important}
+ #surprise .archive-scene{width:100%!important;max-width:none!important}
+ #surprise .archive-orbit{
+  width:98vw!important;
+  height:min(60vh,430px)!important;
+  animation-duration:76s!important;
+ }
  #surprise .orbit-item{
   width:clamp(42px,10vw,62px)!important;
   height:clamp(60px,14vw,86px)!important;
-  opacity:var(--card-opacity,.85)!important;
+  animation-duration:76s!important;
  }
+}
+@media(prefers-reduced-motion:reduce){
+ #surprise .archive-orbit,#surprise .orbit-item{animation:none!important}
 }
 `;
 document.head.append(meliusOrbitField);
