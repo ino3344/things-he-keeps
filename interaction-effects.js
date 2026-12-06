@@ -74,7 +74,6 @@ const refineStyle=document.createElement('style');refineStyle.textContent="\n/* 
 /* SURPRISE page only: preserve the original home hero and keep the scene in one viewport */
 const finalTune=document.createElement('style');
 finalTune.textContent=`
-#home .hero-center h1,#home .hero-center .eyebrow,#home .hero-center .hero-cn{all:revert}
 #surprise{box-sizing:border-box!important;overflow:hidden!important;min-height:0!important;height:calc(100svh - 172px)!important;max-height:calc(100svh - 172px)!important;padding:0!important}
 #surprise .surprise-wrap{box-sizing:border-box!important;width:100%!important;height:100%!important;max-width:none!important;min-height:0!important;margin:0!important;padding:10px clamp(12px,2vw,28px) 8px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;overflow:hidden!important}
 #surprise .surprise-wrap>.eyebrow,#surprise .surprise-wrap>h2,#surprise .surprise-wrap>.muted{display:none!important}
