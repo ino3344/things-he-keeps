@@ -432,14 +432,46 @@ document.head.append(meliusOrbitField);
 /* Final orbit layout: exactly twelve evenly spaced covers rotate with one shared ring. */
 const sharedOrbitMotion=document.createElement('style');
 sharedOrbitMotion.textContent=`
-#surprise .archive-orbit{rotate:0deg!important;animation:sharedOrbitSpin 88s linear infinite!important;transform-origin:50% 50%!important}
-#surprise .orbit-item{left:var(--orbit-x)!important;top:var(--orbit-y)!important;offset-path:none!important;offset-distance:initial!important;offset-rotate:0deg!important;transform:translate(-50%,-50%) rotate(var(--tilt,0deg))!important;rotate:0deg!important;animation:sharedOrbitCounterSpin 88s linear infinite!important;animation-delay:0s!important}
-@keyframes sharedOrbitSpin{to{rotate:360deg}}
-@keyframes sharedOrbitCounterSpin{to{rotate:-360deg}}
-@media(max-width:680px){#surprise .archive-orbit{animation-duration:76s!important}#surprise .orbit-item{animation-duration:76s!important}}
-@media(prefers-reduced-motion:reduce){#surprise .archive-orbit,#surprise .orbit-item{animation:none!important}}
+/* One shared rotating ellipse. Covers keep their upright orientation. */
+#surprise .archive-orbit{
+ z-index:6!important;
+ opacity:1!important;
+ visibility:visible!important;
+ transform:translate(-50%,-50%) rotate(0deg)!important;
+ transform-origin:50% 50%!important;
+ animation:sharedOrbitSpin 88s linear infinite!important;
+}
+#surprise .archive-scene:has(.archive-envelope.open) .archive-orbit{opacity:1!important;visibility:visible!important}
+#surprise .orbit-item{
+ left:var(--orbit-x)!important;
+ top:var(--orbit-y)!important;
+ z-index:1!important;
+ opacity:1!important;
+ visibility:visible!important;
+ offset-path:none!important;
+ transform:translate(-50%,-50%) rotate(var(--tilt,0deg))!important;
+ animation:sharedOrbitCounterSpin 88s linear infinite!important;
+ animation-delay:0s!important;
+}
+#surprise .archive-envelope{z-index:5!important}
+#surprise .archive-reveal.show{z-index:8!important}
+@keyframes sharedOrbitSpin{
+ from{transform:translate(-50%,-50%) rotate(0deg)}
+ to{transform:translate(-50%,-50%) rotate(360deg)}
+}
+@keyframes sharedOrbitCounterSpin{
+ from{transform:translate(-50%,-50%) rotate(var(--tilt,0deg))}
+ to{transform:translate(-50%,-50%) rotate(calc(var(--tilt,0deg) - 360deg))}
+}
+@media(max-width:680px){
+ #surprise .archive-orbit{animation-duration:76s!important}
+ #surprise .orbit-item{animation-duration:76s!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #surprise .archive-orbit,#surprise .orbit-item{animation:none!important}
+}
 `;
-document.head.append(sharedOrbitMotion);
+
 
 
 })();
