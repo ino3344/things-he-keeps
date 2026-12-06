@@ -1,0 +1,31 @@
+name: Decode archive data
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'site.bundle.gz.b64'
+      - 'book-meta.gz.b64'
+      - '.github/workflows/decode-assets.yml'
+permissions:
+  contents: write
+jobs:
+  decode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode bundled data
+        run: |
+          python - <<'PY'
+          import base64, gzip, pathlib
+          for src, dst in [('site.bundle.gz.b64','decoded-site-bundle.json'),('book-meta.gz.b64','decoded-book-meta.json')]:
+              raw = gzip.decompress(base64.b64decode(pathlib.Path(src).read_text().strip()))
+              pathlib.Path(dst).write_bytes(raw)
+              print(dst, len(raw))
+          PY
+      - name: Commit decoded data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add decoded-site-bundle.json decoded-book-meta.json
+          git commit -m "Decode archive data for metadata audit" || exit 0
+          git push
