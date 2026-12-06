@@ -32,11 +32,10 @@
 `;
   document.head.append(style);
   const content=document.createElement('script');content.textContent=bundle.content;document.body.append(content);
-  const metaEncoded=(await (await fetch('./book-meta.gz.b64')).text()).trim();
-  const metaBinary=atob(metaEncoded);const metaBytes=Uint8Array.from(metaBinary,c=>c.charCodeAt(0));
-  const metaStream=new Blob([metaBytes]).stream().pipeThrough(new DecompressionStream('gzip'));
-  window.BOOK_META=JSON.parse(await new Response(metaStream).text());
-  const app=document.createElement('script');app.src='./app.js?v=20261206e';document.body.append(app);
+  const metaResponse=await fetch('./book-meta.json');
+  if(!metaResponse.ok) throw new Error('无法读取静态书籍资料');
+  window.BOOK_META=await metaResponse.json();
+  const app=document.createElement('script');app.src='./app.js?v=20261206f';document.body.append(app);
  }catch(error){
   document.body.innerHTML='<main style="max-width:680px;margin:15vh auto;padding:24px;color:#eee;background:#111;font:16px/1.8 sans-serif"><h1>网站暂时无法载入</h1><p>请刷新页面重试。如果问题持续，请联系网站维护者。</p></main>';
   console.error(error);
