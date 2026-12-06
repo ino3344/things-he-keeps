@@ -36,6 +36,11 @@
 #home .rose.r1{left:8%!important;right:auto!important;top:19%!important;bottom:auto!important}#home .rose.r2{left:15%!important;right:auto!important;top:58%!important;bottom:auto!important}#home .rose.r3{right:8%!important;left:auto!important;top:29%!important;bottom:auto!important}#home .rose.r4{right:15%!important;left:auto!important;top:66%!important;bottom:auto!important}
 .rose.r2:before{transform:rotate(12deg) scale(.82)}.rose.r3:before{transform:rotate(-26deg) scale(1.04)}.rose.r4:before{transform:rotate(10deg) scale(.78)}
 .language-switch{display:flex;align-items:center;gap:4px;margin-left:auto;margin-right:18px}.language-switch button{font:10px var(--mono);letter-spacing:.08em;color:#888;border:1px solid transparent;padding:8px 9px}.language-switch button.active{color:#eee;border-color:#666}.book-title-stack{margin-top:9px}.book-title-stack .item-title{margin:0 0 5px}.translated-title{font:13px/1.5 var(--cond);letter-spacing:.04em;color:#b4aaa0;margin-top:5px}.detail-copy .book-title-stack h1{font:italic clamp(3rem,6vw,6rem)/.98 var(--serif);margin:0 0 12px}.detail-copy .translated-title{font-size:18px;color:#c6bcb2;margin-bottom:20px}.detail-original-note{font:10px var(--mono);color:#8e8880;letter-spacing:.06em;margin:0 0 24px}.item-title{font-size:24px;line-height:1.15;overflow-wrap:anywhere}.item-creator{margin-top:6px}.language-switch button:hover{color:#fff}@media(max-width:800px){.language-switch{gap:0;margin-right:8px}.language-switch button{padding:7px 5px;font-size:9px}.edit-btn{margin-left:0!important;margin-right:9px!important}}
+
+/* Keep the soundtrack in normal document flow above the navigation. */
+#site-soundtrack{display:flex!important;position:relative!important;inset:auto!important;visibility:visible!important;opacity:1!important;min-height:48px!important;z-index:30!important}
+#site-soundtrack #soundtrack-toggle{display:flex!important;visibility:visible!important;opacity:1!important}
+header.topbar{position:relative!important;top:auto!important;inset:auto!important}
 `;
   document.head.append(style);
   const content=document.createElement('script');content.textContent=bundle.content;document.body.append(content);
