@@ -476,10 +476,8 @@ meliusOrbitField.textContent=`
  transform:translate(-50%,-50%) rotate(var(--tilt,0deg))!important;
  display:flex!important;
  overflow:hidden!important;
- /* Counter-rotate each cover so the artwork stays upright as it travels around the ring. */
- rotate:0deg;
- animation:orbitCounter 88s linear infinite!important;
- animation-delay:0s!important;
+ /* Covers travel with the orbit as planets; no independent spin. */
+ animation:none!important;
  z-index:1!important;
 }
 #surprise .orbit-item img{
@@ -491,7 +489,6 @@ meliusOrbitField.textContent=`
  #surprise .archive-orbit{
   width:98vw!important;
   height:min(60vh,430px)!important;
-  animation-duration:76s!important;
  }
  #surprise .orbit-item{
   width:clamp(42px,10vw,62px)!important;
