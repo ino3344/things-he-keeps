@@ -1,4 +1,5 @@
 import json, re, time, unicodedata
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from urllib.parse import urljoin
 import requests
@@ -34,7 +35,7 @@ def get_jsonld(soup):
 
 def page_data(url):
     try:
-        r = session.get(url, timeout=35)
+        r = requests.get(url, headers={"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36", "Accept-Language": "ko-KR,ko;q=0.9,en;q=0.8"}, timeout=18)
         r.raise_for_status()
         soup = BeautifulSoup(r.text, "html.parser")
     except Exception as e:
@@ -144,13 +145,19 @@ for a in source_soup.select("a[href]"):
 
 print("UNIQUE_YES24_PRODUCTS", len(records))
 scraped = []
-for i, rec in enumerate(records.values(), 1):
-    d = page_data(rec["url"])
-    d["source_labels"] = rec["labels"]
-    d["source_context"] = rec["context"][:1400]
-    scraped.append(d)
-    print(f"[{i}/{len(records)}] {d.get('title')} | {d.get('year')} | image={bool(d.get('image'))} | desc={bool(d.get('description'))}")
-    time.sleep(0.35)
+rec_list = list(records.values())
+with ThreadPoolExecutor(max_workers=8) as pool:
+    future_map = {pool.submit(page_data, rec["url"]): rec for rec in rec_list}
+    for i, future in enumerate(as_completed(future_map), 1):
+        rec = future_map[future]
+        try:
+            d = future.result()
+        except Exception as e:
+            d = {"url": rec["url"], "error": str(e)}
+        d["source_labels"] = rec["labels"]
+        d["source_context"] = rec["context"][:1400]
+        scraped.append(d)
+        print(f"[{i}/{len(records)}] {d.get('title')} | {d.get('year')} | image={bool(d.get('image'))} | desc={bool(d.get('description'))}")
 
 # Match product detail pages to archive items by Korean title and author.
 unmatched = []
