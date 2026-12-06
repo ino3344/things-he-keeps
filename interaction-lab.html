@@ -98,7 +98,7 @@ function drawFromArchive(){
    if(!data?.results?.length||lastPick!==pick)return;
    const norm=v=>String(v||'').toLowerCase().replace(/[^a-z0-9]/g,'');
    const titleKey=norm(pick.title),artistKey=norm(pick.subtitle);
-   const match=data.results.find(x=>norm(x.trackName)===titleKey&&norm(x.artistName).includes(artistKey.slice(0,Math.min(8,artistKey.length))))||data.results.find(x=>norm(x.trackName)===titleKey);
+   const match=data.results.find(x=>norm(x.trackName)===titleKey&&norm(x.artistName).includes(artistKey.slice(0,Math.min(8,artistKey.length))));
    if(match?.artworkUrl100){const img=document.createElement('img');img.src=match.artworkUrl100.replace('100x100bb','600x600bb');img.alt='';const holder=reveal.querySelector('.draw-art');if(holder&&lastPick===pick){holder.innerHTML='';holder.append(img);}}
   }).catch(()=>{});
  }
