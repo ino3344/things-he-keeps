@@ -605,4 +605,59 @@ h1,h2,h3,.wordmark,.section-head h2,.series-head h3,#collection .item-title,#fil
 \n`;
 document.head.append(keepsakeSkin);
 
+
+/* SANGWON NOTES — personality-led editorial chapter; archive data untouched. */
+const sangwonNotes = document.createElement('section');
+sangwonNotes.className='page';
+sangwonNotes.id='sangwon-notes';
+sangwonNotes.innerHTML=`
+<div class="section-head"><div><p class="eyebrow">A STUDY IN DETAILS / 002</p><h2>Notes on <i>Sangwon.</i></h2><p class="muted">不是定义一个人，而是收藏那些让他成为他自己的细节。</p></div><div class="count">LEE SANGWON / 2003</div></div>
+<div class="sn-intro"><div class="sn-portrait"><div class="sn-portrait-mark">私</div><span>THE PERSON BEHIND THE FRAGMENTS</span></div><div class="sn-intro-copy"><p class="sn-hand">a little winter, a little wonder.</p><h3>Quietly curious.<br><i>Particular about details.</i></h3><p>喜欢把自己关进没有歌词的音乐里，也会把喜欢的句子折进书页。对他来说，很多重要的东西不必大声说出来——它们藏在习惯、气味、衣着和日常的小动作里。</p><div class="sn-tags"><span>INFP / INFJ</span><span>BOOKS</span><span>HOUSE</span><span>WINTER</span><span>PHOTOGRAPHY</span></div></div></div>
+<div class="sn-columns">
+<article class="sn-note sn-reading"><span class="sn-index">01 / THE READER</span><h3>Fold the page.<br><i>Keep the sentence.</i></h3><p>爱惜书，也会在遇到喜欢的页面时折起书角，用彩色便利贴做笔记，或把喜欢的句子画下来。不是把书保存得完美，而是让它留下读过的痕迹。</p><div class="sn-sticky">a line worth<br>coming back to.</div></article>
+<article class="sn-note sn-sound"><span class="sn-index">02 / THE LISTENER</span><h3>A world<br><i>without words.</i></h3><p>喜欢纯音乐和 House。比起歌词，更享受没有语言的空间：可以自己想象、感受，像把自己暂时关进另一个世界。</p><div class="sn-wave">∿ ∿ ∿ ∿ ∿</div><small>FRED AGAIN.. / HOUSE / INSTRUMENTAL</small></article>
+<article class="sn-note sn-style"><span class="sn-index">03 / THE DETAILS</span><h3>Small rituals,<br><i>personal style.</i></h3><p>冷帽、丝巾、香水、指甲油、有线耳机、戒指。喜欢自己搭配，也会改衣服下摆和袖口。风格不是精心摆出来的标签，而是日常习惯慢慢长出来的样子。</p><div class="sn-objects"><span>SCENT</span><span>SCARF</span><span>BEANIE</span><span>RINGS</span></div></article>
+</div>
+<div class="sn-bottom"><div><span class="sn-index">04 / THE WAY HE MOVES</span><h3>Like a bicycle.<br><i>Steady, curious, free.</i></h3><p>喜欢骑自行车、跑步、乒乓球和 F1。治愈地点是大海，喜欢的街区是付岩洞。比起热闹的定义，他似乎更珍惜能自在待着的地方。</p></div><div class="sn-quote"><span>LOVE, IN HIS WORDS</span><strong>等待、好奇、幸福。</strong><small>WAITING · CURIOSITY · HAPPINESS</small></div></div>
+<div class="page-foot"><span>THINGS HE KEEPS / PERSONAL NOTES</span><span>THE DETAILS MAKE THE PERSON.</span></div>`;
+const explorePage=document.querySelector('#explore');
+if(explorePage && !document.querySelector('#sangwon-notes')) explorePage.parentNode.insertBefore(sangwonNotes,explorePage);
+const nav=document.querySelector('.topbar nav');
+if(nav && !nav.querySelector('[data-page="sangwon-notes"]')){
+ const b=document.createElement('button');b.dataset.page='sangwon-notes';b.textContent='NOTES';nav.insertBefore(b,nav.querySelector('[data-page="explore"]'));
+ b.addEventListener('click',()=>{document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='sangwon-notes'));document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('current',x===b));nav.classList.remove('open');window.scrollTo({top:0,behavior:'smooth'});});
+}
+const sangwonStyle=document.createElement('style');
+sangwonStyle.textContent=`
+#sangwon-notes{padding:clamp(38px,6vw,86px) clamp(22px,7vw,104px) 54px;background:radial-gradient(ellipse at 80% 12%,#3b2923 0,transparent 42%),linear-gradient(180deg,#211813,#15110f)!important}
+#sangwon-notes .sn-intro{display:grid;grid-template-columns:minmax(240px,.8fr) 1.2fr;gap:clamp(30px,7vw,100px);align-items:center;margin:48px 0 90px}
+#sangwon-notes .sn-portrait{min-height:430px;position:relative;display:flex;align-items:flex-end;padding:22px;background:linear-gradient(145deg,#46352d,#1b1512 68%);border:1px solid #92745c55;overflow:hidden}
+#sangwon-notes .sn-portrait:before{content:'S';position:absolute;right:8%;top:-18%;font:clamp(230px,34vw,430px)/1 'Cormorant Garamond',serif;color:#d8c9b6;opacity:.055}
+#sangwon-notes .sn-portrait:after{content:'🥀';position:absolute;right:14%;bottom:18%;font-size:clamp(55px,8vw,90px);opacity:.7;filter:saturate(.7)}
+#sangwon-notes .sn-portrait-mark{position:absolute;left:12%;top:13%;font:italic clamp(80px,12vw,150px) 'Noto Serif SC';color:#c29b82;opacity:.22}
+#sangwon-notes .sn-portrait>span{font:8px var(--mono);letter-spacing:.2em;color:#c2a991}
+#sangwon-notes .sn-hand{font:26px 'Caveat',cursive;color:#bd8c83;margin:0 0 18px}
+#sangwon-notes .sn-intro-copy h3{font:clamp(40px,5.6vw,76px)/.95 'Cormorant Garamond',serif;font-weight:400;margin:0 0 28px;color:#eadbca}
+#sangwon-notes .sn-intro-copy h3 i,#sangwon-notes .sn-note h3 i,#sangwon-notes .sn-bottom h3 i{color:#b58a78}
+#sangwon-notes .sn-intro-copy>p:not(.sn-hand),#sangwon-notes .sn-note p,#sangwon-notes .sn-bottom p{max-width:580px;font:13px/2.15 'Noto Serif SC',serif;color:#bca997}
+#sangwon-notes .sn-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:28px}
+#sangwon-notes .sn-tags span,.sn-objects span{border:1px solid #92745c55;padding:8px 11px;font:8px var(--mono);letter-spacing:.12em;color:#c7ad96}
+#sangwon-notes .sn-columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+#sangwon-notes .sn-note{position:relative;min-height:340px;padding:26px 24px;background:linear-gradient(145deg,#2a201a,#1a1411);border:1px solid #8d6e5544;overflow:hidden}
+#sangwon-notes .sn-index{font:8px var(--mono);letter-spacing:.18em;color:#a88b73}
+#sangwon-notes .sn-note h3,#sangwon-notes .sn-bottom h3{font:clamp(30px,3.4vw,46px)/.98 'Cormorant Garamond',serif;font-weight:400;color:#e7d8c7;margin:38px 0 18px}
+#sangwon-notes .sn-note p{font-size:12px;position:relative;z-index:1}
+#sangwon-notes .sn-sticky{position:absolute;right:16px;bottom:14px;padding:12px 16px;background:#d5c4a9;color:#5a4437;font:19px/1 'Caveat',cursive;transform:rotate(-7deg);box-shadow:0 6px 18px #0005}
+#sangwon-notes .sn-wave{font:30px 'Cormorant Garamond';letter-spacing:.18em;color:#b58a78;margin-top:20px}
+#sangwon-notes .sn-sound small{font:7px var(--mono);letter-spacing:.1em;color:#8e7b6a}
+#sangwon-notes .sn-objects{display:flex;gap:7px;flex-wrap:wrap;margin-top:22px}
+#sangwon-notes .sn-bottom{display:grid;grid-template-columns:1.2fr .8fr;gap:8vw;align-items:center;margin:90px 0 45px;padding:42px 0;border-top:1px solid #8d6e5544;border-bottom:1px solid #8d6e5544}
+#sangwon-notes .sn-bottom h3{margin:22px 0 12px}
+#sangwon-notes .sn-quote{padding:30px 25px;border-left:1px solid #9b7063;background:linear-gradient(90deg,#39272055,transparent)}
+#sangwon-notes .sn-quote span,#sangwon-notes .sn-quote small{display:block;font:8px var(--mono);letter-spacing:.17em;color:#a88b73}
+#sangwon-notes .sn-quote strong{display:block;margin:24px 0;font:clamp(24px,3vw,38px) 'Noto Serif SC',serif;font-weight:400;color:#e2cdb8}
+@media(max-width:760px){#sangwon-notes .sn-intro{grid-template-columns:1fr;margin:35px 0 55px;gap:30px}#sangwon-notes .sn-portrait{min-height:330px;width:88%;margin:auto}#sangwon-notes .sn-columns{grid-template-columns:1fr}#sangwon-notes .sn-note{min-height:290px}#sangwon-notes .sn-bottom{grid-template-columns:1fr;margin:55px 0 35px;gap:25px}#sangwon-notes .sn-quote{padding:22px 18px}}
+`;
+document.head.append(sangwonStyle);
+
 })();
