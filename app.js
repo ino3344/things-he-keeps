@@ -37,7 +37,7 @@ const BOOK_META = window.BOOK_META || {};
  $('#musicTabs').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{musicKind=b.dataset.kind;$('#musicTabs').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));renderMusicShelf();}));
  renderMusicShelf();
  const notesSection=document.createElement('section');notesSection.className='page';notesSection.id='notes';
- notesSection.innerHTML=\`
+ notesSection.innerHTML=`
  <div class="drp-sheet">
   <p class="drp-eyebrow">PRIVATE COLLECTION · NO. 001</p>
   <h2 class="drp-title">THE DRAWER</h2>
@@ -57,7 +57,7 @@ const BOOK_META = window.BOOK_META || {};
    <button class="drp-note-tab active" type="button" data-note="love">01 / ON LOVE</button><button class="drp-note-tab" type="button" data-note="place">02 / A PLACE</button><button class="drp-note-tab" type="button" data-note="sound">03 / SOUND</button><button class="drp-note-tab" type="button" data-note="wish">04 / A WISH</button><button class="drp-note-tab" type="button" data-note="promise">05 / PROMISE</button>
   </div>
   <article class="drp-note-paper" id="drpNotePaper"><p class="drp-note-kicker" id="drpNoteKicker">A NOTE ON LOVE</p><h3 id="drpNoteTitle">爱，有几个别名。</h3><div class="drp-note-poem" id="drpNotePoem">等待、好奇、幸福。<br><br>精心的时刻，<br>服务的行动，<br>肯定的言辞，<br>接受礼物，<br>以及身体的接触。<br><br>这是爱的五种语言，<br>也是一份有自己顺序的答案。</div><p class="drp-note-foot" id="drpNoteFoot">THE ORDER OF LOVE · 01—05</p></article>
- </section>\`;
+ </section>`;
  $('#app').append(notesSection);
  const drawerEntries=[
  {key:'perfume',emoji:'🧴',label:'PERFUME',name:'香水',poem:'气味，是随身携带的房间。',body:'香水、牙刷、梳子。\n出门时，总有几样东西会跟着一起走。\n\n练习时也要带上香水，\n像是为漫长的一天，\n留下一点熟悉的气息。',trace:'随身必备 · 香水 / 牙刷 / 梳子'},
@@ -81,7 +81,7 @@ const BOOK_META = window.BOOK_META || {};
  promise:{k:'A SMALL PROMISE',t:'秘密武器：忍耐。',p:'不是每一件事，<br>都需要被说出来。<br><br>有些事情不靠声张完成，<br>只是安静地坚持下去。<br><br>把时间交给练习，<br>把答案留给后来。',f:'THE SECRET WEAPON · PATIENCE'}
  };
  notesSection.querySelectorAll('.drp-note-tab').forEach(button=>button.addEventListener('click',()=>{const note=looseNotes[button.dataset.note];if(!note)return;notesSection.querySelectorAll('.drp-note-tab').forEach(tab=>tab.classList.toggle('active',tab===button));const paper=notesSection.querySelector('#drpNotePaper');paper.style.opacity='0';paper.style.transform='translateY(5px) rotate(.2deg)';window.setTimeout(()=>{notesSection.querySelector('#drpNoteKicker').textContent=note.k;notesSection.querySelector('#drpNoteTitle').textContent=note.t;notesSection.querySelector('#drpNotePoem').innerHTML=note.p;notesSection.querySelector('#drpNoteFoot').textContent=note.f;paper.style.opacity='1';paper.style.transform='rotate(-1deg)';},160);}));
- const drawerPreviewStyle=document.createElement('style');drawerPreviewStyle.textContent=\`
+ const drawerPreviewStyle=document.createElement('style');drawerPreviewStyle.textContent=`
  #notes .drp-sheet{max-width:1060px;margin:0 auto;background:linear-gradient(180deg,#f4eee2,#eee4d4);border:1px solid rgba(164,132,91,.22);border-radius:18px;box-shadow:0 40px 80px rgba(0,0,0,.48);padding:54px 5vw 44px;text-align:center;color:#6d5138}
  #notes .drp-eyebrow{margin:0;font:10px var(--mono);letter-spacing:.42em;color:#a5855c;text-indent:.42em}
  #notes .drp-title{margin:16px 0 0;font:italic 500 clamp(38px,5.4vw,58px)/1.15 Georgia,"Times New Roman",serif;color:#775638;letter-spacing:.01em}
@@ -132,7 +132,7 @@ const BOOK_META = window.BOOK_META || {};
  #notes .drp-note-poem{text-align:center;font:15px/2.15 Georgia,"Times New Roman",serif;white-space:pre-line;color:#5d4830;position:relative;letter-spacing:.035em}
  #notes .drp-note-foot{text-align:center;margin:26px 0 0;color:#ae9574;font:8px var(--mono);letter-spacing:.2em}
  @media(max-width:680px){#notes .drp-sheet{padding:38px 16px 30px}#notes .drp-drawer{height:118vw;min-height:350px;max-height:500px}#notes .drp-tray{padding:9px}#notes .drp-grid{gap:7px}#notes .drp-emoji{font-size:27px}#notes .drp-item-name{font-size:7px;letter-spacing:.08em}#notes .drp-detail{padding:28px 22px 24px}#notes .drp-action{padding:11px 14px}#notes .drp-notes{margin-top:48px;padding:34px 5px}#notes .drp-note-tabs{gap:6px}#notes .drp-note-tab{padding:9px 10px;font-size:8px}#notes .drp-note-paper{min-height:310px;padding:32px 20px 26px}#notes .drp-note-poem{font-size:14px;line-height:2.05}}
- \`;
+ `;
  document.head.append(drawerPreviewStyle);
  const deskSection=document.createElement('section');deskSection.className='page';deskSection.id='guestbook';deskSection.innerHTML='<div class="section-head"><div><p class="eyebrow">THE ARCHIVE DESK / 005</p><h2>Leave a <i>Trace.</i></h2><p class="muted">发现错误、补充资料，或者只是想留下一句话。</p></div><div class="count">OPEN TO EVERYONE</div></div><div class="desk-layout"><div class="desk-intro"><span class="desk-number">A NOTE TO THE ARCHIVE</span><h3>Help this little<br><i>archive grow.</i></h3><p>这不是一个自动修改网站的入口，而是一张递给维护者的便笺。你可以指出资料错误、提交补充信息，或分享对网站的想法。每一条建议都会先经过人工核对，再决定是否更新。</p><div class="desk-process"><span>01 / RECEIVE</span><span>02 / VERIFY</span><span>03 / UPDATE</span></div></div><form class="desk-form" id="deskForm"><label>WHAT WOULD YOU LIKE TO SEND?</label><select id="deskType" required><option value="资料纠错">资料纠错 / Correction</option><option value="补充收藏">补充收藏 / Suggest an entry</option><option value="页面建议">页面建议 / Site idea</option><option value="其他留言">其他留言 / Other</option></select><label>RELATED TITLE OR PAGE <span>OPTIONAL</span></label><input id="deskSubject" type="text" maxlength="120" placeholder="例如：某本书的出版年份 / 电影详情页"><label>YOUR NOTE <span>REQUIRED</span></label><textarea id="deskMessage" rows="6" maxlength="3000" required placeholder="告诉我你发现了什么，或者你希望这里如何改进……"></textarea><label>NAME OR CONTACT <span>OPTIONAL</span></label><input id="deskContact" type="text" maxlength="120" placeholder="可以留昵称或联系方式，也可以匿名"><button type="submit" class="desk-submit">SEND A NOTE ↗</button><p class="desk-status" id="deskStatus" aria-live="polite"></p></form></div>';
  $('#app').append(deskSection);
