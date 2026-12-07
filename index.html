@@ -5,48 +5,13 @@
 <meta name="theme-color" content="#090909"><title>THINGS HE KEEPS — 私</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;500;600&family=Caveat:wght@400;500;600&family=Cormorant+Garamond:wght@400;500;600;700&family=DotGothic16&family=IBM+Plex+Mono:wght@300;400;500&family=IBM+Plex+Sans:wght@400;500;600&family=LXGW+WenKai:wght@300;400;700&family=Nanum+Pen+Script&family=Noto+Serif+KR:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
-<style id="photo-story-style">
-#home .hero-bg{background-image:linear-gradient(90deg,rgba(9,8,8,.82),rgba(9,8,8,.25)),url('./assets/sangwon-01.jpg')!important;background-position:center 35%!important;background-size:cover!important}
-#sangwon-photo-story{padding:clamp(28px,6vw,78px) clamp(20px,7vw,100px);background:#171310;color:#e4d8ca}
-#sangwon-photo-story .photo-story-head{display:flex;justify-content:space-between;align-items:end;border-bottom:1px solid #675448;padding-bottom:18px;margin-bottom:32px}
-#sangwon-photo-story h2{font:clamp(38px,5vw,68px)/.95 'Cormorant Garamond',serif;font-weight:400;margin:8px 0}
-#sangwon-photo-story .photo-story-head p{font:12px 'Noto Serif SC',serif;color:#b9a797}
-#sangwon-photo-story .photo-story-grid{display:grid;grid-template-columns:1.15fr .85fr .9fr 1fr;grid-auto-rows:clamp(150px,18vw,235px);gap:14px}
-#sangwon-photo-story figure{margin:0;position:relative;overflow:hidden;background:#2a211d;border:1px solid #80695655;min-height:0}
-#sangwon-photo-story figure:nth-child(1){grid-row:span 2}
-#sangwon-photo-story figure:nth-child(4){grid-column:span 2}
-#sangwon-photo-story figure:nth-child(7){grid-row:span 2}
-#sangwon-photo-story figure:nth-child(9){grid-column:span 2}
-#sangwon-photo-story img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.78);transition:transform .7s,filter .7s}
-#sangwon-photo-story figure:hover img{transform:scale(1.035);filter:saturate(1)}
-#sangwon-photo-story figcaption{position:absolute;left:14px;bottom:12px;color:#f0e6db;text-shadow:0 1px 8px #000;font:9px 'IBM Plex Mono',monospace;letter-spacing:.16em}
-#sangwon-photo-story .photo-story-note{display:flex;justify-content:space-between;gap:25px;align-items:center;margin-top:26px;padding-top:20px;border-top:1px solid #675448;color:#b9a797;font:13px/2 'Noto Serif SC',serif}
-#sangwon-photo-story .photo-story-note em{font:italic 25px 'Cormorant Garamond',serif;color:#c18b8c;white-space:nowrap}
-@media(max-width:700px){#sangwon-photo-story .photo-story-grid{grid-template-columns:1fr 1fr;grid-auto-rows:clamp(145px,42vw,210px);gap:9px}#sangwon-photo-story figure:nth-child(1){grid-row:span 2}#sangwon-photo-story figure:nth-child(4){grid-column:span 2}#sangwon-photo-story figure:nth-child(7){grid-row:span 1}#sangwon-photo-story figure:nth-child(9){grid-column:span 2}#sangwon-photo-story .photo-story-head{display:block}#sangwon-photo-story .photo-story-note{display:block}#sangwon-photo-story .photo-story-note em{display:block;margin-top:8px}}
-/* High-visibility rose emoji: target the actual homepage motif, not the flower placeholder. */
-#home .rose{opacity:1!important;filter:none!important;visibility:visible!important}
-#home .rose::before{content:'🥀'!important;display:block!important;font-family:system-ui,sans-serif!important;font-size:clamp(34px,4vw,52px)!important;line-height:1!important;opacity:1!important;filter:brightness(2.35) saturate(2.15) drop-shadow(0 0 9px rgba(255,154,171,.72)) drop-shadow(0 0 22px rgba(196,74,103,.5))!important;transform:rotate(-18deg);animation:roseGlimmer 4.8s ease-in-out infinite alternate}
-#home .rose.r2::before{transform:rotate(12deg) scale(.84)}
-#home .rose.r3::before{transform:rotate(-26deg) scale(1.05)}
-#home .rose.r4::before{transform:rotate(10deg) scale(.8)}
-@keyframes roseGlimmer{from{filter:brightness(2.05) saturate(1.9) drop-shadow(0 0 7px rgba(255,154,171,.55))}to{filter:brightness(2.65) saturate(2.35) drop-shadow(0 0 13px rgba(255,174,185,.82)) drop-shadow(0 0 25px rgba(196,74,103,.52))}}
-#sangwon-photo-story figure.photo-missing{display:none}
-</style></head>
+<style id="photo-story-style">#home .hero-bg{background-position:center 35%!important;background-size:cover!important}</style></head>
 <body>
 <div class="grain"></div><div id="site-soundtrack" aria-label="背景音乐：杨花大桥"><div class="soundtrack-label"><span class="soundtrack-kicker">NOW PLAYING</span><strong>杨花大桥</strong><span id="soundtrack-status">ZION.T · BACKGROUND SOUNDTRACK</span></div><button type="button" id="soundtrack-toggle" aria-label="播放背景音乐"><span class="soundtrack-play-icon">▶</span><span class="soundtrack-toggle-text">PLAY</span></button><audio id="site-audio" src="./杨花大桥.mp3" preload="auto" loop playsinline></audio></div><script>(function(){const audio=document.getElementById("site-audio");const button=document.getElementById("soundtrack-toggle");const status=document.getElementById("soundtrack-status");const label=button&&button.querySelector(".soundtrack-toggle-text");const icon=button&&button.querySelector(".soundtrack-play-icon");if(!audio||!button)return;function paint(playing){button.classList.toggle("is-playing",playing);button.setAttribute("aria-label",playing?"暂停背景音乐":"播放背景音乐");if(label)label.textContent=playing?"PAUSE":"PLAY";if(icon)icon.textContent=playing?"Ⅱ":"▶";if(status)status.textContent=playing?"ZION.T · NOW PLAYING":"ZION.T · CLICK TO PLAY";}button.addEventListener("click",async()=>{if(audio.paused){try{await audio.play();paint(true)}catch(e){paint(false)}}else{audio.pause();paint(false)}});audio.addEventListener("play",()=>paint(true));audio.addEventListener("pause",()=>paint(false));audio.addEventListener("ended",()=>{audio.currentTime=0;audio.play().catch(()=>paint(false))});audio.play().then(()=>paint(true)).catch(()=>paint(false));})();</script>
-<header class="topbar"><a class="wordmark" href="#home" data-page="home">THINGS <i>HE KEEPS</i><small>PRIVATE ARCHIVE / 01</small></a><nav><button data-page="home">HOME</button><button data-page="explore">EXPLORE</button><button data-page="sangwon-photo-story">PHOTO DIARY</button><button data-page="surprise">SURPRISE ME</button></nav><div class="language-switch" aria-label="Language"><button data-lang="zh" class="active">中</button><button data-lang="en">EN</button><button data-lang="ko">한국어</button></div><button class="edit-btn" id="editOpen">EDIT CONTENT ↗</button><button class="mobile-menu" id="menuToggle">☰</button></header>
+<header class="topbar"><a class="wordmark" href="#home" data-page="home">THINGS <i>HE KEEPS</i><small>PRIVATE ARCHIVE / 01</small></a><nav><button data-page="home">HOME</button><button data-page="explore">EXPLORE</button><button data-page="surprise">SURPRISE ME</button></nav><div class="language-switch" aria-label="Language"><button data-lang="zh" class="active">中</button><button data-lang="en">EN</button><button data-lang="ko">한국어</button></div><button class="edit-btn" id="editOpen">EDIT CONTENT ↗</button><button class="mobile-menu" id="menuToggle">☰</button></header>
 <main id="app">
 <section class="page active" id="home"><div class="hero-bg"></div><div class="hero-frame"></div><div class="hero-side">WRITTEN IN THE THINGS HE KEEPS</div><div class="hero-center"><p class="eyebrow">AN UNOFFICIAL PERSONAL ARCHIVE · EST. 2026</p><h1>THINGS<br><em>HE KEEPS</em></h1><p class="hero-cn">私 — 关于那些被留下的瞬间</p><button class="enter-btn" data-page="explore">ENTER THE ARCHIVE <span>↗</span></button></div><div class="hero-bottom"><span>01 / A COLLECTION OF FRAGMENTS</span><span>SCROLL TO DISCOVER ↓</span><span>SEOUL · EVERYWHERE</span></div><div class="rose r1">✿</div><div class="rose r2">✿</div><div class="rose r3">✿</div><div class="rose r4">✿</div></section>
-<section class="page" id="sangwon-photo-story"><div class="photo-story-head"><div><span class="eyebrow">A VISUAL DIARY / 002</span><h2>Moments, <i>kept.</i></h2><p>不是被摆拍的形象，是一些自然留下来的瞬间。</p></div><span class="count">LEE SANGWON / PHOTO NOTES</span></div><div class="photo-story-grid"><figure><img data-photo="IMG_4017.jpeg" alt="黑白光影中的肖像"><figcaption>01 / THE QUIET FRAME</figcaption></figure>
-<figure><img data-photo="IMG_3741.jpeg" alt="冬日针织帽自拍"><figcaption>02 / WINTER DAYS</figcaption></figure>
-<figure><img data-photo="IMG_3404.JPG" alt="海边的黑白照片"><figcaption>03 / BY THE SEA</figcaption></figure>
-<figure><img data-photo="IMG_6642.jpeg" alt="海港城市街拍"><figcaption>04 / PLACES TO RETURN</figcaption></figure>
-<figure><img data-photo="IMG_0316.PNG" alt="黑色西装造型照"><figcaption>05 / A FORMAL FRAME</figcaption></figure>
-<figure><img data-photo="IMG_0317.PNG" alt="黑色西装近景肖像"><figcaption>06 / IN PORTRAIT</figcaption></figure>
-<figure><img data-photo="IMG_5068.jpeg" alt="两张日常自拍拼图"><figcaption>07 / TWO SIDES</figcaption></figure>
-<figure><img data-photo="IMG_5077.jpeg" alt="棒球外套街拍"><figcaption>08 / OUT IN THE CROWD</figcaption></figure>
-<figure><img data-photo="IMG_5078.jpeg" alt="棒球外套近景"><figcaption>09 / A CLOSER LOOK</figcaption></figure>
-<figure><img data-photo="IMG_5137.jpeg" alt="柔和光线下的侧脸"><figcaption>10 / SOFT LIGHT</figcaption></figure></div><div class="photo-story-note"><span>读书、看电影、跑步、拍照；喜欢冬天，也把大海当作治愈的地方。<br>照片不需要被统一成一种情绪，每一张都保留它原来的温度。</span><em>somewhere between memory &amp; melody.</em></div></section><section class="page" id="explore"><div class="section-head"><div><p class="eyebrow">THE COLLECTION / 001—</p><h2>Collected <i>Fragments.</i></h2><p class="muted">一些被记住的作品、声音与片刻。</p></div><div class="count" id="count">00 ITEMS</div></div><div class="filters" id="filters"></div><div class="collection-grid" id="collection"></div><footer class="page-foot"><span>THINGS HE KEEPS / 私</span><span>EVERYTHING HAS A PLACE.</span></footer></section>
+<section class="page" id="explore"><div class="section-head"><div><p class="eyebrow">THE COLLECTION / 001—</p><h2>Collected <i>Fragments.</i></h2><p class="muted">一些被记住的作品、声音与片刻。</p></div><div class="count" id="count">00 ITEMS</div></div><div class="filters" id="filters"></div><div class="collection-grid" id="collection"></div><footer class="page-foot"><span>THINGS HE KEEPS / 私</span><span>EVERYTHING HAS A PLACE.</span></footer></section>
 <section class="page" id="surprise"><div class="surprise-wrap"><p class="eyebrow">A LITTLE COINCIDENCE / 003</p><h2>Let fate <i>choose.</i></h2><p class="muted">有些东西，不如交给偶然重新遇见。</p><div class="draw-card" id="drawCard"><div class="draw-inner"><span class="draw-mark">✳</span><span class="draw-label">A FRAGMENT IS WAITING</span><strong>?</strong><small>CLICK TO REVEAL</small></div></div><button class="outline-btn" id="drawBtn">DRAW A FRAGMENT ↗</button><p class="tiny-note">THE ARCHIVE ALWAYS REMEMBERS.</p></div></section>
 <section class="page" id="detail"><button class="back-link" data-page="explore">← BACK TO COLLECTION</button><div id="detailContent"></div></section>
 </main>
@@ -83,13 +48,11 @@
   const musicResponse=await fetch('./music-meta.json?v=20261206d');
   if(!musicResponse.ok) throw new Error('无法读取音乐收藏资料');
   window.MUSIC_META=await musicResponse.json();
-  const app=document.createElement('script');app.src='./app.js?v=2026120705';app.onload=()=>{const music=document.createElement('script');music.src='./music.js?v=2026120717';music.onload=()=>{const search=document.createElement('script');search.src='./archive-search.js?v=20261206c';search.onload=()=>{const effects=document.createElement('script');effects.src='./interaction-effects.js?v=2026120710';document.body.append(effects);};document.body.append(search);};document.body.append(music);};document.body.append(app);
+  const app=document.createElement('script');app.src='./app.js?v=2026120705';app.onload=()=>{const music=document.createElement('script');music.src='./music.js?v=2026120717';music.onload=()=>{const search=document.createElement('script');search.src='./archive-search.js?v=20261206c';search.onload=()=>{const effects=document.createElement('script');effects.src='./interaction-effects.js?v=2026120711';document.body.append(effects);};document.body.append(search);};document.body.append(music);};document.body.append(app);
  }catch(error){
   document.body.innerHTML='<main style="max-width:680px;margin:15vh auto;padding:24px;color:#eee;background:#111;font:16px/1.8 sans-serif"><h1>网站暂时无法载入</h1><p>请刷新页面重试。如果问题持续，请联系网站维护者。</p></main>';
   console.error(error);
  }
 })();
 </script>
-<script id="sangwon-photo-loader">
-(()=>{const names=['IMG_4017.jpeg','IMG_3741.jpeg','IMG_0316.PNG','IMG_0317.PNG','IMG_3404.JPG','IMG_6642.jpeg','IMG_5077.jpeg','IMG_5078.jpeg','IMG_5068.jpeg','IMG_5137.jpeg'];for(const name of names){const src='./assets/'+encodeURIComponent(name);document.querySelectorAll('[data-photo="'+name+'"]').forEach(img=>{img.src=src;img.loading='lazy';img.addEventListener('error',()=>img.closest('figure')?.classList.add('photo-missing'),{once:true});});}const hero=document.querySelector('#home .hero-bg');if(hero)hero.style.setProperty('background-image','linear-gradient(90deg,rgba(9,8,8,.80),rgba(9,8,8,.22)),url("./assets/IMG_4017.jpeg")','important');})();
-</script></body></html>
+<script id="sangwon-photo-loader">(()=>{const hero=document.querySelector('#home .hero-bg');if(hero)hero.style.setProperty('background-image','linear-gradient(90deg,rgba(9,8,8,.78),rgba(9,8,8,.18)),url("./assets/IMG_4017.jpeg")','important');})();</script></body></html>
