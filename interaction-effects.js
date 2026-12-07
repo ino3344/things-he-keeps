@@ -63,12 +63,21 @@ function renderOrbit(items){
  const count=list.length;if(!count)return;
  orbit.innerHTML='<div class="orbit-rotating-items">'+list.map((x,i)=>{
   const a=(Math.PI*2*i/count)-Math.PI/2;
-  const px=50+47*Math.cos(a),py=50+43*Math.sin(a);
+  const px=50+49*Math.cos(a),py=50+49*Math.sin(a);
   const tilt=((i%5)-2)*2;
   const scale=[.94,1.02,.97,1.05,.95,1][i%6];
-  return '<div class="orbit-item" style="--orbit-x:'+px+'%;--orbit-y:'+py+'%;--tilt:'+tilt+'deg;--card-scale:'+scale+'"><img src="'+esc(x.img)+'" alt="" loading="lazy" onerror="this.parentElement.remove()"></div>';
+  return '<div class="orbit-item" style="--orbit-x:'+px+'%;--orbit-y:'+py+'%;--tilt:'+tilt+'deg;--card-scale:'+scale+';--orbit-delay:'+(-88*i/count).toFixed(3)+'s"><img src="'+esc(x.img)+'" alt="" loading="lazy" onerror="this.parentElement.remove()"></div>';
  }).join('')+'</div>';
-}renderOrbit(orbitBase);
+ // Planet motion: each cover travels along the drawn ellipse itself (same centre, same radii as the ring).
+ if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  orbit.querySelectorAll('.orbit-item').forEach((el,i)=>{
+   const steps=[];const STEPS=72;const a0=(Math.PI*2*i/count)-Math.PI/2;
+   for(let k=0;k<=STEPS;k++){const a=a0+Math.PI*2*k/STEPS;steps.push({left:(50+49*Math.cos(a)).toFixed(3)+'%',top:(50+49*Math.sin(a)).toFixed(3)+'%',offset:k/STEPS});}
+   el.animate(steps,{duration:88000,iterations:Infinity,delay:-88000*i/count,easing:'linear'});
+  });
+ }
+}
+renderOrbit(orbitBase);
 const words=['BOOKS','FILMS','MUSIC'];let wordIndex=0;setInterval(()=>{if(!liquid||!liquid.isConnected)return;liquid.classList.add('morphing');setTimeout(()=>{if(!liquid.isConnected)return;wordIndex=(wordIndex+1)%words.length;liquid.textContent=words[wordIndex];liquid.classList.remove('morphing');},280);},2600);
 // Music sleeves are only admitted to the orbit after a real matching cover is found.
 const norm=s=>String(s||'').toLowerCase().replace(/[^a-z0-9가-힣]/g,'');
@@ -611,9 +620,9 @@ const sangwonNotes = document.createElement('section');
 sangwonNotes.className='page';
 sangwonNotes.id='sangwon-notes';
 sangwonNotes.innerHTML=`
-<div class="sn-masthead"><div><span class="sn-kicker">A PRIVATE STUDY / NO. 02</span><span class="sn-edition">THINGS HE KEEPS — FIELD NOTES</span></div><span class="sn-date">SEOUL · 2003—</span></div>
+<div class="sn-masthead"><div><span class="sn-kicker">A PRIVATE STUDY / NO. 02</span><span class="sn-edition">THINGS HE KEEPS — FIELD NOTES</span></div><span class="sn-date">SEOUL · 2003.05.08 —</span></div>
 <header class="sn-cover">
-  <div class="sn-cover-copy"><span class="sn-overline">ON THE THINGS THAT MATTER</span><h2>How to<br><i>hold a feeling.</i></h2><p>关于爱、时间，以及一个人如何把在意的事放进日常。</p><span class="sn-cover-caption">A NOTEBOOK OF VALUES &amp; SMALL DETAILS</span></div>
+  <div class="sn-cover-copy"><span class="sn-overline">ON THE THINGS THAT MATTER</span><h2>How to<br><i>hold a feeling.</i></h2><p>关于爱、时间，以及一个人如何把在意的事放进日常。他说过——“为什么我不能做自己喜欢的事呢。”于是这些年，他一直认真做着自己喜欢的事。</p><span class="sn-cover-caption">LEE SANGWON · BORN 2003.05.08 · SEOUL · INFP / INFJ</span></div>
   <figure class="sn-cover-photo"><img src="./assets/IMG_6642.jpeg" alt="海边侧影"><figcaption>01 — SOMEWHERE BY THE WATER</figcaption></figure>
   <span class="sn-cover-vertical">LEE SANGWON / PERSONAL NOTES</span>
 </header>
@@ -637,11 +646,20 @@ sangwonNotes.innerHTML=`
  <article class="sn-page sn-reading"><span class="sn-page-no">03 / THE READER</span><h3>Folded corners<br><i>are a kind of bookmark.</i></h3><p>喜欢的句子会被划线，书页会折角，也会用彩色便签留下记号。阅读不是把一本书完整地读完，而是某句话在心里多停留了一会儿。</p><figure class="sn-detail-photo"><img src="./assets/IMG_5137.jpeg" alt="阳光落在侧脸与耳饰上"><figcaption>LIGHT, SKIN, AND A PAUSE.</figcaption></figure><span class="sn-margin-note">留住一句话，<br>也留住读到它时的自己。</span></article>
  <article class="sn-page sn-listening"><span class="sn-page-no">04 / THE LISTENER</span><h3>Room for<br><i>one's own imagination.</i></h3><p>偏爱纯音乐与 House。没有歌词的时候，情绪不必被解释，可以自己延伸、停顿，或走向另一个方向。</p><div class="sn-sound-graphic"><span>FRED AGAIN..</span><div class="sn-wave-line">∿ ∿ ∿ ∿ ∿ ∿ ∿</div><small>INSTRUMENTAL / HOUSE / OPEN SPACE</small></div><figure class="sn-detail-photo sn-detail-wide"><img src="./assets/IMG_3404.JPG" alt="夜色中的海边"><figcaption>THE SEA, AFTER DARK.</figcaption></figure></article>
 </section>
+<section class="sn-pages">
+ <article class="sn-page sn-wearer"><span class="sn-page-no">05 / THE WEARER</span><h3>A scarf, a beanie,<br><i>a little imperfection.</i></h3><p>他希望被人记住的样子，是特别喜欢时尚、特别会搭配丝巾的人。冷帽让他在练习时更集中，也让没洗头的日子依然体面；指甲油是他自己涂的，不完美，反而更有感性。衣服的下摆会被剪开，有时连袖子也剪，留一个洞，穿成萌袖。右手小指上总戴着家族戒指，也喜欢在无名指的上半截再戴一枚。</p><figure class="sn-detail-photo"><img src="./assets/IMG_5077.jpeg" alt="日常造型"><figcaption>WORN HIS WAY.</figcaption></figure></article>
+ <article class="sn-page sn-scent"><span class="sn-page-no">06 / SCENT &amp; ORDER</span><h3>Perfume,<br><i>folded neatly.</i></h3><p>他很喜欢香味。包里必备的三样是香水、牙刷和梳子；练习的时候，一定要带香水、毛线帽、手帕和漂亮的衣服。他爱干净、爱整理，洗完的衣服会叠好收好——所以他基本不丢东西，除了耳机和信用卡。</p><div class="sn-sound-graphic"><span>ALWAYS WITH HIM</span><div class="sn-wave-line">✳ ✳ ✳</div><small>PERFUME · TOOTHBRUSH · COMB</small></div><figure class="sn-detail-photo"><img src="./assets/IMG_4130.jpeg" alt="整洁的日常一角"><figcaption>KEPT IN ORDER.</figcaption></figure><span class="sn-margin-note">希望 MBTI 变成 T，<br>那样看起来很酷。</span></article>
+</section>
 <section class="sn-last-spread">
- <div class="sn-last-copy"><span class="sn-page-no">05 / A WAY OF SEEING</span><h3>Waiting.<br>Curiosity.<br><i>Happiness.</i></h3><p>他说爱是等待、好奇与幸福。三个词都没有急着抵达的意思：等待需要时间，好奇让人继续靠近，而幸福也许就藏在这些过程里。</p><div class="sn-last-translation">기다림 · 호기심 · 행복</div></div>
+ <div class="sn-last-copy"><span class="sn-page-no">07 / PLACES &amp; SEASONS</span><h3>Buam-dong,<br>the sea,<br><i>winter.</i></h3><p>他有一个很喜欢的街区——付岩洞，希望以后有了自己的房子，能住在那里。那里有一间他从高中起就喜欢去的咖啡店，休息的时候，他常回去坐坐。他的治愈地点是大海，最喜欢的城市是柏林；一年里最喜欢的日子是圣诞节，最喜欢的季节，是冬天。</p><div class="sn-last-translation">부암동 · 바다 · 겨울</div></div>
+ <div class="sn-last-images"><figure class="sn-photo-tall"><img src="./assets/IMG_0284.jpg" alt="安静的街区"><figcaption>A QUIET STREET.</figcaption></figure><figure class="sn-photo-small"><img src="./assets/IMG_5012.jpeg" alt="被留下的日常"><figcaption>DAYS, KEPT.</figcaption></figure><figure class="sn-photo-small"><img src="./assets/IMG_0317.PNG" alt="别处的风景"><figcaption>ELSEWHERE.</figcaption></figure></div>
+</section>
+<section class="sn-last-spread">
+ <div class="sn-last-copy"><span class="sn-page-no">08 / A WAY OF SEEING</span><h3>Waiting.<br>Curiosity.<br><i>Happiness.</i></h3><p>他说爱是等待、好奇与幸福。三个词都没有急着抵达的意思：等待需要时间，好奇让人继续靠近，而幸福也许就藏在这些过程里。</p><div class="sn-last-translation">기다림 · 호기심 · 행복</div></div>
  <div class="sn-last-images"><figure class="sn-photo-tall"><img src="./assets/IMG_3741.jpeg" alt="冬日帽子与雪地"><figcaption>WINTER, HELD CLOSE.</figcaption></figure><figure class="sn-photo-small"><img src="./assets/IMG_5068.jpeg" alt="两张生活自拍"><figcaption>ORDINARY DAYS.</figcaption></figure><figure class="sn-photo-small"><img src="./assets/IMG_0316.PNG" alt="黑色西装造型"><figcaption>ANOTHER FRAME.</figcaption></figure></div>
 </section>
-<footer class="sn-colophon"><span>THINGS HE KEEPS / PRIVATE ARCHIVE</span><span>THE DETAILS ARE THE STORY.</span><span>END OF NOTE 02</span></footer>`;
+<footer class="sn-colophon"><span>THINGS HE KEEPS / PRIVATE ARCHIVE</span><span>THE DETAILS ARE THE STORY.</span><span>END OF NOTE 02</span></footer>
+`;
 document.querySelector('#explore');
 if(explorePage && !document.querySelector('#sangwon-notes')) explorePage.parentNode.insertBefore(sangwonNotes,explorePage);
 const nav=document.querySelector('.topbar nav');
@@ -722,5 +740,28 @@ sangwonStyle.textContent=`
 const roseBrightness=document.createElement('style');
 roseBrightness.textContent=`.rose{opacity:.84!important;filter:brightness(.91) saturate(.92)!important;box-shadow:none!important}#home .rose:before{filter:none!important;text-shadow:none!important;}`;
 document.head.append(roseBrightness);
+
+
+/* Planet orbit: stop the old ring-rotation so covers can travel along the ellipse itself. */
+const planetOrbitStyle=document.createElement('style');
+planetOrbitStyle.textContent=`
+#surprise .archive-orbit .orbit-rotating-items{animation:none!important;transform:none!important}
+#surprise .archive-orbit .orbit-item{animation:none!important}
+@media(prefers-reduced-motion:reduce){#surprise .archive-orbit .orbit-item{animation:none!important}}
+`;
+document.head.append(planetOrbitStyle);
+
+/* Site-wide polish: warm selection, gentle focus ring, slim scrollbar. */
+const sitePolish=document.createElement('style');
+sitePolish.textContent=`
+::selection{background:#b58d7d;color:#171310}
+:focus-visible{outline:1px solid #b58d7d;outline-offset:3px}
+html{scrollbar-width:thin;scrollbar-color:#4a3f38 #0d0c0b}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:#0d0c0b}
+::-webkit-scrollbar-thumb{background:#3a332e;border:2px solid #0d0c0b;border-radius:6px}
+::-webkit-scrollbar-thumb:hover{background:#59483d}
+`;
+document.head.append(sitePolish);
 
 })();
