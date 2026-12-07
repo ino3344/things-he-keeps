@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>THE DRAWER — Copy Preview</title>
+<style>
+:root{--ink:#29231e;--muted:#8b7967;--paper:#f4eee2;--paper2:#eee4d4;--gold:#a5855c;--wood1:#a8794e;--wood2:#805332;--serif:"Iowan Old Style","Baskerville","Times New Roman",serif;--mono:"SFMono-Regular",Consolas,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#171513;color:#eee8df;font-family:var(--serif);min-height:100vh;padding:38px 20px 70px}
+.preview-top{max-width:1060px;margin:0 auto 22px;display:flex;justify-content:space-between;gap:16px;align-items:center;color:#8f8173;font:9px var(--mono);letter-spacing:.2em}.preview-top a{color:#b69a7b;text-decoration:none}
+.sheet{max-width:1060px;margin:0 auto;background:linear-gradient(180deg,var(--paper),var(--paper2));border:1px solid rgba(164,132,91,.22);border-radius:18px;box-shadow:0 40px 80px rgba(0,0,0,.48);padding:54px 5vw 44px;text-align:center;color:#6d5138}
+.eyebrow{margin:0;font:10px var(--mono);letter-spacing:.42em;color:var(--gold)}h1{margin:16px 0 0;font:italic 500 clamp(38px,5.4vw,58px)/1.15 var(--serif);color:#775638;letter-spacing:.01em}.sub{margin:14px 0 0;font:10px var(--mono);letter-spacing:.4em;color:var(--gold)}
+.drawer{position:relative;width:min(780px,100%);height:min(520px,66vw);min-height:390px;margin:40px auto 0;border-radius:10px;overflow:visible;perspective:1100px;background:repeating-linear-gradient(2deg,rgba(61,37,20,.045) 0 1px,transparent 1px 23px),linear-gradient(145deg,var(--wood1),var(--wood2) 52%,#9a6d45);border:1px solid #69452b;box-shadow:0 30px 48px rgba(66,42,25,.32),inset 0 2px 0 rgba(255,231,196,.42),inset 0 -14px 28px rgba(53,31,15,.35);overflow:hidden}
+.drawer:before{content:"";position:absolute;inset:8px;border:1px solid rgba(235,203,159,.22);border-radius:7px;pointer-events:none;z-index:4}
+.tray{position:absolute;inset:4% 4.5%;z-index:1;padding:15px;border-radius:7px;background:linear-gradient(145deg,#4d3020,#68452b 55%,#533522);border:1px solid rgba(43,26,16,.8);box-shadow:inset 0 8px 22px rgba(22,13,8,.65),inset 0 0 0 5px rgba(177,132,85,.18);opacity:0;transform:translateY(12px) scale(.985);pointer-events:none;transition:opacity .65s ease .16s,transform .8s cubic-bezier(.2,.8,.2,1) .16s}
+.drawer.open .tray{opacity:1;transform:none;pointer-events:auto}
+.grid{height:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:11px}
+.item{min-width:0;border:1px solid #d9c7a8;border-radius:5px;background:linear-gradient(145deg,#e8dcc5,#cbb99b);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -3px 6px rgba(74,51,31,.12),0 3px 8px rgba(25,15,9,.24);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:7px 3px;cursor:pointer;color:#7a5c39;transition:transform .3s,box-shadow .3s}
+.item:hover,.item:focus-visible{transform:translateY(-4px);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 9px 16px rgba(25,15,9,.32);outline:none}.emoji{font-size:clamp(27px,3.5vw,40px);line-height:1.1}.item-name{font:clamp(7px,.8vw,9px) var(--mono);letter-spacing:.13em}
+.front{position:absolute;z-index:3;left:4.5%;right:4.5%;bottom:5%;height:29%;border-radius:5px;background:repeating-linear-gradient(2deg,rgba(60,35,18,.09) 0 1px,transparent 1px 17px),linear-gradient(110deg,#805638 0%,#b1845c 34%,#805538 72%,#9b704d 100%);border:1px solid #583923;box-shadow:inset 0 2px 5px rgba(237,198,150,.32),inset 0 -10px 22px rgba(55,31,15,.34),0 8px 16px rgba(38,24,15,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:15px;cursor:pointer;transform:translateY(0);transition:transform .95s cubic-bezier(.2,.8,.2,1),box-shadow .6s}
+.drawer.open .front{transform:translateY(116%) rotateX(-2deg);box-shadow:inset 0 2px 5px rgba(237,198,150,.32),0 16px 24px rgba(38,24,15,.3)}
+.front-label{font:10px var(--mono);letter-spacing:.38em;color:#f0dfba}.handle{width:62px;height:10px;border-radius:6px;background:linear-gradient(180deg,#e2c58f,#a77b4c 60%,#76502f);box-shadow:0 2px 5px rgba(40,25,14,.55),inset 0 1px 0 #f7e2b5}
+.hint{margin:28px 0 0;color:#806044;font:italic 15px var(--serif)}.hint span{font-style:normal;letter-spacing:.06em}
+.actions{margin-top:22px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap}.action{background:transparent;border:1px solid #b39368;color:#7a5c39;border-radius:3px;padding:12px 22px;cursor:pointer;font:10px var(--mono);letter-spacing:.2em}.action:hover{background:#8a5f36;color:#f7efdd}
+.detail{max-width:660px;margin:28px auto 0;text-align:left;background:#fdfaf1;border:1px solid #e2d3b4;border-radius:4px;box-shadow:0 22px 44px rgba(90,60,25,.18);padding:34px 42px 30px;position:relative;animation:appear .45s ease}.detail[hidden]{display:none}@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.close{position:absolute;right:14px;top:10px;border:0;background:none;color:#a5855c;font-size:24px;cursor:pointer}.detail-emoji{text-align:center;font-size:42px}.over{text-align:center;margin:12px 0 0;color:#b39368;font:9px var(--mono);letter-spacing:.3em}.detail h2{text-align:center;margin:10px 0 0;color:#54401f;font:500 30px/1.3 var(--serif)}.poem{text-align:center;margin:8px 0 0;color:#a5855c;font:italic 16px var(--serif)}.rule{height:1px;background:#e0d0ac;margin:20px 0}.body-copy{margin:0;color:#5d4830;font:15px/2 var(--serif);white-space:pre-line}.trace{margin:16px 0 0;color:#b39368;font:9px var(--mono);letter-spacing:.18em}
+.afterword{max-width:740px;margin:52px auto 0;text-align:left;color:#c9b9a6;border-top:1px solid #594b3d;padding:26px 8px 0}.afterword .eyebrow{color:#a78b6c}.afterword h3{font:italic 28px var(--serif);font-weight:400;color:#eee4d6;margin:12px 0}.afterword p{font:14px/1.9 var(--serif);color:#b8aa9a;margin:0}.afterword .translation{margin-top:10px;color:#d6c6b3;font-style:italic}
+.foot{margin:32px 0 0;color:#b89a6c;font:9px var(--mono);letter-spacing:.3em}
+@media(max-width:680px){body{padding:20px 10px 45px}.sheet{padding:38px 16px 30px}.drawer{height:118vw;min-height:350px;max-height:500px}.tray{padding:9px}.grid{gap:7px}.emoji{font-size:27px}.item-name{font-size:7px;letter-spacing:.08em}.detail{padding:28px 22px 24px}.action{padding:11px 14px}.preview-top{font-size:8px}}
+</style>
+</head>
+<body>
+<div class="preview-top"><span>THINGS HE KEEPS / COPY STUDY</span><a href="./">RETURN TO MAIN SITE ↗</a></div>
+<main class="sheet">
+<p class="eyebrow">PRIVATE COLLECTION · NO. 001</p>
+<h1>THE DRAWER</h1>
+<p class="sub">EIGHT LITTLE THINGS, EIGHT SMALL WINDOWS</p>
+<div class="drawer" id="drawer">
+<div class="tray"><div class="grid" id="grid"></div></div>
+<button class="front" id="front" aria-label="拉开抽屉"><span class="front-label">THINGS HE KEEPS</span><span class="handle"></span></button>
+</div>
+<p class="hint" id="hint">Gently tap to pull the drawer open. <span>轻点一下，拉开抽屉。</span></p>
+<div class="actions"><button class="action" id="toggle">OPEN THE DRAWER ↗</button><button class="action" id="back">CLOSE DETAIL</button></div>
+<section class="detail" id="detail" hidden>
+<button class="close" id="close" aria-label="关闭">×</button><div class="detail-emoji" id="detailEmoji"></div><p class="over">A SMALL PIECE OF HIM</p><h2 id="detailName"></h2><p class="poem" id="detailPoem"></p><div class="rule"></div><p class="body-copy" id="detailBody"></p><div class="rule"></div><p class="trace" id="detailTrace"></p>
+</section>
+<p class="foot">A QUIET PLACE FOR THE LITTLE THINGS</p>
+</main>
+<section class="afterword"><p class="eyebrow">A LITTLE CONTRADICTION</p><h3>Not 24 years, but 24 months.</h3><p>一边想成为看起来很酷的人，一边又希望自己不是 24 岁，而是 24 个月。</p><p class="translation">A wish to seem cool, and another to stay little a little longer.</p></section>
+<script>
+const entries=[
+{key:"perfume",emoji:"🧴",label:"PERFUME",name:"香水",poem:"气味，是随身携带的房间。",body:"香水是包里必备的东西，也是练习时一定会带上的物品。比起把自己交给某一种固定的气味，更像是在忙碌的日常里，给自己留下一点可以随时打开的私人空间。\n\n有些东西不必被看见，却会一直陪在身边。",trace:"随身必备 · 香水 / 牙刷 / 梳子"},
+{key:"scarf",emoji:"🧣",label:"SCARF",name:"丝巾",poem:"把一小片柔软，系成自己的样子。",body:"希望留给别人的印象，是很喜欢时尚、很会搭配丝巾的人。\n\n冷帽、丝巾、漂亮的衣服——穿搭不是最后才补上的装饰，而是日常的一部分。也许一条丝巾，就足以让原本普通的一天变得不太一样。",trace:"喜欢的风格 · 时尚 / 丝巾 / 搭配"},
+{key:"polish",emoji:"💅",label:"NAIL POLISH",name:"指甲油",poem:"不够完美，也有自己的感性。",body:"喜欢自己涂指甲油。即使涂得不那么完美，也觉得那样反而更有感性。\n\n指尖上的颜色不需要完全规整。比起标准答案，或许更喜欢亲手留下的、不那么工整的痕迹。",trace:"亲手涂的 · 不完美的感性"},
+{key:"books",emoji:"📖",label:"BOOKS",name:"书",poem:"喜欢的那一页，不舍得轻轻放过。",body:"喜欢读书，却不会把每一本书都保持得崭新整洁。\n\n遇到喜欢的页面，会折起一角；看到喜欢的句子，会用笔划下来；想到什么，就写在彩色便利贴上。\n\n书页因此有了自己的形状。折痕、笔迹和便利贴，都是阅读发生过的证据。",trace:"阅读痕迹 · 折角 / 划线 / 彩色便利贴"},
+{key:"beanie",emoji:"🧢",label:"BEANIE",name:"冷帽",poem:"把世界调低一点，好专心做自己的事。",body:"喜欢戴冷帽。练习的时候戴着它，可以更集中；即使没有洗头、没有特别打扮，也能维持自己想要的样子。\n\n有时候，风格也可以是一种小小的保护。把不必要的注意力挡在外面，把心思留给眼前的事。",trace:"练习时常带 · 毛线帽"},
+{key:"ring",emoji:"💍",label:"RING",name:"戒指",poem:"有些东西，不需要每天解释。",body:"右手小指上常戴着一枚戒指，是家族戒指。\n\n也喜欢把戒指戴在无名指的上半截。饰品的位置、大小和搭配，都有自己的讲究。\n\n一枚戒指可以是造型的一部分，也可以是某种不必向外说明的联系。",trace:"家族戒指 · 右手小指"},
+{key:"earphones",emoji:"🎧",label:"WIRED EARPHONES",name:"有线耳机",poem:"没有歌词的地方，刚好可以放进自己的想象。",body:"喜欢纯音乐，也喜欢 House。比起歌词，更享受没有语言的旋律——不必跟随某个人的表达，可以自己想象、自己感受，甚至把自己关进音乐构成的世界。\n\n有一段时间经常戴有线耳机，只是因为 AirPods 丢了。\n\n一个很日常的理由，却意外留下了一段有线耳机的时期。",trace:"喜欢的声音 · 纯音乐 / House"},
+{key:"handkerchief",emoji:"🪡",label:"HANDKERCHIEF",name:"手帕",poem:"把日常收拾妥当，也把自己照顾好。",body:"包里总有香水、牙刷和梳子；练习时，还会带上手帕、毛线帽和漂亮的衣服。\n\n喜欢干净，也习惯整理东西。洗好的衣服会叠好收起来，所以很少弄丢东西——除了耳机和信用卡。\n\n生活里有些细节看起来微不足道，却能慢慢拼出一个人的秩序。",trace:"随身物品 · 香水 / 牙刷 / 梳子 / 手帕"}
+];
+const grid=document.getElementById("grid"),drawer=document.getElementById("drawer"),front=document.getElementById("front"),toggle=document.getElementById("toggle"),hint=document.getElementById("hint"),detail=document.getElementById("detail");
+entries.forEach(e=>{const b=document.createElement("button");b.className="item";b.innerHTML='<span class="emoji"></span><span class="item-name"></span>';b.querySelector(".emoji").textContent=e.emoji;b.querySelector(".item-name").textContent=e.label;b.addEventListener("click",()=>{document.getElementById("detailEmoji").textContent=e.emoji;document.getElementById("detailName").textContent=e.name;document.getElementById("detailPoem").textContent=e.poem;document.getElementById("detailBody").textContent=e.body;document.getElementById("detailTrace").textContent="ARCHIVE NOTE · "+e.trace;detail.hidden=false;detail.scrollIntoView({behavior:"smooth",block:"nearest"});});grid.appendChild(b)});
+function setOpen(open){drawer.classList.toggle("open",open);toggle.textContent=open?"CLOSE THE DRAWER ↗":"OPEN THE DRAWER ↗";hint.innerHTML=open?'Choose an object to discover more. <span>轻点物品，看看里面藏着什么。</span>':'Gently tap to pull the drawer open. <span>轻点一下，拉开抽屉。</span>';if(!open)detail.hidden=true}
+front.addEventListener("click",()=>setOpen(true));toggle.addEventListener("click",()=>setOpen(!drawer.classList.contains("open")));document.getElementById("close").addEventListener("click",()=>detail.hidden=true);document.getElementById("back").addEventListener("click",()=>detail.hidden=true);
+</script>
+</body></html>
