@@ -57,7 +57,7 @@ const orbitTracks=(window.MUSIC_META?.tracks||[]).slice(0,18);
 card.innerHTML='<svg aria-hidden="true" width="0" height="0" style="position:absolute"><filter id="archiveLiquidSoft" x="-30%" y="-40%" width="160%" height="180%"><feTurbulence type="fractalNoise" baseFrequency="0.008 0.018" numOctaves="2" seed="8" result="noise"><animate attributeName="baseFrequency" values="0.008 0.018;0.011 0.022;0.008 0.018" dur="2.4s" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="noise" scale="0" xChannelSelector="R" yChannelSelector="G"><animate attributeName="scale" values="0;5;0" dur="2.4s" repeatCount="indefinite"/></feDisplacementMap></filter></svg><div class="archive-stage"><div class="archive-wordline"><span class="word-prefix">A RANDOM ENCOUNTER WITH</span><span class="liquid-word" id="liquidWord">BOOKS</span></div><div class="archive-scene"><div class="archive-orbit" id="archiveOrbit" aria-hidden="true"></div><div class="archive-envelope" id="archiveEnvelope"><div class="env-back"></div><div class="env-lining"></div><div class="env-paper"><strong>A little something, kept for you</strong><div style="height:1px;background:#c8b9a6;margin-top:13px;width:80%"></div><small>FROM THE PRIVATE ARCHIVE</small></div><div class="archive-reveal" id="archiveReveal"></div><div class="env-pocket"></div><div class="env-flap"></div></div></div><p class="letter-caption">OPEN THE ENVELOPE · FIND SOMETHING TO KEEP</p></div>';
 const env=$('#archiveEnvelope'),reveal=$('#archiveReveal'),liquid=$('#liquidWord'),orbit=$('#archiveOrbit');let opened=false,last=null;
 function renderOrbit(items){
- const groups={BOOK:items.filter(x=>x.kind==='BOOK'),FILM:items.filter(x=>x.kind==='FILM'),MUSIC:items.filter(x=>x.kind==='MUSIC')};
+ const groups={BOOK:items.filter(x=>x.kind==='BOOK'&&x.id!=='B04'),FILM:items.filter(x=>x.kind==='FILM'),MUSIC:items.filter(x=>x.kind==='MUSIC')}; // B04 (the green book) is kept out of the orbit by request
  const list=[];let cursor=0;
  while(list.length<12){let added=false;for(const key of ['BOOK','FILM','MUSIC']){const item=groups[key][cursor];if(item){list.push(item);added=true;if(list.length>=12)break;}}if(!added)break;cursor++;}
  const count=list.length;if(!count)return;
@@ -744,9 +744,18 @@ planetOrbitStyle.textContent=`
 #surprise .surprise-wrap>.eyebrow,#surprise .surprise-wrap>h2,#surprise .surprise-wrap>.muted{display:block!important;position:relative!important;z-index:12!important}
 #surprise .draw-card{height:auto!important;flex:none!important}
 #surprise .archive-stage{min-height:0!important;height:auto!important;margin-top:8px!important;padding:0!important}
-#surprise .archive-wordline{position:relative!important;z-index:10!important;height:auto!important;min-height:60px!important;margin:0 auto 2px!important}
+#surprise .surprise-wrap{display:flex!important;flex-direction:column!important;align-items:center!important}
+#surprise .surprise-wrap>.eyebrow{order:0!important}
+#surprise .surprise-wrap>h2{order:1!important}
+#surprise .surprise-wrap>.muted{order:2!important}
+#surprise .draw-card{order:3!important;width:100%!important}
+#surprise #drawBtn{order:4!important}
+#surprise .tiny-note{order:5!important}
+#surprise .archive-stage{display:flex!important;flex-direction:column!important;align-items:center!important}
+#surprise .archive-scene{order:1!important;width:100%!important}
+#surprise .archive-wordline{order:2!important;position:relative!important;z-index:10!important;height:auto!important;min-height:60px!important;margin:16px auto 0!important}
 #surprise .archive-scene{height:min(58vh,520px)!important;min-height:350px!important}
-#surprise .archive-orbit{width:min(94vw,1240px)!important;height:min(58vh,520px)!important;max-height:520px!important;z-index:1!important}
+#surprise .archive-orbit{width:min(90vw,1240px)!important;height:min(58vh,520px)!important;max-height:520px!important;z-index:1!important}
 #surprise .archive-envelope{z-index:5!important}
 #surprise .archive-orbit .orbit-rotating-items{animation:none!important;transform:none!important}
 #surprise .archive-orbit .orbit-item{animation:none!important;offset-path:none!important;offset-distance:0%!important}
