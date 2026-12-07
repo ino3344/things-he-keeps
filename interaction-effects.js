@@ -68,26 +68,7 @@ function renderOrbit(items){
   const scale=[.94,1.02,.97,1.05,.95,1][i%6];
   return '<div class="orbit-item" style="--orbit-x:'+px+'%;--orbit-y:'+py+'%;--tilt:'+tilt+'deg;--card-scale:'+scale+';--orbit-delay:'+(-88*i/count).toFixed(3)+'s"><img src="'+esc(x.img)+'" alt="" loading="lazy" onerror="this.parentElement.remove()"></div>';
  }).join('')+'</div>';
- // Planet motion: each cover travels along the drawn ellipse itself.
- // Items stay anchored at their on-ring left/top; only the independent `translate`
- // property is animated (in px deltas), because left/top/transform are locked by
- // earlier !important rules and would override a left/top animation.
- if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-  const applyPlanet=()=>{
-   const items=orbit.querySelectorAll('.orbit-item');const n=items.length;if(!n)return;
-   const A=orbit.clientWidth*0.49,B=orbit.clientHeight*0.49;if(!A||!B)return;
-   items.forEach((el,i)=>{
-    el.getAnimations().forEach(a=>a.cancel());
-    const a0=(Math.PI*2*i/n)-Math.PI/2,c0=Math.cos(a0),s0=Math.sin(a0);
-    const steps=[];const STEPS=72;
-    for(let k=0;k<=STEPS;k++){const a=a0+Math.PI*2*k/STEPS;steps.push({translate:(A*(Math.cos(a)-c0)).toFixed(1)+'px '+(B*(Math.sin(a)-s0)).toFixed(1)+'px',offset:k/STEPS});}
-    el.animate(steps,{duration:88000,iterations:Infinity,easing:'linear'});
-   });
-  };
-  window.__thkApplyPlanet=applyPlanet;
-  applyPlanet();
-  if(!window.__thkPlanetResize){window.__thkPlanetResize=true;let rzT;window.addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>{if(window.__thkApplyPlanet)window.__thkApplyPlanet();},250);});}
- }
+ // Covers rest statically on the ring (planet animation removed by request).
 }
 renderOrbit(orbitBase);
 const words=['BOOKS','FILMS','MUSIC'];let wordIndex=0;setInterval(()=>{if(!liquid||!liquid.isConnected)return;liquid.classList.add('morphing');setTimeout(()=>{if(!liquid.isConnected)return;wordIndex=(wordIndex+1)%words.length;liquid.textContent=words[wordIndex];liquid.classList.remove('morphing');},280);},2600);
@@ -673,9 +654,10 @@ sangwonNotes.innerHTML=`
 <footer class="sn-colophon"><span>THINGS HE KEEPS / PRIVATE ARCHIVE</span><span>THE DETAILS ARE THE STORY.</span><span>END OF NOTE 02</span></footer>
 `;
 const explorePage=document.querySelector('#explore');
-if(explorePage && !document.querySelector('#sangwon-notes')) explorePage.parentNode.insertBefore(sangwonNotes,explorePage);
+// Legacy duplicate Notes page disabled: the site keeps one Notes page (#notes in app.js).
+if(false && explorePage && !document.querySelector('#sangwon-notes')) explorePage.parentNode.insertBefore(sangwonNotes,explorePage);
 const nav=document.querySelector('.topbar nav');
-if(nav && !nav.querySelector('[data-page="sangwon-notes"]')){
+if(false && nav && !nav.querySelector('[data-page="sangwon-notes"]')){
  const b=document.createElement('button');b.dataset.page='sangwon-notes';b.textContent='NOTES';nav.insertBefore(b,nav.querySelector('[data-page="explore"]'));
  b.addEventListener('click',()=>{document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='sangwon-notes'));document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('current',x===b));nav.classList.remove('open');window.scrollTo({top:0,behavior:'smooth'});});
 }
@@ -757,8 +739,18 @@ document.head.append(roseBrightness);
 /* Planet orbit: stop the old ring-rotation so covers can travel along the ellipse itself. */
 const planetOrbitStyle=document.createElement('style');
 planetOrbitStyle.textContent=`
+#surprise{height:auto!important;max-height:none!important;min-height:100vh!important;overflow:visible!important;padding:140px 8vw 70px!important}
+#surprise .surprise-wrap{height:auto!important;min-height:0!important}
+#surprise .surprise-wrap>.eyebrow,#surprise .surprise-wrap>h2,#surprise .surprise-wrap>.muted{display:block!important;position:relative!important;z-index:12!important}
+#surprise .draw-card{height:auto!important;flex:none!important}
+#surprise .archive-stage{min-height:0!important;height:auto!important;margin-top:8px!important;padding:0!important}
+#surprise .archive-wordline{position:relative!important;z-index:10!important;height:auto!important;min-height:60px!important;margin:0 auto 2px!important}
+#surprise .archive-scene{height:min(58vh,520px)!important;min-height:350px!important}
+#surprise .archive-orbit{width:min(94vw,1240px)!important;height:min(58vh,520px)!important;max-height:520px!important;z-index:1!important}
+#surprise .archive-envelope{z-index:5!important}
 #surprise .archive-orbit .orbit-rotating-items{animation:none!important;transform:none!important}
 #surprise .archive-orbit .orbit-item{animation:none!important;offset-path:none!important;offset-distance:0%!important}
+@media(max-width:680px){#surprise .archive-scene{height:400px!important;min-height:330px!important}#surprise .archive-orbit{width:96vw!important;height:400px!important}}
 @media(prefers-reduced-motion:reduce){#surprise .archive-orbit .orbit-item{animation:none!important}}
 `;
 document.head.append(planetOrbitStyle);
@@ -768,6 +760,17 @@ const sitePolish=document.createElement('style');
 sitePolish.textContent=`
 ::selection{background:#b58d7d;color:#171310}
 :focus-visible{outline:1px solid #b58d7d;outline-offset:3px}
+.topbar{backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2)}
+.topbar nav button{transition:color .25s ease}
+.topbar nav button:hover{color:#e8cdb8}
+.topbar nav button.current{color:#e8cdb8}
+#home h1{text-shadow:0 2px 34px rgba(0,0,0,.5)}
+.outline-btn,.enter-btn{transition:background .3s ease,color .3s ease,border-color .3s ease}
+.outline-btn:hover,.enter-btn:hover{background:#b58d7d!important;color:#171310!important;border-color:#b58d7d!important}
+.notes-card{transition:border-color .45s ease}
+.notes-card:hover{border-color:#6f5a4d}
+.notes-photo-band img,.notes-card-photo img{transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}
+.notes-photo-band:hover img,.notes-card-photo:hover img{transform:scale(1.025)}
 html{scrollbar-width:thin;scrollbar-color:#4a3f38 #0d0c0b}
 ::-webkit-scrollbar{width:10px;height:10px}
 ::-webkit-scrollbar-track{background:#0d0c0b}
