@@ -26,6 +26,19 @@
 .afterword{max-width:740px;margin:52px auto 0;text-align:left;color:#c9b9a6;border-top:1px solid #594b3d;padding:26px 8px 0}.afterword .eyebrow{color:#a78b6c}.afterword h3{font:italic 28px var(--serif);font-weight:400;color:#eee4d6;margin:12px 0}.afterword p{font:14px/1.9 var(--serif);color:#b8aa9a;margin:0}.afterword .translation{margin-top:10px;color:#d6c6b3;font-style:italic}
 .foot{margin:32px 0 0;color:#b89a6c;font:9px var(--mono);letter-spacing:.3em}
 @media(max-width:680px){body{padding:20px 10px 45px}.sheet{padding:38px 16px 30px}.drawer{height:118vw;min-height:350px;max-height:500px}.tray{padding:9px}.grid{gap:7px}.emoji{font-size:27px}.item-name{font-size:7px;letter-spacing:.08em}.detail{padding:28px 22px 24px}.action{padding:11px 14px}.preview-top{font-size:8px}}
+ 
+.notes-from-him{max-width:1060px;margin:68px auto 0;padding:42px 4.5vw 48px;border-top:1px solid rgba(190,160,126,.32);border-bottom:1px solid rgba(190,160,126,.32);color:#e8ded1}
+.notes-heading{text-align:center}.notes-heading h2{font:italic 400 clamp(36px,5vw,54px)/1.1 var(--serif);color:#eee3d5;margin:14px 0}.notes-heading>p:last-child{font:14px/1.9 var(--serif);color:#b8a995}
+.note-tabs{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:32px auto 18px}
+.note-tab{background:transparent;border:1px solid #665342;color:#b9a58f;padding:10px 13px;font:9px var(--mono);letter-spacing:.12em;cursor:pointer;transition:.25s}
+.note-tab:hover,.note-tab.active{background:#b79a78;color:#211b16;border-color:#b79a78}
+.note-paper{max-width:690px;min-height:330px;margin:0 auto;padding:38px clamp(24px,6vw,62px) 30px;background:linear-gradient(135deg,#f4eee2,#e9deca);color:#58452f;box-shadow:0 20px 50px rgba(0,0,0,.22);position:relative;transform:rotate(-.25deg);transition:opacity .2s,transform .25s}
+.note-paper:before{content:"";position:absolute;inset:12px;border:1px solid rgba(164,132,91,.22);pointer-events:none}
+.note-kicker{text-align:center;color:#a5855c;font:9px var(--mono);letter-spacing:.32em;margin:0 0 22px}
+.note-paper h3{text-align:center;font:italic 400 clamp(24px,3vw,32px)/1.3 var(--serif);color:#75583a;margin:0 0 22px}
+.note-poem{text-align:center;font:15px/2.15 var(--serif);white-space:normal;color:#5d4830;position:relative}
+.note-foot{text-align:center;margin:26px 0 0;color:#ae9574;font:8px var(--mono);letter-spacing:.2em}
+@media(max-width:680px){.notes-from-him{margin-top:48px;padding:34px 5px}.note-tabs{gap:6px}.note-tab{padding:9px 10px;font-size:8px}.note-paper{min-height:310px;padding:32px 20px 26px}.note-poem{font-size:14px;line-height:2.05}}
 </style>
 </head>
 <body>
@@ -45,21 +58,45 @@
 </section>
 <p class="foot">A QUIET PLACE FOR THE LITTLE THINGS</p>
 </main>
-<section class="afterword"><p class="eyebrow">A LITTLE CONTRADICTION</p><h3>Not 24 years, but 24 months.</h3><p>一边想成为看起来很酷的人，一边又希望自己不是 24 岁，而是 24 个月。</p><p class="translation">A wish to seem cool, and another to stay little a little longer.</p></section>
+<section class="notes-from-him" aria-label="Loose notes">
+<div class="notes-heading"><p class="eyebrow">LOOSE NOTES · BETWEEN THE OBJECTS</p><h2>Things that <i>stay.</i></h2><p>有些东西放不进抽屉。<br>就把它们写在几张小纸条上。</p></div>
+<div class="note-tabs" role="tablist" aria-label="散落的便笺">
+<button class="note-tab active" data-note="love">01 / ON LOVE</button>
+<button class="note-tab" data-note="place">02 / A PLACE</button>
+<button class="note-tab" data-note="sound">03 / SOUND</button>
+<button class="note-tab" data-note="wish">04 / A WISH</button>
+<button class="note-tab" data-note="promise">05 / PROMISE</button>
+</div>
+<article class="note-paper" id="notePaper">
+<p class="note-kicker" id="noteKicker">A NOTE ON LOVE</p>
+<h3 id="noteTitle">爱，有几个别名。</h3>
+<div class="note-poem" id="notePoem">等待、好奇、幸福。<br><br>精心的时刻，<br>服务的行动，<br>肯定的言辞，<br>接受礼物，<br>以及身体的接触。<br><br>这是爱的五种语言，<br>也是一份有自己顺序的答案。</div>
+<p class="note-foot" id="noteFoot">THE ORDER OF LOVE · 01—05</p>
+</article>
+</section>
 <script>
 const entries=[
-{key:"perfume",emoji:"🧴",label:"PERFUME",name:"香水",poem:"气味，是随身携带的房间。",body:"香水是包里必备的东西，也是练习时一定会带上的物品。比起把自己交给某一种固定的气味，更像是在忙碌的日常里，给自己留下一点可以随时打开的私人空间。\n\n有些东西不必被看见，却会一直陪在身边。",trace:"随身必备 · 香水 / 牙刷 / 梳子"},
-{key:"scarf",emoji:"🧣",label:"SCARF",name:"丝巾",poem:"把一小片柔软，系成自己的样子。",body:"希望留给别人的印象，是很喜欢时尚、很会搭配丝巾的人。\n\n冷帽、丝巾、漂亮的衣服——穿搭不是最后才补上的装饰，而是日常的一部分。也许一条丝巾，就足以让原本普通的一天变得不太一样。",trace:"喜欢的风格 · 时尚 / 丝巾 / 搭配"},
-{key:"polish",emoji:"💅",label:"NAIL POLISH",name:"指甲油",poem:"不够完美，也有自己的感性。",body:"喜欢自己涂指甲油。即使涂得不那么完美，也觉得那样反而更有感性。\n\n指尖上的颜色不需要完全规整。比起标准答案，或许更喜欢亲手留下的、不那么工整的痕迹。",trace:"亲手涂的 · 不完美的感性"},
-{key:"books",emoji:"📖",label:"BOOKS",name:"书",poem:"喜欢的那一页，不舍得轻轻放过。",body:"喜欢读书，却不会把每一本书都保持得崭新整洁。\n\n遇到喜欢的页面，会折起一角；看到喜欢的句子，会用笔划下来；想到什么，就写在彩色便利贴上。\n\n书页因此有了自己的形状。折痕、笔迹和便利贴，都是阅读发生过的证据。",trace:"阅读痕迹 · 折角 / 划线 / 彩色便利贴"},
-{key:"beanie",emoji:"🧢",label:"BEANIE",name:"冷帽",poem:"把世界调低一点，好专心做自己的事。",body:"喜欢戴冷帽。练习的时候戴着它，可以更集中；即使没有洗头、没有特别打扮，也能维持自己想要的样子。\n\n有时候，风格也可以是一种小小的保护。把不必要的注意力挡在外面，把心思留给眼前的事。",trace:"练习时常带 · 毛线帽"},
-{key:"ring",emoji:"💍",label:"RING",name:"戒指",poem:"有些东西，不需要每天解释。",body:"右手小指上常戴着一枚戒指，是家族戒指。\n\n也喜欢把戒指戴在无名指的上半截。饰品的位置、大小和搭配，都有自己的讲究。\n\n一枚戒指可以是造型的一部分，也可以是某种不必向外说明的联系。",trace:"家族戒指 · 右手小指"},
-{key:"earphones",emoji:"🎧",label:"WIRED EARPHONES",name:"有线耳机",poem:"没有歌词的地方，刚好可以放进自己的想象。",body:"喜欢纯音乐，也喜欢 House。比起歌词，更享受没有语言的旋律——不必跟随某个人的表达，可以自己想象、自己感受，甚至把自己关进音乐构成的世界。\n\n有一段时间经常戴有线耳机，只是因为 AirPods 丢了。\n\n一个很日常的理由，却意外留下了一段有线耳机的时期。",trace:"喜欢的声音 · 纯音乐 / House"},
-{key:"handkerchief",emoji:"🪡",label:"HANDKERCHIEF",name:"手帕",poem:"把日常收拾妥当，也把自己照顾好。",body:"包里总有香水、牙刷和梳子；练习时，还会带上手帕、毛线帽和漂亮的衣服。\n\n喜欢干净，也习惯整理东西。洗好的衣服会叠好收起来，所以很少弄丢东西——除了耳机和信用卡。\n\n生活里有些细节看起来微不足道，却能慢慢拼出一个人的秩序。",trace:"随身物品 · 香水 / 牙刷 / 梳子 / 手帕"}
+{key:"perfume",emoji:"🧴",label:"PERFUME",name:"香水",poem:"气味，是随身携带的房间。",body:"香水、牙刷、梳子。\n出门时，总有几样东西会跟着一起走。\n\n练习时也要带上香水，\n像是为漫长的一天，\n留下一点熟悉的气息。",trace:"随身必备 · 香水 / 牙刷 / 梳子"},
+{key:"scarf",emoji:"🧣",label:"SCARF",name:"丝巾",poem:"把一小片柔软，系成自己的样子。",body:"希望别人记住的形象，\n是很喜欢时尚，\n也很会搭配丝巾的人。\n\n冷帽、丝巾、漂亮的衣服。\n穿搭不是最后才补上的装饰，\n而是日常里早已想好的部分。",trace:"喜欢的风格 · 时尚 / 丝巾 / 搭配"},
+{key:"polish",emoji:"💅",label:"NAIL POLISH",name:"指甲油",poem:"不够完美，也有自己的感性。",body:"指甲油是自己涂的。\n即使涂得不那么完美，\n也觉得这样反而更有感性。\n\n指尖上的颜色不必完全规整。\n那些微小的不完美，\n也是亲手留下的痕迹。",trace:"亲手涂的 · 不完美的感性"},
+{key:"books",emoji:"📖",label:"BOOKS",name:"书",poem:"喜欢的那一页，不舍得轻轻放过。",body:"喜欢读书，\n却不会把每一本书都保持得崭新整洁。\n\n遇到喜欢的页面，就折起一角；\n看到喜欢的句子，就用笔划下来；\n忽然想到什么，\n便写在彩色便利贴上。\n\n折痕、笔迹和便利贴。\n一本书读过的心情，\n就这样留在了页边。",trace:"阅读痕迹 · 折角 / 划线 / 彩色便利贴"},
+{key:"beanie",emoji:"🧢",label:"BEANIE",name:"冷帽",poem:"把世界调低一点，好专心做自己的事。",body:"练习的时候戴着冷帽，\n可以更加集中。\n\n即使没洗头，\n即使没有特别打扮，\n也能维持自己想要的样子。\n\n有时候，风格也是一种小小的保护。\n把心思留给眼前的事。",trace:"练习时常带 · 毛线帽"},
+{key:"ring",emoji:"💍",label:"RING",name:"戒指",poem:"有些东西，不需要每天解释。",body:"右手小指上常戴着的，\n是一枚家族戒指。\n\n也喜欢把戒指戴在无名指的上半截。\n饰品的位置、大小和搭配，\n都有自己的讲究。\n\n一枚戒指是造型的一部分，\n也是某种安静的联系。",trace:"家族戒指 · 右手小指"},
+{key:"earphones",emoji:"🎧",label:"WIRED EARPHONES",name:"有线耳机",poem:"没有歌词的地方，刚好可以放进自己的想象。",body:"喜欢纯音乐，也喜欢 House。\n没有歌词，便不必跟随谁的表达。\n\n可以自己想象，自己感受，\n把自己关进旋律构成的世界。\n\n有一段时间常戴有线耳机，\n原因只是 AirPods 丢了。\n\n一个再日常不过的理由，\n却也成了那段时间的声音注脚。",trace:"喜欢的声音 · 纯音乐 / House"},
+{key:"handkerchief",emoji:"🧺",label:"HANDKERCHIEF",name:"手帕",poem:"把日常收拾妥当，也把自己照顾好。",body:"练习时会带上手帕、毛线帽，\n还有一件漂亮的衣服。\n包里则常备香水、牙刷和梳子。\n\n洗好的衣服会叠好收起来，\n所以很少弄丢东西——\n除了耳机和信用卡。\n\n生活里的秩序，\n往往藏在这些不起眼的小事里。",trace:"随身物品 · 香水 / 牙刷 / 梳子 / 手帕"}
 ];
 const grid=document.getElementById("grid"),drawer=document.getElementById("drawer"),front=document.getElementById("front"),toggle=document.getElementById("toggle"),hint=document.getElementById("hint"),detail=document.getElementById("detail");
 entries.forEach(e=>{const b=document.createElement("button");b.className="item";b.innerHTML='<span class="emoji"></span><span class="item-name"></span>';b.querySelector(".emoji").textContent=e.emoji;b.querySelector(".item-name").textContent=e.label;b.addEventListener("click",()=>{document.getElementById("detailEmoji").textContent=e.emoji;document.getElementById("detailName").textContent=e.name;document.getElementById("detailPoem").textContent=e.poem;document.getElementById("detailBody").textContent=e.body;document.getElementById("detailTrace").textContent="ARCHIVE NOTE · "+e.trace;detail.hidden=false;detail.scrollIntoView({behavior:"smooth",block:"nearest"});});grid.appendChild(b)});
 function setOpen(open){drawer.classList.toggle("open",open);toggle.textContent=open?"CLOSE THE DRAWER ↗":"OPEN THE DRAWER ↗";hint.innerHTML=open?'Choose an object to discover more. <span>轻点物品，看看里面藏着什么。</span>':'Gently tap to pull the drawer open. <span>轻点一下，拉开抽屉。</span>';if(!open)detail.hidden=true}
 front.addEventListener("click",()=>setOpen(true));toggle.addEventListener("click",()=>setOpen(!drawer.classList.contains("open")));document.getElementById("close").addEventListener("click",()=>detail.hidden=true);document.getElementById("back").addEventListener("click",()=>detail.hidden=true);
+ 
+const looseNotes={
+love:{k:"A NOTE ON LOVE",t:"爱，有几个别名。",p:"等待、好奇、幸福。<br><br>精心的时刻，<br>服务的行动，<br>肯定的言辞，<br>接受礼物，<br>以及身体的接触。<br><br>这是爱的五种语言，<br>也是一份有自己顺序的答案。",f:"THE ORDER OF LOVE · 01—05"},
+place:{k:"A PLACE TO RETURN",t:"有一个街区，想慢慢住下来。",p:"付岩洞。<br><br>从高中开始就喜欢的咖啡店，<br>休息的时候，还是会想去那里。<br><br>希望以后有了自己的房子，<br>也能住在这个街区。<br><br>有些地方不只是路过，<br>而是会一次又一次想起。",f:"PUAM-DONG · A FAMILIAR COFFEE SHOP"},
+sound:{k:"A PRIVATE UNIVERSE",t:"把自己关进没有歌词的世界。",p:"Fred again.、House，<br>还有那些没有歌词的纯音乐。<br><br>不必急着理解谁的表达，<br>也不必跟着歌词抵达某个答案。<br><br>只需要听着，想象，感受。<br>让旋律留出一块空间，<br>把自己放进去。",f:"FRED AGAIN. · HOUSE · INSTRUMENTAL"},
+wish:{k:"A LITTLE CONTRADICTION",t:"想变得更酷，也想再当一会儿宝宝。",p:"希望自己成为看起来很酷的人，<br>甚至想把 MBTI 变成 T。<br><br>却又说，<br>希望自己不是 24 岁，<br>而是 24 个月。<br><br>一边想变得更理性，<br>一边又认真地保留着<br>不想长大的愿望。",f:"A WISH TO BE COOL · AND TO STAY LITTLE"},
+promise:{k:"A SMALL PROMISE",t:"秘密武器：忍耐。",p:"不是每一件事，<br>都需要被说出来。<br><br>有些事情不靠声张完成，<br>只是安静地坚持下去。<br><br>把时间交给练习，<br>把答案留给后来。",f:"THE SECRET WEAPON · PATIENCE"}
+};
+document.querySelectorAll(".note-tab").forEach(btn=>btn.addEventListener("click",()=>{const n=looseNotes[btn.dataset.note];if(!n)return;document.querySelectorAll(".note-tab").forEach(x=>x.classList.toggle("active",x===btn));const paper=document.getElementById("notePaper");paper.style.opacity="0";paper.style.transform="translateY(5px) rotate(.2deg)";setTimeout(()=>{document.getElementById("noteKicker").textContent=n.k;document.getElementById("noteTitle").textContent=n.t;document.getElementById("notePoem").innerHTML=n.p;document.getElementById("noteFoot").textContent=n.f;paper.style.opacity="1";paper.style.transform="rotate(-.25deg)";},160)}));
 </script>
 </body></html>
