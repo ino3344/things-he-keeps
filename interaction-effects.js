@@ -753,7 +753,7 @@ planetOrbitStyle.textContent=`
 #surprise .tiny-note{order:5!important}
 #surprise .archive-stage{display:flex!important;flex-direction:column!important;align-items:center!important}
 #surprise .archive-scene{order:1!important;width:100%!important}
-#surprise .archive-wordline{order:2!important;position:relative!important;z-index:10!important;height:auto!important;min-height:60px!important;margin:16px auto 0!important}
+#surprise .archive-wordline{order:2!important;position:relative!important;z-index:10!important;height:auto!important;min-height:60px!important;margin:108px auto 0!important}
 #surprise .archive-scene{height:min(58vh,520px)!important;min-height:350px!important}
 #surprise .archive-orbit{width:min(90vw,1240px)!important;height:min(58vh,520px)!important;max-height:520px!important;z-index:1!important}
 #surprise .archive-envelope{z-index:5!important}
