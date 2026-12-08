@@ -19,7 +19,7 @@
 <script>
 (async()=>{
  try{
-  const BUILD='20261208c';
+  const BUILD='20261208d';
   const response=await fetch('./site.bundle.gz.b64?v='+BUILD);
   if(!response.ok) throw new Error('无法读取网站数据包');
   const encoded=(await response.text()).trim();
