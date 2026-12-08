@@ -74,7 +74,7 @@ function renderOrbit(items){
 }
 renderOrbit(orbitBase);
 const randomCopy={
- zh:{prefix:'一次偶然的相遇',words:['书籍','电影','音乐'],paper:'留给你的一点小东西',source:'来自私人档案',caption:'打开信封 · 遇见一件值得珍藏的东西',draw:'从档案中抽取 ↗',again:'再抽一次 ↗',open:'在档案中查看 ↗',kinds:{BOOK:'书籍',FILM:'电影',MUSIC:'音乐'}},
+ zh:{prefix:'A CHANCE ENCOUNTER WITH',words:['书籍','电影','音乐'],paper:'A LITTLE SOMETHING, KEPT FOR YOU',source:'FROM THE PRIVATE ARCHIVE',caption:'OPEN THE ENVELOPE · FIND SOMETHING TO KEEP',draw:'DRAW FROM THE ARCHIVE ↗',again:'DRAW AGAIN ↗',open:'OPEN IN ARCHIVE ↗',kinds:{BOOK:'书籍',FILM:'电影',MUSIC:'音乐'}},
  en:{prefix:'A RANDOM ENCOUNTER WITH',words:['BOOKS','FILMS','MUSIC'],paper:'A little something, kept for you',source:'FROM THE PRIVATE ARCHIVE',caption:'OPEN THE ENVELOPE · FIND SOMETHING TO KEEP',draw:'DRAW FROM THE ARCHIVE ↗',again:'DRAW AGAIN ↗',open:'OPEN IN ARCHIVE ↗',kinds:{BOOK:'BOOK',FILM:'FILM',MUSIC:'MUSIC'}},
  ko:{prefix:'우연히 마주한',words:['책','영화','음악'],paper:'당신을 위해 간직한 작은 것',source:'PRIVATE ARCHIVE에서',caption:'봉투를 열고 · 간직할 무언가를 만나 보세요',draw:'아카이브에서 뽑기 ↗',again:'다시 뽑기 ↗',open:'아카이브에서 보기 ↗',kinds:{BOOK:'책',FILM:'영화',MUSIC:'음악'}}
 };
