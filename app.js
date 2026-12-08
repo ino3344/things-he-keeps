@@ -15,7 +15,7 @@ const BOOK_META = window.BOOK_META || {};
  function originalTitle(x){return x.originalTitle||x.title||'';}
  function titleMarkup(x,large=false){const original=originalTitle(x),translation=localizedTitle(x);const show=translation&&translation!==original;return `<div class="book-title-stack"><${large?'h1':'h3'} class="${large?'':'item-title'}">${esc(original)}</${large?'h1':'h3'}>${show?`<div class="translated-title">${esc(translation)}</div>`:''}</div>`;}
  function categoryName(c){return category[c]?.[lang]||c;}
- function setLang(next){if(!['zh','en','ko'].includes(next)||next===lang)return;lang=next;window.THINGS_LANG=lang;$('.language-switch [data-lang]').forEach(b=>b.classList.toggle('active',b.dataset.lang===lang));render();document.dispatchEvent(new CustomEvent('thk:languagechange',{detail:{lang}}));}
+ function setLang(next){if(!['zh','en','ko'].includes(next)||next===lang)return;lang=next;window.THINGS_LANG=lang;$$('.language-switch [data-lang]').forEach(b=>b.classList.toggle('active',b.dataset.lang===lang));render();document.dispatchEvent(new CustomEvent('thk:languagechange',{detail:{lang}}));}
  $$('[data-lang]').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
  function page(id){$$('.page').forEach(p=>p.classList.toggle('active',p.id===id));$$('[data-page]').forEach(b=>b.classList.toggle('current',b.dataset.page===id));$('.topbar nav').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'});}
  $$('[data-page]').forEach(b=>b.addEventListener('click',()=>page(b.dataset.page)));
@@ -31,11 +31,6 @@ const BOOK_META = window.BOOK_META || {};
  $('#app').append(filmSection);
  const musicSection=document.createElement('section');musicSection.className='page';musicSection.id='music';musicSection.innerHTML='<div class="section-head"><div><p class="eyebrow">THE SOUND / 003</p><h2>Kept in <i>Sound.</i></h2><p class="muted">有些声音会留在某段时间里，后来又把我们带回去。</p></div><div class="count" id="musicCount">A SIDE / B SIDE</div></div><div class="music-intro"><p>Not everything we keep can be seen.</p><span>声音档案 · ALBUMS / TRACKS / PLAYLISTS</span></div><div class="music-tabs" id="musicTabs"><button class="active" data-kind="all">ALL <i>全部</i></button><button data-kind="album">ALBUMS <i>专辑</i></button><button data-kind="track">TRACKS <i>单曲</i></button><button data-kind="playlist">PLAYLISTS <i>歌单</i></button></div><div class="music-shelf" id="musicShelf"></div><div class="music-bottomline"><span>THINGS HE KEEPS / SOUND ARCHIVE</span><span>SIDE B — TO BE CONTINUED</span></div>';
  $('#app').append(musicSection);
- let musicKind='all';
- const musicCopy={all:['A place for','the songs we keep.','这里会慢慢收录专辑、单曲和私人歌单。'],album:['An album is','a world of its own.','收录完整专辑、封面、发行信息，以及值得反复聆听的理由。'],track:['A song can','hold a whole season.','收录那些被单曲循环的声音，以及它们留下的记忆。'],playlist:['A little list','of certain moments.','收录主题歌单、旅行歌单，或某一段时间的私人声音地图。']};
- function renderMusicShelf(){const x=musicCopy[musicKind];$('#musicShelf').innerHTML='<div class="music-empty"><span class="music-mark">'+(musicKind==='album'?'▤':musicKind==='track'?'♫':musicKind==='playlist'?'≋':'♫')+'</span><p class="eyebrow">'+(musicKind==='all'?'SIDE A — THE COLLECTION IS WAITING':musicKind.toUpperCase()+' / TO BE COLLECTED')+'</p><h3>'+x[0]+'<br><i>'+x[1]+'</i></h3><p>'+x[2]+'</p><button class="music-suggest" type="button">SUGGEST A SOUND ↗</button></div>';$('#musicShelf .music-suggest').onclick=()=>{page('guestbook');$('#deskType').value='补充收藏';$('#deskSubject').value='音乐收藏';$('#deskMessage').focus();};}
- $('#musicTabs').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{musicKind=b.dataset.kind;$('#musicTabs').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));renderMusicShelf();}));
- renderMusicShelf();
  const notesSection=document.createElement('section');notesSection.className='page';notesSection.id='notes';
  notesSection.innerHTML=`
  <div class="drp-sheet">
