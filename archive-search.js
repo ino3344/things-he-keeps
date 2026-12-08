@@ -74,6 +74,9 @@
     countSelector:'#filmCount', countDefault:()=>document.querySelectorAll('#filmGrid .film-card').length + ' FILMS · ' + document.querySelectorAll('#seriesGrid .film-card').length + ' SERIES'
   });
 
+
+ const archiveSearchLang={zh:{book:['搜索书籍','按书名或作者搜索……'],film:['搜索影视','搜索电影、剧集或创作者……']},en:{book:['SEARCH BOOKS','Search by title or author…'],film:['SEARCH THE SCREEN','Search films, series or creators…']},ko:{book:['도서 검색','제목 또는 저자로 검색…'],film:['영상 검색','영화, 시리즈 또는 창작자 검색…']}};
+ document.addEventListener('thk:languagechange',()=>{const lang=window.THINGS_LANG||'zh',copy=archiveSearchLang[lang]||archiveSearchLang.zh;[['bookSearch','book'],['filmSearch','film']].forEach(([id,key])=>{const el=document.getElementById(id);if(!el)return;el.querySelector('.search-label').textContent=copy[key][0];el.querySelector('input').placeholder=copy[key][1];el.querySelector('input').setAttribute('aria-label',copy[key][1]);});});
   const seriesEyebrow = document.querySelector('#films .series-head .eyebrow');
   const seriesTitle = document.querySelector('#films .series-head h3');
   if (seriesEyebrow) seriesEyebrow.textContent = 'OTHERS / SERIES & TV';
