@@ -19,7 +19,7 @@
 <script>
 (async()=>{
  try{
-  const BUILD='20261210d';
+  const BUILD='20261210e';
   const response=await fetch('./site.bundle.gz.b64?v='+BUILD);
   if(!response.ok) throw new Error('无法读取网站数据包');
   const encoded=(await response.text()).trim();
@@ -50,7 +50,7 @@
   if(!musicResponse.ok) throw new Error('无法读取音乐收藏资料');
   window.MUSIC_META=await musicResponse.json();
   const load=(name,onload)=>{const script=document.createElement('script');script.src='./'+name+'?v='+BUILD;script.onload=onload;document.body.append(script);};
-  load('app-20261210d.js',()=>load('site-notice-20261210c.js',()=>load('music-20261210c.js',()=>load('archive-search.js',()=>load('interaction-effects.js',()=>{})))));
+  load('app-20261210d.js',()=>load('site-notice-20261210c.js',()=>load('music-20261210d.js',()=>load('archive-search.js',()=>load('interaction-effects.js',()=>{})))));
  }catch(error){
   document.body.innerHTML='<main style="max-width:680px;margin:15vh auto;padding:24px;color:#eee;background:#111;font:16px/1.8 sans-serif"><h1>网站暂时无法载入</h1><p>请刷新页面重试。如果问题持续，请联系网站维护者。</p></main>';
   console.error(error);
