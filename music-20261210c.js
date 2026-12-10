@@ -187,7 +187,7 @@
   if(intro){intro.querySelector('p').textContent=copy.intro;intro.querySelector('span').textContent=copy.introSub;}
   if(count)count.textContent=copy.musicCount;
   if(bottom){bottom.children[0].textContent=copy.bottomA;bottom.children[1].textContent=copy.bottomB;}
-  render();if(activeDetailId&&document.querySelector('#detail')?.classList.contains('active')&&document.querySelector('#detailContent .music-detail-layout'))window.openMusicDetail(activeDetailId);
+  render();if(activeDetailId&&document.querySelector('#detail')?.classList.contains('active')&&document.querySelector('#detailContent .music-detail-layout')){if(activeDetailId.startsWith('album:'))window.openAlbumDetail(activeDetailId.slice(6));else window.openMusicDetail(activeDetailId);}
  }
  document.addEventListener('thk:languagechange',e=>applyLanguage(e.detail?.lang));applyLanguage(lang);
 
