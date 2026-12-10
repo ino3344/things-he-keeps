@@ -1272,6 +1272,50 @@
         "soundcloud": "https://soundcloud.com/user-523242533/g"
       },
       "source": "SoundCloud · Sangwon Lee"
+    },
+    {
+      "id": "M120",
+      "title": "Deep Blue Dream (Original Mix)",
+      "artist": "Planisphere",
+      "year": "1999",
+      "links": {
+        "apple": "https://music.apple.com/us/song/1076602721"
+      },
+      "group": "single",
+      "source": "Music archive"
+    },
+    {
+      "id": "M121",
+      "title": "So Many Ways (Original Mix)",
+      "artist": "Planisphere",
+      "year": "2000",
+      "links": {
+        "koramusic": "https://koramusic.app/release/planisphere/so-many-ways"
+      },
+      "group": "single",
+      "source": "Music archive"
+    },
+    {
+      "id": "M122",
+      "title": "The Lost Planet (Original Mix)",
+      "artist": "Planisphere",
+      "year": "2000",
+      "links": {
+        "koramusic": "https://koramusic.app/release/planisphere/collected"
+      },
+      "group": "single",
+      "source": "Music archive"
+    },
+    {
+      "id": "M123",
+      "title": "Symphotek (Original Mix)",
+      "artist": "Planisphere",
+      "year": "2004",
+      "links": {
+        "apple": "https://music.apple.com/us/album/lektrophony/1178955478"
+      },
+      "group": "single",
+      "source": "Music archive"
     }
   ],
   "playlists": [],
@@ -1324,12 +1368,24 @@
         "amazon": "https://music.amazon.com/albums/B08JGHL84D"
       },
       "tracks": [
-        "Deep Blue Dream (Remastered Original Mix)",
-        "So Many Ways (Remastered Original Mix)",
-        "The Lost Planet (Remastered Original Mix)",
-        "Cyborganic (Remastered Original Mix)"
+        {
+          "title": "Deep Blue Dream (Remastered Original Mix)",
+          "url": "https://music.amazon.com/tracks/B08JGFCLWB"
+        },
+        {
+          "title": "So Many Ways (Remastered Original Mix)",
+          "url": "https://music.amazon.com/tracks/B08JG4FV91"
+        },
+        {
+          "title": "The Lost Planet (Remastered Original Mix)",
+          "url": "https://music.amazon.com/tracks/B08JG8B562"
+        },
+        {
+          "title": "Cyborganic (Remastered Original Mix)",
+          "url": "https://music.amazon.com/tracks/B08JGMFGP4"
+        }
       ],
-      "note": "2020 remastered compilation; these are the remastered versions, not the original mixes."
+      "note": "2020 remastered compilation. The four selected tracks link to their individual Amazon Music pages."
     },
     {
       "id": "A06",
@@ -1339,13 +1395,7 @@
       "links": {
         "apple": "https://music.apple.com/us/album/lektrophony/1178955478"
       },
-      "tracks": [
-        "Deep Blue Dream",
-        "So Many Ways",
-        "The Lost Planet",
-        "Symphotek"
-      ],
-      "note": "Apple Music lists this release as 2006; not 1999. Track/version credits should remain distinct from the 2020 Atmospheres remasters."
+      "note": "Apple Music lists this release as 2006 (discography catalogues it around 2005), not 1999. The original versions of Deep Blue Dream, So Many Ways, The Lost Planet and Symphotek are separate releases, not a tracklist to attribute wholesale to this album."
     }
   ]
 }
