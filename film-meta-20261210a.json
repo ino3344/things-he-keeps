@@ -1,0 +1,708 @@
+{
+  "films": [
+    {
+      "id": "F01",
+      "title": {
+        "zh": "情感价值",
+        "en": "Sentimental Value",
+        "ko": "센티멘털 밸류"
+      },
+      "original": "Sentimental Value",
+      "year": "2025",
+      "runtime": "133 min",
+      "director": "Joachim Trier",
+      "country": "Norway",
+      "category": "作者电影 · 家庭",
+      "genres": {
+        "zh": "剧情 · 喜剧",
+        "en": "Drama · Comedy",
+        "ko": "드라마 · 코미디"
+      },
+      "poster": "https://s3.amazonaws.com/nightjarprod/content/uploads/sites/122/2025/09/09122440/MV5BNTMwMTk0Y2QtY2VhNy00OGYwLThkMjMtZjkwMGI3MTJiMjAyXkEyXkFqcGc%40._V1_-scaled.jpg",
+      "synopsis": {
+        "zh": "疏远多年的导演父亲突然回到女儿们的生活，试图邀请大女儿出演自己的复出之作。一次家庭重逢，也让旧日记忆、亲情裂痕与艺术创作交织在一起。",
+        "en": "An estranged film director returns to his daughters’ lives and offers his actress daughter a role in his comeback film, reopening old wounds and family memories.",
+        "ko": "오랫동안 멀어져 있던 영화감독 아버지가 딸들의 삶에 다시 나타나 복귀작의 주연을 제안한다."
+      },
+      "source": "https://host.cine21.com/news/view/?mag_id=110578",
+      "sourceLabel": "CINE21"
+    },
+    {
+      "id": "F02",
+      "title": {
+        "zh": "绿光",
+        "en": "The Green Ray",
+        "ko": "녹색 광선"
+      },
+      "original": "Le Rayon vert",
+      "year": "1986",
+      "runtime": "98 min",
+      "director": "Éric Rohmer",
+      "country": "France",
+      "category": "作者电影 · 爱情",
+      "genres": {
+        "zh": "剧情 · 爱情",
+        "en": "Drama · Romance",
+        "ko": "드라마 · 로맨스"
+      },
+      "poster": "https://m.media-amazon.com/images/M/MV5BMDU3NmE3MDEtODY0Ni00NDdhLThhYzMtZTM0YjUzMmY1ZTFiXkEyXkFqcGdeQXVyMjQzMzQzODY%40._V1_FMjpg_UX1000_.jpg",
+      "synopsis": {
+        "zh": "一位刚经历分手的巴黎女孩，在独自度过夏日假期的过程中不断游移、犹豫，寻找情感的归属。影片保留了大量真实环境声，像一段安静而漫长的夏日漫游。",
+        "en": "After a breakup, a young Parisian woman drifts through her summer holiday alone, uncertain where she belongs and quietly searching for connection.",
+        "ko": "이별을 겪은 파리의 젊은 여성이 여름휴가를 혼자 보내며 자신이 원하는 관계와 마음을 찾아간다."
+      },
+      "source": "https://www.criterion.com/films/286-the-green-ray",
+      "sourceLabel": "The Criterion Collection"
+    },
+    {
+      "id": "F03",
+      "title": {
+        "zh": "马尔科姆与玛丽",
+        "en": "Malcolm & Marie",
+        "ko": "말콤과 마리"
+      },
+      "original": "Malcolm & Marie",
+      "year": "2021",
+      "runtime": "106 min",
+      "director": "Sam Levinson",
+      "country": "United States",
+      "category": "爱情 · 关系",
+      "genres": {
+        "zh": "剧情 · 爱情",
+        "en": "Drama · Romance",
+        "ko": "드라마 · 로맨스"
+      },
+      "poster": "https://m.media-amazon.com/images/M/MV5BZTc5ZDZjMzMtMDk4MC00N2NlLTg2MjAtOGI5OTcxNzZhMGNlXkEyXkFqcGc%40._V1_.jpg",
+      "synopsis": {
+        "zh": "电影首映夜结束后，导演与女友回到家中。原本应该庆祝的夜晚，却因为彼此的旧账、误解与情绪逐渐失控，变成一场漫长的关系对话。",
+        "en": "After a filmmaker’s premiere, he and his girlfriend return home for a night of celebration that turns into an emotionally charged reckoning about their relationship.",
+        "ko": "영화 시사회가 끝난 밤, 감독과 여자친구는 집으로 돌아온다. 축하로 끝나야 할 밤은 관계의 대화로 변한다."
+      },
+      "source": "https://www.netflix.com/title/81344370",
+      "sourceLabel": "Netflix"
+    },
+    {
+      "id": "F04",
+      "title": {
+        "zh": "暮光之城",
+        "en": "Twilight",
+        "ko": "트와일라잇"
+      },
+      "original": "Twilight",
+      "year": "2008",
+      "runtime": "122 min",
+      "director": "Catherine Hardwicke",
+      "country": "United States",
+      "category": "爱情 · 奇幻",
+      "genres": {
+        "zh": "爱情 · 奇幻 · 剧情",
+        "en": "Romance · Fantasy · Drama",
+        "ko": "로맨스 · 판타지 · 드라마"
+      },
+      "poster": "https://artofthemovies.co.uk/cdn/shop/files/Twilight-OriginalMoviePoster-01_6a2b5b53-27b1-4959-8bbe-a48d19bc8cfb_1024x1024%402x.jpg?v=1706879790",
+      "synopsis": {
+        "zh": "贝拉搬到阴雨连绵的小镇福克斯，在新学校遇见神秘而疏离的爱德华。随着两人的关系逐渐靠近，她也发现了他隐藏的非凡秘密。",
+        "en": "Bella moves to the rainy town of Forks and becomes drawn to the mysterious Edward Cullen, discovering that he hides a dangerous secret.",
+        "ko": "벨라는 비 내리는 포크스로 이사한 뒤 신비로운 에드워드에게 끌리고, 그가 감추고 있는 비밀을 알게 된다."
+      },
+      "source": "https://www.twilightlexicon.com/the-twilight-saga-on-film/official-movie-site/",
+      "sourceLabel": "Original official-site archive"
+    },
+    {
+      "id": "F05",
+      "title": {
+        "zh": "晒后假日",
+        "en": "Aftersun",
+        "ko": "애프터썬"
+      },
+      "original": "Aftersun",
+      "year": "2022",
+      "runtime": "102 min",
+      "director": "Charlotte Wells",
+      "country": "United Kingdom",
+      "category": "青春 · 成长",
+      "genres": {
+        "zh": "剧情 · 家庭",
+        "en": "Drama · Family",
+        "ko": "드라마 · 가족"
+      },
+      "poster": "https://image.tmdb.org/t/p/original/nf7eAqWmMqxby3UnH4u4yv9l4Vq.jpg",
+      "synopsis": {
+        "zh": "多年以后，成年后的索菲重新回望童年时与父亲共度的那段假期。录像带里的阳光、沉默与细节，拼凑出她记忆中熟悉又陌生的父亲。",
+        "en": "Years later, Sophie revisits a holiday spent with her father, piecing together the tenderness and distance hidden in the memories of that summer.",
+        "ko": "성인이 된 소피는 어린 시절 아버지와 보낸 휴가를 다시 떠올리며, 그때는 알지 못했던 아버지의 모습을 기억 속에서 맞춰 간다."
+      },
+      "source": "https://mubi.com/en/us/films/aftersun",
+      "sourceLabel": "MUBI"
+    },
+    {
+      "id": "F06",
+      "title": {
+        "zh": "昨日青春",
+        "en": "Happyend",
+        "ko": "해피엔드"
+      },
+      "original": "Happyend",
+      "year": "2024",
+      "runtime": "113 min",
+      "director": "Neo Sora",
+      "country": "Japan",
+      "category": "青春 · 成长",
+      "genres": {
+        "zh": "剧情",
+        "en": "Drama",
+        "ko": "드라마"
+      },
+      "poster": "https://www.bitters.co.jp/HAPPYEND/images/top/spmain.jpg",
+      "synopsis": {
+        "zh": "在不远的未来，东京一所高中里的好友们即将毕业。一次恶作剧引发校方加强监控，也让年轻人开始面对自由、友情与社会秩序之间的冲突。",
+        "en": "In a near-future Tokyo, a prank at a high school leads to increased surveillance, forcing a group of friends to confront questions of freedom, friendship, and authority.",
+        "ko": "가까운 미래의 도쿄. 고등학교에서 벌어진 장난으로 감시가 강화되고, 친구들은 자유와 우정, 권위의 문제를 마주한다."
+      },
+      "source": "https://www.1905.com/mdb/film/2258774/",
+      "sourceLabel": "1905电影网"
+    },
+    {
+      "id": "F07",
+      "title": {
+        "zh": "她",
+        "en": "Her",
+        "ko": "그녀"
+      },
+      "original": "Her",
+      "year": "2013",
+      "runtime": "126 min",
+      "director": "Spike Jonze",
+      "country": "United States",
+      "category": "科幻 · 关系",
+      "genres": {
+        "zh": "科幻 · 爱情 · 剧情",
+        "en": "Sci-Fi · Romance · Drama",
+        "ko": "SF · 로맨스 · 드라마"
+      },
+      "poster": "https://artofthemovies.co.uk/cdn/shop/products/her_ds-os-resized-406675_72bbd040-e6f6-423e-81f9-cb33f6f41f25-240357_1200x1200.jpg?v=1689587509",
+      "synopsis": {
+        "zh": "在近未来，孤独的作家西奥多购买了一套拥有人工智能的操作系统，并逐渐与声音温柔、充满好奇心的萨曼莎建立起亲密关系。",
+        "en": "A lonely writer develops an intimate relationship with an advanced operating system designed to meet his every need.",
+        "ko": "외로운 작가 시어도어는 인공지능 운영체제 사만다와 점점 깊은 관계를 맺는다."
+      },
+      "source": "https://catalog.afi.com/Film/69900-HER",
+      "sourceLabel": "AFI Catalog"
+    },
+    {
+      "id": "F08",
+      "title": {
+        "zh": "第六感生死缘",
+        "en": "Meet Joe Black",
+        "ko": "조 블랙의 사랑"
+      },
+      "original": "Meet Joe Black",
+      "year": "1998",
+      "runtime": "178 min",
+      "director": "Martin Brest",
+      "country": "United States",
+      "category": "爱情 · 奇幻",
+      "genres": {
+        "zh": "爱情 · 奇幻 · 剧情",
+        "en": "Romance · Fantasy · Drama",
+        "ko": "로맨스 · 판타지 · 드라마"
+      },
+      "poster": "https://image.tmdb.org/t/p/original/rB8NdmRb3jl7YoHYN1V3bpZFMhi.jpg",
+      "synopsis": {
+        "zh": "死神化身为年轻男子乔·布莱克，来到富豪威廉·帕里什身边，并在体验人类生活的过程中，对帕里什的女儿苏珊产生感情。",
+        "en": "Death takes human form as Joe Black and enters the life of businessman William Parrish, where he unexpectedly experiences love and the complexities of being human.",
+        "ko": "죽음은 조 블랙이라는 청년의 모습으로 윌리엄 패리시 앞에 나타나고, 인간의 삶과 사랑을 경험하게 된다."
+      },
+      "source": "https://www.uphe.com/movies/meet-joe-black",
+      "sourceLabel": "Universal Pictures"
+    },
+    {
+      "id": "F09",
+      "title": {
+        "zh": "鬼影实录",
+        "en": "Paranormal Activity",
+        "ko": "파라노말 액티비티"
+      },
+      "original": "Paranormal Activity",
+      "year": "2007",
+      "runtime": "86 min",
+      "director": "Oren Peli",
+      "country": "United States",
+      "category": "悬疑 · 惊悚",
+      "genres": {
+        "zh": "恐怖 · 超自然",
+        "en": "Horror · Supernatural",
+        "ko": "공포 · 초자연"
+      },
+      "poster": "https://www.originalfilmart.com/cdn/shop/products/ParanormalActivity_2007_originalfilmart.jpg?v=1591310162&width=1200",
+      "synopsis": {
+        "zh": "一对年轻情侣搬进新家后，开始在卧室里架设摄像机，试图记录夜间不断出现的异常现象。越是想弄清真相，恐惧就越接近他们。",
+        "en": "A young couple sets up cameras to document strange disturbances in their home, only to find that recording the phenomenon makes it more terrifying.",
+        "ko": "젊은 커플은 집에서 벌어지는 기이한 현상을 기록하기 위해 카메라를 설치하지만, 진실에 다가갈수록 공포는 커진다."
+      },
+      "source": "https://www.paramount.com/movies/paranormal-activity",
+      "sourceLabel": "Paramount Pictures"
+    },
+    {
+      "id": "F10",
+      "title": {
+        "zh": "灵媒",
+        "en": "The Medium",
+        "ko": "랑종"
+      },
+      "original": "ร่างทรง",
+      "year": "2021",
+      "runtime": "131 min",
+      "director": "Banjong Pisanthanakun",
+      "country": "Thailand · South Korea",
+      "category": "悬疑 · 惊悚",
+      "genres": {
+        "zh": "恐怖 · 民俗",
+        "en": "Horror · Folk",
+        "ko": "공포 · 민속"
+      },
+      "poster": "https://m.media-amazon.com/images/M/MV5BMGI0N2JkNmYtY2Y0YS00NTE3LWIzNmQtMGFlOTY1NTIzMDQxXkEyXkFqcGdeQXVyMTMxNTU4NjM1._V1_.jpg",
+      "synopsis": {
+        "zh": "泰国乡村的一位女巫媒介家族，长期侍奉地方女神。摄影团队记录她的侄女出现的种种异常，逐渐揭开一个令人不安的家族秘密。",
+        "en": "A documentary crew follows a shaman and her family in rural Thailand as unsettling events surrounding her niece reveal a disturbing spiritual inheritance.",
+        "ko": "태국 시골의 무당 가족을 촬영하던 다큐멘터리 팀은 조카에게 일어나는 이상한 일들을 따라가며 불길한 가족의 비밀을 마주한다."
+      },
+      "source": "https://contentthailand.com/film/%E0%B8%A3%E0%B9%88%E0%B8%B2%E0%B8%87%E0%B8%97%E0%B8%A3%E0%B8%87/",
+      "sourceLabel": "Content Thailand"
+    },
+    {
+      "id": "F11",
+      "title": {
+        "zh": "请以你的名字呼唤我",
+        "en": "Call Me by Your Name",
+        "ko": "콜 미 바이 유어 네임"
+      },
+      "original": "Call Me by Your Name",
+      "year": "2017",
+      "runtime": "132 min",
+      "director": "Luca Guadagnino",
+      "country": "Italy · United States",
+      "category": "爱情 · 青春",
+      "genres": {
+        "zh": "爱情 · 剧情",
+        "en": "Romance · Drama",
+        "ko": "로맨스 · 드라마"
+      },
+      "poster": "https://m.media-amazon.com/images/M/MV5BYjQ4MmJlNjUtNmQ2NC00Y2NiLTlhNzgtYTMxMjliYjRhZDBmXkEyXkFqcGc%40._V1_FMjpg_UX1000_.jpg",
+      "synopsis": {
+        "zh": "1980年代的意大利夏日，少年埃利奥与来到家中协助研究的美国研究生奥利弗相识。一个漫长夏天里，暧昧、欲望与初次心动悄然生长。",
+        "en": "During a summer in 1980s Italy, seventeen-year-old Elio forms an intense connection with Oliver, a graduate student staying with his family.",
+        "ko": "1980년대 이탈리아의 여름, 엘리오는 가족과 함께 지내게 된 대학원생 올리버와 강렬한 감정을 나눈다."
+      },
+      "source": "https://www.sonypicturesclassics.com/film/callmebyyourname",
+      "sourceLabel": "Sony Pictures Classics"
+    },
+    {
+      "id": "F12",
+      "title": {
+        "zh": "余生那些年",
+        "en": "The Last 10 Years",
+        "ko": "余命10年"
+      },
+      "original": "余命10年",
+      "year": "2022",
+      "runtime": "124 min",
+      "director": "Michihito Fujii",
+      "country": "Japan",
+      "category": "爱情 · 人生",
+      "genres": {
+        "zh": "爱情 · 剧情",
+        "en": "Romance · Drama",
+        "ko": "로맨스 · 드라마"
+      },
+      "poster": "https://www.japaholic.com/storage/uploads/2022/06/09/10%E5%B9%B4_6%E6%9C%8810%E6%97%A5%20%E5%9C%A8%E8%87%BA%E4%B8%8A%E6%98%A0_1654751663.jpg",
+      "synopsis": {
+        "zh": "患有罕见疾病、被告知只剩十年寿命的茉莉，为了不让自己爱上任何人而努力生活，却在一次同学聚会上遇见了和泉。",
+        "en": "A young woman told she has only ten years to live tries not to fall in love, until a chance reunion changes the course of her life.",
+        "ko": "희귀병으로 남은 시간이 10년이라는 말을 들은 마츠리는 사랑하지 않으려 하지만, 동창회에서 카즈토를 다시 만난다."
+      },
+      "source": "https://jfdb.jp/en/title/9755",
+      "sourceLabel": "JFDB"
+    },
+    {
+      "id": "F13",
+      "title": {
+        "zh": "距离",
+        "en": "Distance",
+        "ko": "디스턴스"
+      },
+      "original": "Distance",
+      "year": "2001",
+      "runtime": "132 min",
+      "director": "Hirokazu Kore-eda",
+      "country": "Japan",
+      "category": "作者电影 · 人性",
+      "genres": {
+        "zh": "剧情",
+        "en": "Drama",
+        "ko": "드라마"
+      },
+      "poster": "https://media-cache.cinematerial.com/p/500x/tgkh3ru2/distance-french-movie-poster.jpg?v=1456339060",
+      "synopsis": {
+        "zh": "一场邪教集体自杀事件多年后，几位死者家属来到湖边祭奠，在那里遇见了曾与死者共同生活的男子。一天一夜的相处，让他们重新面对记忆、愧疚与失去。",
+        "en": "Years after a cult-related mass suicide, relatives of the victims gather at a lake and encounter a man who once lived with the perpetrators, revisiting grief, memory, and guilt.",
+        "ko": "종교 집단 사건으로 가족을 잃은 사람들이 호숫가에 모이고, 사건에 연루됐던 남자와 마주하며 기억과 죄책감을 되짚는다."
+      },
+      "source": "https://jfdb.jp/en/title/10038",
+      "sourceLabel": "JFDB"
+    },
+    {
+      "id": "F14",
+      "title": {
+        "zh": "誓约",
+        "en": "The Vow",
+        "ko": "서약"
+      },
+      "original": "The Vow",
+      "year": "2012",
+      "runtime": "104 min",
+      "director": "Michael Sucsy",
+      "country": "United States",
+      "category": "爱情 · 关系",
+      "genres": {
+        "zh": "爱情 · 剧情",
+        "en": "Romance · Drama",
+        "ko": "로맨스 · 드라마"
+      },
+      "poster": "https://www.wearemoviegeeks.com/wp-content/uploads/VOW_DOM_INTHEATER_1SHEET.jpg",
+      "synopsis": {
+        "zh": "一场车祸让佩吉失去近期记忆，甚至忘记了丈夫里奥。里奥决定重新追求她，希望两人能再次找到相爱的理由。",
+        "en": "After a car accident leaves Paige with severe memory loss, her husband Leo tries to rebuild their relationship and help her fall in love with him again.",
+        "ko": "교통사고로 최근 기억을 잃은 페이지는 남편 레오조차 기억하지 못한다. 레오는 다시 사랑을 시작하려 한다."
+      },
+      "source": "https://www.sonypictures.com/movies/thevow",
+      "sourceLabel": "Sony Pictures"
+    },
+    {
+      "id": "F15",
+      "title": {
+        "zh": "家园",
+        "en": "Home",
+        "ko": "홈"
+      },
+      "original": "Home",
+      "year": "2008",
+      "runtime": "118 min",
+      "director": "Yann Arthus-Bertrand",
+      "country": "France",
+      "category": "纪录片",
+      "genres": {
+        "zh": "纪录片 · 自然",
+        "en": "Documentary · Nature",
+        "ko": "다큐멘터리 · 자연"
+      },
+      "poster": "https://m.media-amazon.com/images/M/MV5BNjk0OTNkNmQtNWIzOC00NmJhLWJiODYtMTE0NTM3Yjc5ZjJhXkEyXkFqcGc%40._V1_.jpg",
+      "synopsis": {
+        "zh": "影片以航拍影像串联世界各地的自然景观与人类活动，呈现地球生态系统的壮丽与脆弱，并反思人类发展对环境造成的影响。",
+        "en": "Through aerial photography from around the world, this documentary explores the beauty and fragility of Earth's ecosystems and the impact of human activity.",
+        "ko": "전 세계의 항공 촬영 영상으로 지구 생태계의 아름다움과 취약성, 인간 활동이 환경에 미치는 영향을 살펴본다."
+      },
+      "source": "https://www.swissfilms.ch/en/movie/home/3a3e6f76795444849845df9a62da04bc",
+      "sourceLabel": "Swiss Films"
+    },
+    {
+      "id": "F16",
+      "title": {
+        "zh": "蓝",
+        "en": "Three Colors: Blue",
+        "ko": "세 가지 색: 블루"
+      },
+      "original": "Trois couleurs : Bleu",
+      "year": "1993",
+      "runtime": "94 min",
+      "director": "Krzysztof Kieślowski",
+      "country": "France · Poland · Switzerland",
+      "category": "作者电影 · 人生",
+      "genres": {
+        "zh": "剧情",
+        "en": "Drama",
+        "ko": "드라마"
+      },
+      "poster": "https://ogre.natalie.mu/media/ex/film/115313/flyer_1.jpg?imdensity=1&imwidth=640",
+      "synopsis": {
+        "zh": "一场车祸夺走了朱莉的丈夫与女儿。她试图切断过去、摆脱所有情感牵连，却发现自由并不意味着真正的遗忘。",
+        "en": "After a car accident kills her husband and daughter, Julie attempts to sever every tie to her past, only to discover that freedom cannot simply erase grief.",
+        "ko": "사고로 남편과 딸을 잃은 줄리는 과거와 모든 관계를 끊으려 하지만, 자유가 슬픔을 지워 주지는 않는다는 사실을 깨닫는다."
+      },
+      "source": "https://www.criterion.com/films/27731-three-colors-blue",
+      "sourceLabel": "The Criterion Collection"
+    },
+    {
+      "id": "F17",
+      "title": {
+        "zh": "诺丁山",
+        "en": "Notting Hill",
+        "ko": "노팅 힐"
+      },
+      "original": "Notting Hill",
+      "year": "1999",
+      "runtime": "124 min",
+      "director": "Roger Michell",
+      "country": "United Kingdom · United States",
+      "category": "爱情 · 喜剧",
+      "genres": {
+        "zh": "爱情 · 喜剧",
+        "en": "Romance · Comedy",
+        "ko": "로맨스 · 코미디"
+      },
+      "poster": "https://artofthemovies.co.uk/cdn/shop/products/Notting_HillDSOS-136570_ec0814b3-96ef-4205-8604-b1f1aaeb6c13.jpg?v=1673032703",
+      "synopsis": {
+        "zh": "伦敦诺丁山的一家小书店老板，偶然遇见好莱坞女明星安娜。两个生活在不同世界的人，在媒体关注与现实压力中尝试靠近彼此。",
+        "en": "A modest London bookseller unexpectedly meets a famous American actress, and the two attempt to build a relationship across very different worlds.",
+        "ko": "런던의 작은 서점 주인은 우연히 유명 미국 여배우를 만나고, 서로 다른 세계에 사는 두 사람은 관계를 이어 가려 한다."
+      },
+      "source": "https://www.universalpicturesathome.com/movies/notting-hill",
+      "sourceLabel": "Universal Pictures"
+    },
+    {
+      "id": "F18",
+      "title": {
+        "zh": "骨及所有",
+        "en": "Bones and All",
+        "ko": "본즈 앤 올"
+      },
+      "original": "Bones and All",
+      "year": "2022",
+      "runtime": "131 min",
+      "director": "Luca Guadagnino",
+      "country": "United States · Italy",
+      "category": "青春 · 成长",
+      "genres": {
+        "zh": "爱情 · 恐怖 · 剧情",
+        "en": "Romance · Horror · Drama",
+        "ko": "로맨스 · 공포 · 드라마"
+      },
+      "poster": "https://m.media-amazon.com/images/M/MV5BYjUzMWU0ZTEtMjlhYy00YWEwLTlhOTktNzNkMTlhNGNiYmRlXkEyXkFqcGc%40._V1_.jpg",
+      "synopsis": {
+        "zh": "少女玛伦离开家乡，踏上寻找母亲的旅程。途中她遇见同样背负秘密的流浪者李，两人在公路旅行中寻找归属，也直面无法回避的本能。",
+        "en": "A young woman searching for her mother meets a fellow outsider on the road, and together they seek belonging while confronting the impulses that set them apart.",
+        "ko": "어머니를 찾아 길을 떠난 마렌은 자신과 비슷한 비밀을 지닌 리를 만나고, 두 사람은 소속감을 찾아 여행한다."
+      },
+      "source": "https://www.nfi.no/eng/news/bones-and-all",
+      "sourceLabel": "Norwegian Film Institute"
+    },
+    {
+      "id": "F19",
+      "title": {
+        "zh": "初恋",
+        "en": "First Love",
+        "ko": "初恋"
+      },
+      "original": "初恋 / Hatsukoi",
+      "year": "2019",
+      "runtime": "108 min",
+      "director": "Takashi Miike",
+      "country": "Japan",
+      "category": "犯罪 · 爱情",
+      "genres": {
+        "zh": "犯罪 · 动作 · 喜剧",
+        "en": "Crime · Action · Comedy",
+        "ko": "범죄 · 액션 · 코미디"
+      },
+      "poster": "https://m.media-amazon.com/images/M/MV5BMzZmOGMyNDgtMmQyNi00NWU1LWI1YjctZjE1ODg0MmExMDgzXkEyXkFqcGdeQXVyMTA4NjE0NjEy._V1_.jpg",
+      "synopsis": {
+        "zh": "东京新宿的一个夜晚，失意的拳击手玲央遇见了身陷毒品交易的莫妮卡。两人意外卷入黑帮、腐败警察与杀手之间的纷争，一夜之间命运交错。",
+        "en": "Over one night in Tokyo, a down-on-his-luck boxer meets Monica, who is caught in a drug-smuggling plot. Their paths collide with gangsters, corrupt police, and an assassin.",
+        "ko": "도쿄의 어느 밤, 운이 따르지 않는 복서 레오는 마약 밀매 사건에 휘말린 모니카를 만나고, 두 사람은 야쿠자와 부패 경찰의 소용돌이에 휘말린다."
+      },
+      "source": "https://jfdb.jp/en/title/9184",
+      "sourceLabel": "JFDB"
+    },
+    {
+      "id": "F20",
+      "title": {
+        "zh": "法外之徒",
+        "en": "Band of Outsiders",
+        "ko": "국외자들"
+      },
+      "original": "Bande à part",
+      "year": "1964",
+      "runtime": "97 min",
+      "director": "Jean-Luc Godard",
+      "country": "France",
+      "category": "作者电影 · 犯罪",
+      "genres": {
+        "zh": "犯罪 · 剧情",
+        "en": "Crime · Drama",
+        "ko": "범죄 · 드라마"
+      },
+      "poster": "https://m.media-amazon.com/images/M/MV5BZTA5YTk1YzItNzJiMy00ZTA0LTllNzgtMmFiNzI3ZDM2MjRmXkEyXkFqcGc%40._V1_.jpg",
+      "synopsis": {
+        "zh": "两个年轻男子与一位女孩结伴，计划抢劫她家中的钱财。看似轻率的犯罪计划，逐渐变成一段带着青春冲动、游戏感与疏离气息的旅程。",
+        "en": "Two young men recruit a woman to help rob a house, setting off a playful yet melancholy adventure shaped by youthful bravado and alienation.",
+        "ko": "두 청년은 한 여성을 끌어들여 집을 털 계획을 세운다. 가벼운 범죄 계획은 청춘의 충동과 소외감이 뒤섞인 여정이 된다."
+      },
+      "source": "https://www.criterion.com/films/291-band-of-outsiders",
+      "sourceLabel": "The Criterion Collection"
+    },
+    {
+      "id": "F21",
+      "title": {
+        "zh": "迷魂记",
+        "en": "Vertigo",
+        "ko": "현기증"
+      },
+      "original": "Vertigo",
+      "year": "1958",
+      "runtime": "128 min",
+      "director": "Alfred Hitchcock",
+      "country": "United States",
+      "category": "悬疑 · 心理",
+      "genres": {
+        "zh": "悬疑 · 心理惊悚",
+        "en": "Mystery · Psychological Thriller",
+        "ko": "미스터리 · 심리 스릴러"
+      },
+      "poster": "https://a.1stdibscdn.com/vertigo-original-vintage-us-window-card-movie-poster-1958-for-sale/1121189/f_165815911571903041565/16581591_master.jpg",
+      "synopsis": {
+        "zh": "因恐高症辞职的警探斯科蒂受托跟踪一名女子，却逐渐陷入迷恋、幻象与身份谜团。一次调查最终演变成对欲望和执念的追逐。",
+        "en": "A former detective hired to follow a woman becomes consumed by obsession, illusion, and a mystery that blurs identity and desire.",
+        "ko": "고소공포증으로 은퇴한 형사는 한 여성을 추적하다 집착과 환상, 정체성의 미스터리에 빠져든다."
+      },
+      "source": "https://www.universalpicturesathome.com/movies/vertigo",
+      "sourceLabel": "Universal Pictures"
+    },
+    {
+      "id": "F22",
+      "title": {
+        "zh": "帝国唱片行",
+        "en": "Empire Records",
+        "ko": "엠파이어 레코드"
+      },
+      "original": "Empire Records",
+      "year": "1995",
+      "runtime": "90 min",
+      "director": "Allan Moyle",
+      "country": "United States",
+      "category": "音乐 · 青春",
+      "genres": {
+        "zh": "喜剧 · 音乐 · 青春",
+        "en": "Comedy · Music · Coming-of-age",
+        "ko": "코미디 · 음악 · 성장"
+      },
+      "poster": "https://m.media-amazon.com/images/M/MV5BOTk1M2Q1NTEtNDk0ZS00OTBkLThkODctZGFjNmRhM2U3YTA5XkEyXkFqcGc%40._V1_.jpg",
+      "synopsis": {
+        "zh": "一家独立唱片店的员工们得知店铺可能被连锁公司收购，于是决定在一个忙乱的工作日里想办法守住这间承载着他们青春与音乐记忆的小店。",
+        "en": "The young employees of an independent record store scramble to save their beloved shop from being absorbed by a chain, over one chaotic day.",
+        "ko": "독립 음반점이 대형 체인에 인수될 위기에 놓이자, 젊은 직원들은 음악과 추억이 담긴 가게를 지키려 한다."
+      },
+      "source": "https://tv.apple.com/us/movie/empire-records/umc.cmc.48ypx79jrjhh3c8xwrfj2jplf",
+      "sourceLabel": "Apple TV"
+    },
+    {
+      "id": "F23",
+      "title": {
+        "zh": "星际穿越",
+        "en": "Interstellar",
+        "ko": "인터스텔라"
+      },
+      "original": "Interstellar",
+      "year": "2014",
+      "runtime": "169 min",
+      "director": "Christopher Nolan",
+      "country": "United States · United Kingdom",
+      "category": "科幻 · 宇宙",
+      "genres": {
+        "zh": "科幻 · 冒险 · 剧情",
+        "en": "Sci-Fi · Adventure · Drama",
+        "ko": "SF · 모험 · 드라마"
+      },
+      "poster": "https://cdn.ome.lt/legacy/images/galerias/Interstellar/Interstellar-Poster-18Set2014-1.jpg",
+      "synopsis": {
+        "zh": "地球环境日益恶化，前飞行员库珀加入一项穿越虫洞寻找新家园的任务。远行不仅关乎人类存续，也牵动着他与女儿之间跨越时空的牵挂。",
+        "en": "As Earth becomes increasingly uninhabitable, a former pilot joins a mission through a wormhole to search for a new home for humanity, while remaining bound to his daughter.",
+        "ko": "지구의 환경이 악화되자 전직 조종사 쿠퍼는 인류의 새 보금자리를 찾기 위해 웜홀을 통과하는 임무에 나선다."
+      },
+      "source": "https://www.paramountpictures.com/movies/interstellar",
+      "sourceLabel": "Paramount Pictures"
+    },
+    {
+      "id": "F24",
+      "title": {
+        "zh": "火车梦",
+        "en": "Train Dreams",
+        "ko": "트레인 드림스"
+      },
+      "original": "Train Dreams",
+      "year": "2025",
+      "runtime": "102 min",
+      "director": "Clint Bentley",
+      "country": "United States",
+      "category": "作者电影 · 人生",
+      "genres": {
+        "zh": "剧情",
+        "en": "Drama",
+        "ko": "드라마"
+      },
+      "poster": "https://s3.amazonaws.com/nightjarprod/content/uploads/sites/3/2026/01/05122930/train-dreams-poster.jpg",
+      "synopsis": {
+        "zh": "20世纪初的美国西部，伐木工罗伯特·格雷尼尔在铁路扩张与时代变迁中度过漫长一生。影片以细腻的笔触描绘普通人的孤独、失去与时间。",
+        "en": "In the early twentieth-century American West, logger Robert Grainier lives through sweeping change, finding beauty and loss in an ordinary life.",
+        "ko": "20세기 초 미국 서부의 벌목꾼 로버트 그레이니어는 철도와 시대의 변화 속에서 평범한 삶의 아름다움과 상실을 겪는다."
+      },
+      "source": "https://media.netflix.com/en/only-on-netflix/82020378",
+      "sourceLabel": "Netflix Media Center"
+    },
+    {
+      "id": "F25",
+      "title": {
+        "zh": "至尊马蒂",
+        "en": "Marty Supreme",
+        "ko": "마티 슈프림"
+      },
+      "original": "Marty Supreme",
+      "year": "2025",
+      "runtime": "149 min",
+      "director": "Josh Safdie",
+      "country": "United States",
+      "category": "运动 · 人物",
+      "genres": {
+        "zh": "剧情 · 运动",
+        "en": "Drama · Sport",
+        "ko": "드라마 · 스포츠"
+      },
+      "poster": "https://substackcdn.com/image/fetch/%24s_%21TgxY%21%2Cf_auto%2Cq_auto%3Agood%2Cfl_progressive%3Asteep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F55a28ca3-c27f-459a-b331-66403852ae7c_1922x3000.webp",
+      "synopsis": {
+        "zh": "以20世纪50年代为背景，讲述一位野心勃勃的乒乓球选手马蒂·毛瑟，为了证明自己而不断追逐机会、名望与胜利。",
+        "en": "Set in the 1950s, an ambitious table-tennis player pursues recognition and victory, pushing himself through a world of risk and opportunity.",
+        "ko": "1950년대를 배경으로 야심 찬 탁구 선수 마티 마우저가 인정과 승리를 좇으며 위험과 기회의 세계를 헤쳐 나간다."
+      },
+      "source": "https://a24films.com/films/marty-supreme",
+      "sourceLabel": "A24"
+    }
+  ],
+  "series": [
+    {
+      "id": "S01",
+      "title": {
+        "zh": "那年我们的夏天",
+        "en": "Our Beloved Summer",
+        "ko": "그 해 우리는"
+      },
+      "original": "그 해 우리는",
+      "year": "2021",
+      "episodes": "16 episodes",
+      "director": "Kim Yoon-jin",
+      "country": "South Korea",
+      "category": "青春 · 爱情",
+      "genres": {
+        "zh": "青春 · 爱情 · 喜剧",
+        "en": "Coming-of-age · Romance · Comedy",
+        "ko": "청춘 · 로맨스 · 코미디"
+      },
+      "poster": "https://resizing.flixster.com/-XZAfHZM39UwaGJIFWKAE8fS0ak%3D/v3/t/assets/p21167408_b_v8_ae.jpg",
+      "synopsis": {
+        "zh": "高中时期拍摄的纪录片意外走红，多年后，曾经分手的崔雄与国延秀被迫再次合作。镜头重新对准两人，也让未完成的感情与成长后的自己再次相遇。",
+        "en": "A documentary filmed in high school unexpectedly goes viral, bringing former lovers Choi Ung and Kook Yeon-su back together years after their breakup.",
+        "ko": "고등학교 시절 촬영한 다큐멘터리가 화제가 되면서 헤어진 연인 최웅과 국연수는 몇 년 만에 다시 카메라 앞에서 만난다."
+      },
+      "source": "https://www.netflix.com/title/81486372",
+      "sourceLabel": "Netflix"
+    }
+  ]
+}
