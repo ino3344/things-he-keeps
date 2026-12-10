@@ -28,6 +28,8 @@ jobs:
           node --check app.js
           node --check site-notice.js
           node --check music.js
+          node --check music-20261210a.js
+          node --check site-notice-20261210a.js
           node --check archive-search.js
           node --check interaction-effects.js
       - name: Configure Pages
