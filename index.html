@@ -19,7 +19,7 @@
 <script>
 (async()=>{
  try{
-  const BUILD='20261208e';
+  const BUILD='20261210a';
   const response=await fetch('./site.bundle.gz.b64?v='+BUILD);
   if(!response.ok) throw new Error('无法读取网站数据包');
   const encoded=(await response.text()).trim();
@@ -40,17 +40,17 @@
 `;
   document.head.append(style);
   const content=document.createElement('script');content.textContent=bundle.content;document.body.append(content);
-  const metaResponse=await fetch('./book-meta.json?v='+BUILD);
+  const metaResponse=await fetch('./book-meta-20261210a.json?v='+BUILD);
   if(!metaResponse.ok) throw new Error('无法读取静态书籍资料');
   window.BOOK_META=await metaResponse.json();
-  const filmResponse=await fetch('./film-meta.json?v='+BUILD);
+  const filmResponse=await fetch('./film-meta-20261210a.json?v='+BUILD);
   if(!filmResponse.ok) throw new Error('无法读取静态电影资料');
   window.FILM_META=await filmResponse.json();
-  const musicResponse=await fetch('./music-meta.json?v='+BUILD);
+  const musicResponse=await fetch('./music-meta-20261210a.json?v='+BUILD);
   if(!musicResponse.ok) throw new Error('无法读取音乐收藏资料');
   window.MUSIC_META=await musicResponse.json();
   const load=(name,onload)=>{const script=document.createElement('script');script.src='./'+name+'?v='+BUILD;script.onload=onload;document.body.append(script);};
-  load('app.js',()=>load('site-notice.js',()=>load('music.js',()=>load('archive-search.js',()=>load('interaction-effects.js',()=>{})))));
+  load('app.js',()=>load('site-notice-20261210a.js',()=>load('music-20261210a.js',()=>load('archive-search.js',()=>load('interaction-effects.js',()=>{})))));
  }catch(error){
   document.body.innerHTML='<main style="max-width:680px;margin:15vh auto;padding:24px;color:#eee;background:#111;font:16px/1.8 sans-serif"><h1>网站暂时无法载入</h1><p>请刷新页面重试。如果问题持续，请联系网站维护者。</p></main>';
   console.error(error);
