@@ -52,7 +52,7 @@
       "id": "M05",
       "title": "All Bad",
       "artist": "Justin Bieber",
-      "year": "2020",
+      "year": "2013",
       "group": "single",
       "note": "收录于 2025 年 Spotify Message from Sangwon 的分享曲目。",
       "source": "Spotify · Message from Sangwon · 2025-12-08",
@@ -1194,7 +1194,8 @@
       "source": "Music archive",
       "links": {
         "apple": "https://music.apple.com/us/song/1500818105"
-      }
+      },
+      "year": "1983"
     },
     {
       "id": "M113",
