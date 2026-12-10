@@ -26,7 +26,8 @@
   const copy=ui();
   tabs.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.kind===kind));
   const platformLinks=(o,format)=>Object.entries(o||{}).map(([p,u])=>link(u,format==='music-video'&&p==='apple'?'APPLE MUSIC VIDEO':p.toUpperCase(),p)).join('');
-  const albumCards=(data.albums||[]).filter(a=>!query||[a.title,a.artist,a.year,(a.tracks||[]).join(' ')].join(' ').toLowerCase().includes(query));
+  const albumCards=(data.albums||[]).filter(a=>!query||[a.title,a.artist,a.year,(a.tracks||[]).map(t=>typeof t==='string'?t:t.title).join(' ')].join(' ').toLowerCase().includes(query));
+  const albumTrackList=a=>(a.tracks||[]).map(t=>typeof t==='string'?'<span>'+esc(t)+'</span>':'<a href="'+esc(t.url)+'" target="_blank" rel="noopener">'+esc(t.title)+' ↗</a>').join(' · ');
   if(kind==='albums'){
    shelf.innerHTML='<div class="music-list-intro"><span>'+copy.groups.albums+'</span><span>'+String(albumCards.length).padStart(2,'0')+' '+copy.albumCount+'</span></div><div class="track-grid">'+albumCards.map(a=>'<article class="track-card album-card"><div class="track-artwork"><span class="artwork-monogram">LP</span><span class="artwork-caption">'+esc(a.id)+'</span></div><div class="track-info"><div class="track-card-top"><span class="track-index">'+esc(a.id)+'</span><span class="track-origin">ALBUM</span></div><h3>'+esc(a.title)+'</h3><p class="track-artist">'+esc(a.artist)+(a.year?' · '+esc(a.year):'')+'</p>'+(a.note?'<p class="track-source">'+esc(a.note)+'</p>':'')+'<div class="track-card-bottom"><span class="track-source">FULL ALBUM</span><div class="track-platforms">'+platformLinks(a.links,a.format)+'</div></div></div></article>').join('')+'</div><p class="music-editorial-note">'+copy.editorial+'</p>';
    return;
