@@ -1431,6 +1431,35 @@
         "apple": "https://music.apple.com/us/album/lektrophony/1178955478"
       },
       "note": "Apple Music lists this release as 2006 (discography catalogues it around 2005), not 1999. The original versions of Deep Blue Dream, So Many Ways, The Lost Planet and Symphotek are separate releases, not a tracklist to attribute wholesale to this album."
+    },
+    {
+      "id": "A07",
+      "title": "Prankstar",
+      "artist": "CODE KUNST",
+      "year": "2026",
+      "releaseDate": "2026-12-03",
+      "links": {
+        "apple": "https://music.apple.com/us/album/prankstar/6841269747",
+        "spotify": "https://open.spotify.com/search/CODE%20KUNST%20Prankstar",
+        "youtube": "https://www.youtube.com/results?search_query=CODE+KUNST+Prankstar+official"
+      },
+      "tracks": [
+        "Pls",
+        "Prankstar (Feat. DPR IAN)",
+        "Love is Blind (Feat. Jung Kook of BTS)",
+        "Kaylee (Feat. DIMO REX)",
+        "Eyes (Feat. Crush)",
+        "Candy Interlude (Feat. Bryan Chase, Cero Ismael)",
+        "Writings On The Wall (Feat. Mack Keane)",
+        "Body Language (Feat. Joyce Wrice)",
+        "Angel Number 999 (Feat. 김민하)",
+        "I Touch Myself (Feat. DeVita)",
+        "Look What You've Done (Feat. DeVita)",
+        "Bittersweet Life (Feat. Colde)",
+        "Sink! (Feat. WOODZ)",
+        "Home (Feat. Young K (DAY6))"
+      ],
+      "note": "CODE KUNST’s sixth full-length album. Released on 2026-12-03; 14 tracks."
     }
   ]
 }
