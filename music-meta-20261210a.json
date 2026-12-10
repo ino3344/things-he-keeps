@@ -1019,9 +1019,7 @@
       "artist": "Kurt Elling",
       "group": "single",
       "source": "Music archive",
-      "links": {
-        "apple": "https://music.apple.com/us/artist/kurt-elling/1013456"
-      }
+      "linkPending": true
     },
     {
       "id": "M99",
