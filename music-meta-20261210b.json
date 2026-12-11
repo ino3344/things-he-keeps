@@ -1351,6 +1351,19 @@
       },
       "group": "single",
       "source": "Music archive"
+    },
+    {
+      "id": "M124",
+      "title": "monoamine",
+      "artist": "HYUKOH",
+      "year": "2026",
+      "group": "single",
+      "note": "收录于 HYUKOH 2026 年 11 月 25 日发行的第三张正规专辑《33》，专辑第 12 首。",
+      "source": "HYUKOH · 33 (2026)",
+      "links": {
+        "spotify": "https://open.spotify.com/search/HYUKOH%20monoamine",
+        "youtube": "https://www.youtube.com/results?search_query=HYUKOH+monoamine+official"
+      }
     }
   ],
   "playlists": [],
