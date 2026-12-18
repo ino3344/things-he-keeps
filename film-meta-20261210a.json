@@ -674,6 +674,60 @@
       },
       "source": "https://a24films.com/films/marty-supreme",
       "sourceLabel": "A24"
+    },
+    {
+      "id": "F26",
+      "title": {
+        "zh": "汉江怪物",
+        "en": "The Host",
+        "ko": "괴물"
+      },
+      "original": "괴물 (Gwoemul)",
+      "year": "2006",
+      "runtime": "119 min",
+      "director": "Bong Joon-ho",
+      "country": "South Korea",
+      "category": "科幻 · 家庭 · 社会寓言",
+      "genres": {
+        "zh": "科幻 · 恐怖 · 剧情 · 家庭",
+        "en": "Sci-Fi · Horror · Drama · Family",
+        "ko": "SF · 공포 · 드라마 · 가족"
+      },
+      "poster": "https://www.impawards.com/2007/posters/host.jpg",
+      "synopsis": {
+        "zh": "汉江边突然出现一只巨大的怪物，女孩贤书被它掳走。父亲江斗与家人不愿放弃寻找，在混乱与封锁中踏上营救之路。奉俊昊以怪兽类型片为外壳，将家庭情感、黑色幽默与对社会和权力机构的讽刺交织在一起。",
+        "en": "A monstrous creature emerges from the Han River and abducts young Hyun-seo. Her father and the rest of the family set out to rescue her, confronting public panic and institutional failure along the way.",
+        "ko": "한강에 나타난 괴물이 현서를 납치하자, 아버지 강두와 가족들은 현서를 구하기 위해 나선다. 봉준호 감독은 괴수 영화의 형식 안에 가족애와 블랙 코미디, 사회적 풍자를 함께 담아낸다."
+      },
+      "source": "https://www.koreanfilm.or.kr/eng/films/index/filmsView.jsp?movieCd=20060151",
+      "sourceLabel": "Korean Film Council"
+    },
+    {
+      "id": "F27",
+      "title": {
+        "zh": "怪物",
+        "en": "Monster",
+        "ko": "괴물"
+      },
+      "original": "怪物 (Kaibutsu)",
+      "year": "2023",
+      "runtime": "126 min",
+      "director": "Hirokazu Kore-eda",
+      "country": "Japan",
+      "category": "剧情 · 悬疑 · 成长",
+      "genres": {
+        "zh": "剧情 · 悬疑",
+        "en": "Drama · Mystery",
+        "ko": "드라마 · 미스터리"
+      },
+      "poster": "https://www.gaga.co.jp/cms_dir/wp-content/uploads/2026/11/kaibutsu_pos_0327_rgb-karui-737x1024.jpg",
+      "synopsis": {
+        "zh": "单亲母亲早织察觉儿子凑的行为逐渐反常，前往学校追问缘由。随着母亲、教师与孩子的视角依次展开，同一事件呈现出截然不同的面貌，关于真相、偏见与理解的轮廓也逐渐浮现。",
+        "en": "When a mother notices a change in her young son’s behavior, she seeks answers from his school. As the story unfolds through the perspectives of the mother, a teacher, and the child, the truth proves far more complex than it first appeared.",
+        "ko": "아들의 행동이 달라진 것을 알아챈 어머니는 학교를 찾아가 이유를 묻는다. 어머니와 교사, 아이의 시선으로 이야기가 펼쳐지면서 사건의 진실은 처음 생각했던 것보다 훨씬 복잡한 모습으로 드러난다."
+      },
+      "source": "https://www.gaga.co.jp/intls/monster/",
+      "sourceLabel": "GAGA International Sales"
     }
   ],
   "series": [
