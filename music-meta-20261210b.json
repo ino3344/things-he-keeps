@@ -1549,6 +1549,61 @@
       "links": {
         "apple": "https://music.apple.com/us/song/1379960107"
       }
+    },
+    {
+      "id": "M141",
+      "title": "Ashamed",
+      "artist": "¿Téo?",
+      "year": "2023",
+      "group": "single",
+      "source": "User-provided recommendation · 2026-12-25",
+      "links": {
+        "audiomack": "https://audiomack.com/teo/song/ashamed"
+      }
+    },
+    {
+      "id": "M142",
+      "title": "witchu",
+      "artist": "GIOVANNA & Sara Kawai",
+      "year": "2024",
+      "group": "single",
+      "source": "User-provided recommendation · 2026-12-25",
+      "links": {
+        "apple": "https://music.apple.com/us/song/1760299815"
+      }
+    },
+    {
+      "id": "M143",
+      "title": "Like That",
+      "artist": "Exp., KAMAE & Gaidaa feat. Akemi Fox, Apollo Vizion & Deyah",
+      "year": "2026",
+      "group": "single",
+      "source": "User-provided recommendation · 2026-12-25",
+      "links": {
+        "apple": "https://music.apple.com/us/album/like-that-feat-akemi-fox-apollo-vizion-deyah-single/6809467888"
+      }
+    },
+    {
+      "id": "M144",
+      "title": "All My Life",
+      "artist": "Liv East",
+      "year": "2025",
+      "group": "single",
+      "source": "User-provided recommendation · 2026-12-25",
+      "links": {
+        "apple": "https://music.apple.com/us/song/1790509016"
+      }
+    },
+    {
+      "id": "M145",
+      "title": "Seasons",
+      "artist": "Sirpreme",
+      "year": "2025",
+      "group": "single",
+      "source": "User-provided recommendation · 2026-12-25",
+      "links": {
+        "apple": "https://music.apple.com/us/album/seasons-single/1799897809"
+      }
     }
   ],
   "playlists": [],
