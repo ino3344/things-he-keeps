@@ -1558,7 +1558,8 @@
       "group": "single",
       "source": "User-provided recommendation · 2026-12-25",
       "links": {
-        "audiomack": "https://audiomack.com/teo/song/ashamed"
+        "audiomack": "https://audiomack.com/teo/song/ashamed",
+        "spotify": "https://open.spotify.com/search/Ashamed%20%C2%BFT%C3%A9o%3F"
       }
     },
     {
@@ -1569,7 +1570,8 @@
       "group": "single",
       "source": "User-provided recommendation · 2026-12-25",
       "links": {
-        "apple": "https://music.apple.com/us/song/1760299815"
+        "apple": "https://music.apple.com/us/song/1760299815",
+        "spotify": "https://open.spotify.com/search/witchu%20GIOVANNA%20Sara%20Kawai"
       }
     },
     {
@@ -1580,7 +1582,8 @@
       "group": "single",
       "source": "User-provided recommendation · 2026-12-25",
       "links": {
-        "apple": "https://music.apple.com/us/album/like-that-feat-akemi-fox-apollo-vizion-deyah-single/6809467888"
+        "apple": "https://music.apple.com/us/album/like-that-feat-akemi-fox-apollo-vizion-deyah-single/6809467888",
+        "spotify": "https://open.spotify.com/search/Like%20That%20Exp.%20KAMAE%20Gaidaa"
       }
     },
     {
@@ -1591,7 +1594,8 @@
       "group": "single",
       "source": "User-provided recommendation · 2026-12-25",
       "links": {
-        "apple": "https://music.apple.com/us/song/1790509016"
+        "apple": "https://music.apple.com/us/song/1790509016",
+        "spotify": "https://open.spotify.com/search/All%20My%20Life%20Liv%20East"
       }
     },
     {
@@ -1602,7 +1606,8 @@
       "group": "single",
       "source": "User-provided recommendation · 2026-12-25",
       "links": {
-        "apple": "https://music.apple.com/us/album/seasons-single/1799897809"
+        "apple": "https://music.apple.com/us/album/seasons-single/1799897809",
+        "spotify": "https://open.spotify.com/track/7J5wTudEmRFVVcd9OXa5HH"
       }
     }
   ],
