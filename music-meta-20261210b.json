@@ -1609,6 +1609,42 @@
         "apple": "https://music.apple.com/us/album/seasons-single/1799897809",
         "spotify": "https://open.spotify.com/track/7J5wTudEmRFVVcd9OXa5HH"
       }
+    },
+    {
+      "id": "M146",
+      "title": "I Just Think We Got Too Close",
+      "artist": "Being There",
+      "year": "2024",
+      "group": "single",
+      "source": "User-provided playlist screenshot · 2026-12-27",
+      "links": {
+        "apple": "https://music.apple.com/us/song/1765040929",
+        "spotify": "https://open.spotify.com/search/I%20Just%20Think%20We%20Got%20Too%20Close%20Being%20There"
+      }
+    },
+    {
+      "id": "M147",
+      "title": "Rearview",
+      "artist": "Habe",
+      "year": "2020",
+      "group": "single",
+      "source": "User-provided playlist screenshot · 2026-12-27",
+      "links": {
+        "apple": "https://music.apple.com/us/song/1536494561",
+        "spotify": "https://open.spotify.com/search/Rearview%20Habe"
+      }
+    },
+    {
+      "id": "M148",
+      "title": "WASTING TIME",
+      "artist": "Samuel Petra",
+      "year": "2025",
+      "group": "single",
+      "source": "User-provided playlist screenshot · 2026-12-27",
+      "links": {
+        "apple": "https://music.apple.com/us/song/1833377524",
+        "spotify": "https://open.spotify.com/search/WASTING%20TIME%20Samuel%20Petra"
+      }
     }
   ],
   "playlists": [],
