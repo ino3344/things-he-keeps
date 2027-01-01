@@ -1658,6 +1658,20 @@
         "apple": "https://music.apple.com/us/song/1755071977",
         "spotify": "https://open.spotify.com/search/Aaaannnnteeeeennnaaaaaa%20HYUKOH%20Sunset%20Rollercoaster"
       }
+    },
+    {
+      "id": "M150",
+      "title": "A 30-Minute Journey",
+      "artist": "yanaco",
+      "year": "2026",
+      "group": "single",
+      "note": "30:05 instrumental ambient piece; recommended by Lee Sangwon.",
+      "source": "User-provided recommendation · 2026-12-31",
+      "links": {
+        "spotify": "https://open.spotify.com/search/A%2030-Minute%20Journey%20yanaco",
+        "apple": "https://music.apple.com/us/search?term=A%2030-Minute%20Journey%20yanaco",
+        "amazon": "https://music.amazon.ca/tracks/B0HR1TLK5K"
+      }
     }
   ],
   "playlists": [],
